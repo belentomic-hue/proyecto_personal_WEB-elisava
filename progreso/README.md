@@ -1,0 +1,24 @@
+# Progreso
+
+Aquí queda el camino del proyecto, para ver de dónde parte MIA. Nada de esto es la versión actual: la web y los documentos vigentes están en la carpeta principal.
+
+## 01 · Ecosistema del Ser
+[01-ecosistema-del-ser/](01-ecosistema-del-ser/)
+
+El punto de partida. Una experiencia web autobiográfica y contemplativa sobre cómo aprendemos a definirnos, con los siete chakras como mapa simbólico. De aquí vienen ideas que siguen vivas en MIA:
+
+- Un **avatar abstracto, circular y vivo** que acompaña todo el recorrido.
+- Las **preguntas abiertas** como eje, sin diagnósticos.
+- Las **pausas, la respiración y la meditación** con cuidado y sin promesas de cura.
+- El ritmo lento, el scroll como forma de avanzar y el cuidado con la privacidad.
+
+Para ver esa versión, abre su `index.html`.
+
+## 02 · MIA, primeras propuestas
+[02-mia-primeras-propuestas/](02-mia-primeras-propuestas/)
+
+Los primeros guiones y propuestas de MIA, antes de acortarlos y llevarlos a la web:
+
+- `cuestionario.md`: la primera propuesta del cuestionario (7 capítulos).
+- `propuesta-proyectos.md` y `propuesta-planetas.md`: cómo los proyectos se volvieron planetas.
+- `guion-nucleo.md` y `guion-atmosfera.md`: los guiones largos de Núcleo y Atmósfera. En la web quedaron más cortos (Núcleo con 20 pantallas y Atmósfera con 18).

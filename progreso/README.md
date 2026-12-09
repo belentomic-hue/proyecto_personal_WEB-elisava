@@ -12,7 +12,7 @@ El punto de partida. Una experiencia web autobiográfica y contemplativa sobre c
 - Las **pausas, la respiración y la meditación** con cuidado y sin promesas de cura.
 - El ritmo lento, el scroll como forma de avanzar y el cuidado con la privacidad.
 
-Para ver esa versión, abre su `index.html`.
+Se guardó lo importante: su contexto (`context.md`), su guion (`narrativa.md`) y la web de esa versión (abre su `index.html`).
 
 ## 02 · MIA, primeras propuestas
 [02-mia-primeras-propuestas/](02-mia-primeras-propuestas/)
@@ -21,4 +21,5 @@ Los primeros guiones y propuestas de MIA, antes de acortarlos y llevarlos a la w
 
 - `cuestionario.md`: la primera propuesta del cuestionario (7 capítulos).
 - `propuesta-proyectos.md` y `propuesta-planetas.md`: cómo los proyectos se volvieron planetas.
+- `primera-base/`: la primera web de MIA (2 de diciembre), con la portada estilo OBYS, la esfera de puntos y el cuestionario. Abre su `index.html`.
 - `guion-nucleo.md` y `guion-atmosfera.md`: los guiones largos de Núcleo y Atmósfera. En la web quedaron más cortos (Núcleo con 20 pantallas y Atmósfera con 18).

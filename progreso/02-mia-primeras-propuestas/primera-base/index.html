@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIA · prueba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Belleza&display=swap" rel="stylesheet">
+<!-- Estilos: cómo se ve la página -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<h1 class="marca">MIA</h1>
+<nav class="menu" aria-label="Apartados">
+  <p id="hora"></p>
+  <button type="button" data-ap="conocerme" class="on">Conocerme</button>
+  <button type="button" disabled title="Llega después del cuestionario">Mi día</button>
+  <button type="button" disabled title="Llega después del cuestionario">Calendario</button>
+  <button type="button" data-ap="jardin">Mi jardín</button>
+  <button type="button" class="pausa" id="btnPausa">Pausa</button>
+</nav>
+<div id="anillo"></div>
+<main id="escena" aria-live="polite"></main>
+<div class="abajo">
+  <p>Este espacio acompaña, pero no reemplaza a una terapeuta.</p>
+  <button type="button" id="flecha" aria-label="Seguir">↓</button>
+</div>
+
+<!-- Movimiento e interacción -->
+<script src="script.js"></script>
+</body>
+</html>

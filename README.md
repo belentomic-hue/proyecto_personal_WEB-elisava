@@ -32,6 +32,12 @@ Haz doble clic en [index.html](index.html): se abre en el navegador. Todo está 
 - [fundamentos-cuestionario.md](fundamentos-cuestionario.md): por qué cada pregunta de Mi centro está ahí.
 - [log.md](log.md): registro de avances.
 
+## Material de referencia
+
+- [investigacion/](investigacion/): gráficos explicativos con base (cómo se explican las ideas).
+- [referencias web/](referencias%20web/): cómo se ve la web (estilo, colores, movimiento y videos de referencia).
+- [tablas y contenido/](tablas%20y%20contenido/): la información que va dentro (agendas, hábitos, metas, rueda de la vida).
+
 ## Diseño
 
 El diseño gráfico completo, con componentes, colores en modo Luz y Noche, y un prototipo navegable, está en Figma: [MIA · diseño](https://www.figma.com/design/mcjwHch6sOMUbavNBAGCRM/web?node-id=50-2).

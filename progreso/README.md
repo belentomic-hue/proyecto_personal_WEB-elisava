@@ -23,3 +23,8 @@ Los primeros guiones y propuestas de MIA, antes de acortarlos y llevarlos a la w
 - `propuesta-proyectos.md` y `propuesta-planetas.md`: cómo los proyectos se volvieron planetas.
 - `primera-base/`: la primera web de MIA (2 de diciembre), con la portada estilo OBYS, la esfera de puntos y el cuestionario. Abre su `index.html`.
 - `guion-nucleo.md` y `guion-atmosfera.md`: los guiones largos de Núcleo y Atmósfera. En la web quedaron más cortos (Núcleo con 20 pantallas y Atmósfera con 18).
+
+## 03 · MIA con proyectos y planetas
+[03-mia-proyectos-y-planetas/](03-mia-proyectos-y-planetas/)
+
+La última versión organizada por proyectos (9 de diciembre de 2026): cada proyecto era un planeta en Mi órbita, con El viaje (la conversación con MIA usando Claude), Ideas y Tu mapa. Abre su `index.html`. Desde el 14 de diciembre MIA deja de organizar proyectos y pasa a acompañar cualquier proceso creativo.

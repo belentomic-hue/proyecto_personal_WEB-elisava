@@ -24,7 +24,7 @@ button.link:disabled{color:var(--claro);cursor:default}
 :focus-visible{outline:1.5px solid var(--acento);outline-offset:3px}
 
 .cabecera{position:fixed;top:clamp(20px,3.4vw,52px);left:clamp(14px,2.2vw,34px);display:flex;align-items:stretch;gap:clamp(12px,2.2vw,34px);z-index:3}
-.marca{margin:0;font:400 clamp(56px,8.4vw,128px)/.73 var(--titulo);letter-spacing:-.015em}
+.marca{margin:0;font:400 clamp(40px,5vw,76px)/.73 var(--titulo);letter-spacing:-.015em;transition:opacity .6s ease}
 /* la I lleva una barrita arriba que mira hacia la A (como en el Figma) */
 .marca .i{position:relative;margin-right:.04em}
 .marca .i::after{content:"";position:absolute;left:calc(100% - .045em);top:.242em;width:.18em;height:.082em;background:currentColor}
@@ -47,6 +47,16 @@ body.en-planeta #hora{display:none}
 .mia-peque .i{position:relative;margin-right:.04em}
 .mia-peque .i::after{content:"";position:absolute;left:calc(100% - .045em);top:.242em;width:.18em;height:.082em;background:currentColor}
 body.en-planeta .mia-peque{opacity:1}
+/* en las encuestas el logo grande se va: queda pequeño abajo a la izquierda, sobre el aviso */
+@media(min-width:761px){
+  body.en-encuesta .marca{opacity:0;width:0;overflow:hidden;margin-right:calc(-1 * clamp(12px,2.2vw,34px))}
+  body.en-encuesta .cabecera{top:calc(50% - 92px)}
+  body.en-encuesta .capitulos{top:calc(50% - 4px);transform:none;left:clamp(14px,2.2vw,34px)}
+}
+.cabecera{transition:top .7s cubic-bezier(.4,0,.2,1)}
+body.en-encuesta .mia-peque{opacity:1;top:auto;bottom:calc(clamp(14px,1.6vw,24px) + 3.6em);transform:none}
+body.en-encuesta .hora-peque{display:none}
+body.en-encuesta .logo-peque{font-size:22px}
 body.en-planeta #flecha{visibility:hidden}
 body.en-planeta.sobre-mia{cursor:grab}
 body.en-planeta.agarrando,body.en-planeta.agarrando *{cursor:grabbing!important;user-select:none}
@@ -307,12 +317,12 @@ details.caja[open] summary{margin-bottom:12px}
   body.en-planeta .barra-planeta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:4;justify-content:space-around;padding:12px 8px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#050508 40%);font:400 12px/1 var(--titulo)}
   .barra-planeta button{all:unset;cursor:pointer;color:var(--ink);padding:6px 4px}
 }
-.capitulos{position:fixed;left:clamp(14px,1.6vw,24px);bottom:calc(clamp(14px,1.6vw,24px) + 3.4em);z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:400 clamp(10px,.8vw,12px)/1.25 var(--titulo);opacity:0;pointer-events:none;transition:opacity .6s ease}
+.capitulos{position:fixed;left:clamp(14px,1.6vw,24px);top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:400 clamp(10px,.8vw,12px)/1.25 var(--titulo);opacity:0;pointer-events:none;transition:opacity .6s ease}
 .capitulos.visible{opacity:1;pointer-events:auto}
 .capitulos button{all:unset;cursor:pointer;color:#9a9a9a;transform-origin:left center;transition:transform .35s ease,color .3s;text-shadow:0 0 4px #fff,0 0 10px #fff}
 .capitulos button:hover,.capitulos button:focus-visible{color:var(--ink)}
 .capitulos button.on{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-.menu{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font:400 clamp(10.5px,1.04vw,15px)/1 var(--titulo)}
+.menu{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3px;font:400 clamp(9.5px,.84vw,12.5px)/1 var(--titulo)}
 .menu p{margin:0}
 .menu button{all:unset;cursor:pointer;transform-origin:left center;transition:transform .35s ease}
 .menu button:not(:disabled):not(.pausa):hover{transform:scale(1.18)}
@@ -330,13 +340,13 @@ details.caja[open] summary{margin-bottom:12px}
 #flecha:focus-visible{outline:1.5px solid var(--acento)}
 
 /* Pantallas */
-.scr{position:fixed;left:63%;width:min(32%,470px);top:50%;transform:translateY(-50%);max-height:72vh;overflow-y:auto;z-index:2;padding:4px 2px 8px;scrollbar-width:thin}
+.scr{position:fixed;left:60%;width:min(35%,540px);top:50%;transform:translateY(-50%);max-height:72vh;overflow-y:auto;z-index:2;padding:4px 2px 8px;scrollbar-width:thin}
 .scr.cap{left:0;right:0;width:auto;text-align:center;overflow:visible}
 /* Lo que encontramos (computador): el mapa es el centro; arriba un título corto y abajo una línea */
 /* Mi órbita (computador): el texto va bajo el título MIA y la órbita ocupa la pantalla */
-.scr.orbita{left:clamp(14px,2.2vw,34px);top:calc(clamp(20px,3.4vw,52px) + clamp(56px,8.4vw,128px)*.73 + 18px);transform:none;width:min(24%,320px)}
-.scr.orbita .q{font-size:17px;line-height:1.3;margin-bottom:6px}
-.scr.orbita .sub{font-size:14px;line-height:1.4;margin-bottom:10px}
+.scr.orbita{left:clamp(14px,2.2vw,34px);top:calc(clamp(20px,3.4vw,52px) + clamp(40px,5vw,76px)*.73 + 26px);transform:none;width:min(24%,320px)}
+.scr.orbita .q{font-size:21px;line-height:1.3;margin-bottom:8px}
+.scr.orbita .sub{font-size:15.5px;line-height:1.45;margin-bottom:10px}
 .scr.orbita .acciones{gap:16px}
 .scr.orbita .acciones .link{font-size:13px}
 .scr.resumen{left:0;right:0;top:0;bottom:0;width:auto;max-height:none;transform:none;overflow:visible;pointer-events:none;text-align:center}
@@ -351,9 +361,9 @@ details.caja[open] summary{margin-bottom:12px}
 .scr.sale{opacity:0;filter:blur(6px);transform:translateY(calc(-50% - 24px));transition:opacity .6s,filter .6s,transform .6s}
 .scr.sale.atras{transform:translateY(calc(-50% + 24px))}
 .meta{color:var(--ink);font-size:12px;margin:0 0 6px}
-.q{font:400 clamp(20px,1.65vw,24px)/1.3 var(--voz);margin:0 0 10px;text-wrap:pretty}
+.q{font:400 clamp(24px,2.05vw,31px)/1.28 var(--voz);margin:0 0 10px;text-wrap:pretty}
 @media(min-width:761px){.scr{top:34vh;transform:none;max-height:58vh}.scr.sale{transform:translateY(-24px)}.scr.sale.atras{transform:translateY(24px)}}
-.sub{font:400 16px/1.45 var(--f);color:#707070;margin:0 0 18px;text-wrap:pretty}
+.sub{font:400 clamp(16px,1.3vw,19px)/1.5 var(--f);color:#707070;margin:0 0 18px;text-wrap:pretty}
 .scr .q,.scr .sub,.scr .meta,.scr .op,.cap .titulo{text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff}
 .cap .meta{margin-bottom:10px}
 .cap .titulo{font:400 clamp(32px,3.6vw,50px)/1.1 var(--voz);margin:0}
@@ -519,7 +529,7 @@ body.en-planeta #anillo .op:hover,body.en-planeta #anillo .op[aria-pressed=true]
 
 @media(max-width:760px){
   .op{min-height:32px}
-  .marca{font-size:74px}
+  .marca{font-size:52px}
   .scr{left:max(5vw,16px);right:max(5vw,16px);width:auto;top:auto;bottom:48px;transform:none;max-height:56vh}
   .scr.sale{transform:translateY(-24px)}.scr.sale.atras{transform:translateY(24px)}
   .scr.cap{bottom:auto;top:46%}
@@ -543,6 +553,62 @@ body.en-planeta #anillo .op:hover,body.en-planeta #anillo .op[aria-pressed=true]
   .abajo{font-size:11px}.abajo p{max-width:24em}
 }
 @media(prefers-reduced-motion:reduce){.op::before{animation:none!important}.scr .w,.scr .aparece,.scr.sale{transition:opacity .3s;filter:none;transform:none}}
+/* ---- El viaje y Tu mapa: con la línea de Mi centro (fondo blanco, texto a la derecha, MIA que se mueve al bajar) ---- */
+body.en-proyecto .solo-web{display:none}
+body.en-proyecto .menu .solo-planeta{display:block}
+.zonas-nav button.llena{color:var(--ink)}
+.zonas-nav button.llena::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin:0 6px 0 0;vertical-align:2px}
+.scr.viaje .q{font-size:clamp(22px,1.85vw,29px)}
+.v-eco{font:400 clamp(17px,1.35vw,20px)/1.45 var(--voz);color:#5c5c5c;margin:0 0 12px;text-wrap:pretty;text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff}
+.v-tu{font:400 15.5px/1.5 var(--f);color:var(--gris);margin:0 0 16px;padding-left:12px;border-left:1px solid var(--linea);white-space:pre-wrap;text-shadow:0 0 3px #fff,0 0 10px #fff}
+.v-piensa{min-height:1.3em}
+.v-piensa::after{content:"";display:inline-block;width:52px;height:10px;background:radial-gradient(circle,var(--ink) 3px,transparent 3.5px) 0 50%/17px 10px repeat-x;animation:pensar 1.4s ease-in-out infinite}
+@keyframes pensar{0%,100%{opacity:.2}50%{opacity:.85}}
+.scr.viaje .campo[readonly]{color:#5c5c5c;border-bottom-color:var(--linea)}
+.v-aviso{margin:2px 0 6px;min-height:1.3em;font-size:14px;color:var(--gris);text-shadow:0 0 3px #fff,0 0 10px #fff}
+.v-aviso.crecio::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);margin-right:8px;vertical-align:1px}
+.v-extra:empty{display:none}
+.v-extra{margin:0 0 10px}
+.guia-resp{font:400 22px/1.3 var(--voz);margin:4px 0 8px;min-height:1.3em}
+.v-ayuda{display:grid;gap:8px;margin:0 0 6px}
+.v-ayuda button{all:unset;cursor:pointer;font-size:15px;line-height:1.4;color:var(--gris);padding-left:12px;border-left:1px solid var(--ink);transition:color .3s;text-shadow:0 0 3px #fff,0 0 10px #fff}
+.v-ayuda button:hover,.v-ayuda button:focus-visible{color:var(--ink)}
+#viajeCampo{max-height:30vh;overflow-y:auto}
+.v-acc{flex-wrap:wrap;gap:8px 22px}
+.v-acc .link{font-size:15px}
+.link.gris{color:var(--gris)}
+.v-nota{margin:14px 0 0;font-size:11.5px;line-height:1.4;color:var(--claro);max-width:44em}
+.hoy{border-top:1px solid var(--linea);padding-top:14px;margin-top:6px}
+.hoy-t{font:400 21px/1.3 var(--voz);margin:0 0 10px}
+.hoy ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.hoy li span{display:block;font-size:12px;color:var(--gris)}
+.hoy-pie{font-size:14px;color:var(--gris);margin:0 0 8px}
+/* ---- Tu mapa ---- */
+.scr.mapap,.scr.mapap.sale,.scr.mapap.sale.atras{left:max(200px,17%);right:4%;width:auto;top:clamp(36px,7vh,80px);bottom:36px;transform:none;max-height:none;overflow-y:auto;padding-right:18px}
+.scr.mapap.sale{transform:translateY(-14px)}
+.mp-cab{max-width:640px}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 34px;margin-top:20px}
+.mp-zona h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:400 20px/1.2 var(--voz)}
+.mp-zona h3 i{width:8px;height:8px;border-radius:50%;border:1px solid var(--gris);flex:none}
+.mp-zona.llena h3 i{background:var(--ink);border-color:var(--ink)}
+.mp-c{display:block;margin:0 0 12px}
+.mp-c>span:not(.mp-par){display:block;font-size:12px;color:var(--gris);margin-bottom:1px}
+.mp-c .campo{font-size:15.5px;line-height:1.45;margin:0;padding:3px 0 5px;border-bottom-color:var(--linea)}
+.mp-c .campo:focus{border-bottom-color:var(--ink)}
+.mp-c .campo::placeholder{color:var(--claro)}
+.mp-par{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline;font-size:12.5px;color:var(--gris)}
+.mp-ver{margin:-6px 0 12px}
+.mp-ver summary{font-size:12px;color:var(--gris);cursor:pointer}
+.mp-ver ul{margin:6px 0 0;padding:0 0 0 12px;border-left:1px solid var(--linea);list-style:none;display:grid;gap:4px}
+.mp-ver li{font-size:13px;color:var(--gris)}
+.mp-ver li span{color:var(--claro)}
+.mp-acc{margin:26px 0 10px}
+.scr.mapap .q,.scr.mapap .sub,.mp-zona h3,.mp-c>span{text-shadow:0 0 3px #fff,0 0 10px #fff}
+@media(max-width:760px){
+  .scr.mapap,.scr.mapap.sale,.scr.mapap.sale.atras{left:max(4vw,14px);right:max(4vw,14px);top:104px;bottom:50px}
+  .mp-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){body.en-proyecto .mia-peque{opacity:0}}
 </style>
 </head>
 <body>
@@ -556,10 +622,9 @@ body.en-planeta #anillo .op:hover,body.en-planeta #anillo .op[aria-pressed=true]
   <button type="button" data-ap="conocerme" class="on solo-web" title="El cuestionario: donde MIA te conoce">Mi centro</button>
   <button type="button" data-ap="jardin" class="solo-web" title="Tus planetas: proyectos y propósitos">Mi órbita</button>
   <button type="button" disabled class="solo-web" title="El calendario: día, semana y mes (llega más adelante)">Mis ciclos</button>
-  <button type="button" class="solo-planeta" data-seccion="0">Núcleo</button>
-  <button type="button" class="solo-planeta" data-seccion="1">Atmósfera</button>
-  <button type="button" class="solo-planeta" data-seccion="2">Constelaciones</button>
-  <button type="button" class="solo-planeta" data-seccion="3">Gravedad cero</button>
+  <button type="button" class="solo-planeta" data-seccion="4">El viaje</button>
+  <button type="button" class="solo-planeta" data-seccion="2">Ideas</button>
+  <button type="button" class="solo-planeta" data-seccion="5">Tu mapa</button>
   <button type="button" class="solo-planeta volver" data-ap="jardin">← Mi órbita</button>
 </nav>
 </header>
@@ -568,7 +633,7 @@ body.en-planeta #anillo .op:hover,body.en-planeta #anillo .op[aria-pressed=true]
 <nav class="capitulos" aria-label="Capítulos del cuestionario"></nav>
 <div class="mia-peque"><p class="logo-peque" aria-hidden="true">M<span class="i">I</span>A</p><p class="hora-peque"></p></div>
 <nav class="barra-planeta" aria-label="Apartados del planeta">
-  <button type="button" data-seccion="0">Núcleo</button><button type="button" data-seccion="1">Atmósfera</button><button type="button" data-seccion="2">Constelaciones</button><button type="button" data-seccion="3">Gravedad cero</button><button type="button" data-ap="jardin">←</button>
+  <button type="button" data-seccion="4">El viaje</button><button type="button" data-seccion="2">Ideas</button><button type="button" data-seccion="5">Tu mapa</button><button type="button" data-ap="jardin">←</button>
 </nav>
 <main id="escena" aria-live="polite"></main>
 <div class="abajo">
@@ -629,7 +694,7 @@ const PARAS = ['para mí','para alguien en especial','para un público','aún no
 const FILAS_TONO = [['luminosa','sombría'],['mínima','abundante'],['calma','intensa']];
 function tonoPalabras(){ const v = nv('tono') || []; return FILAS_TONO.map(([a, z], i) => v[i] ? (v[i] <= 3 ? a : v[i] >= 5 ? z : `entre ${a} y ${z}`) : '').filter(Boolean); }
 const SIN_COLOR = 'todavía no tiene colores';
-function nucVisible(s){ return planetaAbierto >= 0 && (nucModo === 'conv' || (nucModo === 'edit' && S[nucEditar] === s)); }
+function nucVisible(s){ return planetaAbierto >= 0 && ((nucModo === 'conv' && !s.extra) || (nucModo === 'edit' && S[nucEditar] === s)); }   // extra: no va en la conversación, pero se puede llenar después
 function NUC(o){
   const sc = Object.assign({cap:6, pl:true, meta:'Núcleo'}, o);
   if(!sc.si) sc.si = o.cond ? () => nucVisible(sc) && o.cond() : () => nucVisible(sc);
@@ -697,7 +762,7 @@ const PALETA_NUC = Object.keys(COLORES_NOMBRE).sort((a, b) => {
 
 // ---- Atmósfera: el propósito emocional y el impacto del proyecto ----
 let atmModo = null, atmEditar = -1, atmVolverPag = 0;
-function atmVisible(sc){ return planetaAbierto >= 0 && (atmModo === 'conv' || (atmModo === 'edit' && S[atmEditar] === sc)); }
+function atmVisible(sc){ return planetaAbierto >= 0 && ((atmModo === 'conv' && !sc.extra) || (atmModo === 'edit' && S[atmEditar] === sc)); }
 function ATM(o){ const sc = NUC(Object.assign({meta:'Atmósfera', ap:'atm'}, o, {cond: null, si: () => o.si ? o.si() : atmVisible(sc) && (!o.cond || o.cond())})); return sc; }
 const enVisita = () => planetaAbierto >= 0 && atmModo === 'visita';
 const corto = (t, n) => { t = String(t || '').trim().replace(/\s+/g, ' ').replace(/[.]+$/, ''); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
@@ -804,55 +869,57 @@ const S = [
   // ---------- Al volver: saludo, y Mi órbita ----------
   {t:'voz', cap:6, saludo:true, si:() => regreso, q:a => `Hola de nuevo${a.nombre ? ', '+a.nombre : ''}.`, sub:'Qué bueno que volviste. Tómate un momento para llegar.'},
   {t:'respiro', cap:6, saludo:true, si:() => regreso, q:'Suelta el aire lento.', sub:'Tus planetas te esperan.'},
-  {t:'orbita', cap:6, q:'Esta es tu órbita.', sub:'Siete planetas, siete espacios esperando una idea. Toca el que te llame.'},
+  {t:'orbita', cap:6, q:'Esta es tu órbita.', sub:'Once planetas, once espacios esperando una idea. Toca el que te llame.'},
   // la primera vez que entras a un planeta: una pequeña introducción de lo que pasa adentro
   {t:'voz', pIntro:true, cap:6, pl:true, si:() => planetaAbierto >= 0 && introPlaneta, q:() => `Te doy la bienvenida a ${nomP()}.`, sub:'Cada planeta guarda un proyecto. Por dentro tiene cuatro capas, y no hace falta recorrerlas todas hoy.', seguir:'Seguir'},
   {t:'voz', pIntro:true, cap:6, pl:true, si:() => planetaAbierto >= 0 && introPlaneta, q:'Así es por dentro.', partes:[['Núcleo','El centro, donde la idea se vuelve plan: sus pasos, sus tiempos y lo que toca hoy.'],['Atmósfera','Lo que la envuelve: por qué te importa y qué quieres que despierte en otras personas.'],['Constelaciones','Las ideas nuevas que aparecen en el camino, guardadas para que no se pierdan.'],['Gravedad cero','Un lugar para soltar el peso cuando el proyecto se pone difícil.']], seguir:'Entrar'},
   {t:'planeta', cap:6, pl:true, si:() => planetaAbierto >= 0},
   {t:'const', cap:6, pl:true, si:() => planetaAbierto >= 0 && enConst},
-  {t:'grav', cap:6, pl:true, si:() => planetaAbierto >= 0 && enGrav},   // Gravedad cero: la meditación del proyecto   // Constelaciones: el cielo infinito de ideas   // el interior de un planeta (se abre al tocarlo)
+  {t:'grav', cap:6, pl:true, si:() => planetaAbierto >= 0 && enGrav},
+  {t:'viaje', cap:6, pl:true, si:() => planetaAbierto >= 0 && enViaje},   // El viaje: la conversación con MIA
+  {t:'mapaP', cap:6, pl:true, si:() => planetaAbierto >= 0 && enMapaP},   // Tu mapa: todo lo que el proyecto ya tiene   // Gravedad cero: la meditación del proyecto   // Constelaciones: el cielo infinito de ideas   // el interior de un planeta (se abre al tocarlo)
 
   // ---------- Núcleo: el cuestionario que ordena el proyecto (MIA al centro, sin gráficos) ----------
-  NUC({t:'voz', nuc:'entrada', q:() => `Vamos a ordenar ${nomP()}.`, sub:'Ordenar no es exigirle más a tu proyecto: es sacarlo de tu cabeza y ponerlo donde puedas verlo. Son unas preguntas cortas, sin apuro.', seguir:'Empezar'}),
+  NUC({t:'voz', nuc:'entrada', q:() => `Vamos a ordenar ${nomP()}.`, sub:'Unas pocas preguntas para sacarlo de tu cabeza y verlo ordenado en tu tablero.', seguir:'Empezar'}),
   NUC({t:'texto', nuc:'idea', k:'idea', sinSaltar:true, q:'Cuéntame tu idea como si fuera la primera vez que la dices en voz alta.', sub:'Una o dos frases. No tiene que estar clara.', eco:ECO.idea}),
   NUC({t:'varias', nuc:'forma', k:'forma', q:'¿Qué forma va a tener?', sub:'Puede ser una mezcla.', ops:FORMAS, eco:ECO.forma}),
-  NUC({t:'uno', nuc:'fase', k:'fase', q:'¿En qué etapa está hoy?', sub:'Saber dónde estás quita la sensación de tener que hacerlo todo a la vez.', ops:FASES, eco:ECO.fase}),
-  NUC({t:'texto', nuc:'fin', k:'fin', q:'¿Cómo vas a saber que terminó?', sub:'Una frase. Es tu horizonte, y también puede cambiar.', eco:ECO.fin}),
-  NUC({t:'fechas', nuc:'fechas', q:'¿Cuándo empieza y cuándo termina?', sub:'Si todavía no hay fecha final, está bien.', eco:ECO.fechas}),
-  NUC({t:'uno', nuc:'antes', k:'antes', q:'Cuando hiciste algo parecido, ¿cuánto tardó?', sub:'Casi siempre calculamos menos tiempo del que toma. Mirar lo que ya viviste ayuda a no apurarte.', ops:ANTES, eco:ECO_EXTRA.antes}),
-  NUC({t:'entregas', nuc:'entregas', q:'¿Qué entregas o hitos hay en el camino?', sub:'Un borrador, una reunión, una entrega. Con fecha, si la tiene.', eco:ECO.entregas}),
-  NUC({t:'varias', nuc:'dias', k:'dias', q:'¿Qué días le vas a dar?', sub:'Los que de verdad puedes: mejor pocos y constantes. Los marco en tu calendario.', ops:DIAS, eco:ECO.dias}),
-  NUC({t:'respiro', nuc:'respiro', q:'Lo que no se escribe se queda dando vueltas.', sub:'Ahora vamos a vaciar tu cabeza. Antes, si quieres, respira un momento.', seguir:'Seguir'}),
-  NUC({t:'texto', nuc:'tareas', k:'tareas', lista:true, q:'Vacía tu cabeza: todo lo que sabes que hay que hacer.', sub:'Una por una, con Enter. Sin orden: después lo ordenamos juntas.', eco:ECO.tareas}),
+  NUC({t:'uno', nuc:'fase', k:'fase', q:'¿En qué etapa está hoy?', sub:'Saber dónde estás quita el peso de hacerlo todo a la vez.', ops:FASES, eco:ECO.fase}),
+  NUC({t:'texto', nuc:'fin', extra:true, k:'fin', q:'¿Cómo vas a saber que terminó?', sub:'Una frase. Es tu horizonte, y también puede cambiar.', eco:ECO.fin}),
+  NUC({t:'fechas', nuc:'fechas', q:'¿Cuándo empieza y cuándo termina?', sub:'Si aún no hay fecha final, está bien. Solemos calcular menos tiempo del que toma: date margen.', eco:ECO.fechas}),
+  NUC({t:'uno', nuc:'antes', extra:true, k:'antes', q:'Cuando hiciste algo parecido, ¿cuánto tardó?', sub:'Casi siempre calculamos menos tiempo del que toma. Mirar lo que ya viviste ayuda a no apurarte.', ops:ANTES, eco:ECO_EXTRA.antes}),
+  NUC({t:'entregas', nuc:'entregas', extra:true, q:'¿Qué entregas o hitos hay en el camino?', sub:'Un borrador, una reunión, una entrega. Con fecha, si la tiene.', eco:ECO.entregas}),
+  NUC({t:'varias', nuc:'dias', k:'dias', q:'¿Qué días le vas a dar?', sub:'Mejor pocos y constantes. Los marco en tu calendario.', ops:DIAS, eco:ECO.dias}),
+  NUC({t:'respiro', nuc:'respiro', extra:true, q:'Lo que no se escribe se queda dando vueltas.', sub:'Ahora vamos a vaciar tu cabeza. Antes, si quieres, respira un momento.', seguir:'Seguir'}),
+  NUC({t:'texto', nuc:'tareas', k:'tareas', lista:true, q:'Vacía tu cabeza: todo lo que hay que hacer.', sub:'Lo que no se escribe se queda dando vueltas. Una por una, con Enter.', eco:ECO.tareas}),
   NUC({t:'uno', nuc:'primera', k:'primera', opsFn:() => items(nid('tareas')), cond:() => items(nid('tareas')).length > 0, q:'¿Cuál es la más fácil para empezar?', sub:'No la más importante: la que podrías hacer hoy sin esfuerzo.', eco:ECO_EXTRA.primera}),
   NUC({t:'sientonces', nuc:'plan', k:'plan', siTxt:'Cuando', entTxt:'entonces voy a', siPh:'sea martes después de almorzar', entPh:'abrir mi libreta y hacer la lista', q:'¿Cuándo y dónde la vas a hacer?', sub:'Decidirlo de antemano hace mucho más probable que suceda.', eco:ECO_EXTRA.plan}),
-  NUC({t:'texto', nuc:'traba', k:'traba', q:'¿Qué hay en ti que podría trabarte?', sub:'No lo de afuera: lo de adentro. Un miedo, una costumbre, un pensamiento que aparece.', eco:ECO.traba}),
-  NUC({t:'sientonces', nuc:'tplan', k:'tplan', cond:() => (nv('traba') || '').trim().length > 2, siTxt:'Si aparece', entTxt:'entonces voy a', siPh:'la idea de que no es suficiente', entPh:'trabajar diez minutos igual y no juzgarlo hasta mañana', q:'Y si eso aparece, ¿qué vas a hacer?', sub:'Un plan pequeño para ese momento.', eco:ECO_EXTRA.tplan}),
-  NUC({t:'texto', nuc:'habitos', k:'habitos', lista:true, max:3, q:'¿Qué hábito pequeño lo haría avanzar?', sub:'Por ejemplo: escribir veinte minutos al día. Hasta tres.', eco:ECO.habitos}),
-  NUC({t:'texto', nuc:'ancla', k:'ancla', cond:() => items(nid('habitos')).length > 0, q:'¿Después de qué cosa que ya haces en tu día lo vas a hacer?', sub:'Un hábito se pega mejor a algo que ya existe: después del café, al llegar a casa, antes de dormir.', eco:ECO_EXTRA.ancla}),
-  NUC({t:'texto', nuc:'amable', k:'amable', q:'Cuando un día no avances, ¿qué te vas a decir?', sub:'Escríbelo como se lo dirías a alguien que quieres.', eco:ECO_EXTRA.amable}),
+  NUC({t:'texto', nuc:'traba', extra:true, k:'traba', q:'¿Qué hay en ti que podría trabarte?', sub:'No lo de afuera: lo de adentro. Un miedo, una costumbre, un pensamiento que aparece.', eco:ECO.traba}),
+  NUC({t:'sientonces', nuc:'tplan', k:'tplan', siTxt:'Si aparece', entTxt:'entonces voy a', siPh:'la idea de que no es suficiente', entPh:'trabajar diez minutos igual y no juzgarlo hasta mañana', q:'Si algo en ti te traba, ¿qué vas a hacer?', sub:'Un miedo, una costumbre, un pensamiento: decide desde ya cómo responderle.', eco:ECO_EXTRA.tplan}),
+  NUC({t:'texto', nuc:'habitos', k:'habitos', lista:true, max:3, q:'¿Qué hábito pequeño lo haría avanzar?', sub:'Pégalo a algo que ya haces: escribir veinte minutos después del café. Hasta tres.', eco:ECO.habitos}),
+  NUC({t:'texto', nuc:'ancla', extra:true, k:'ancla', cond:() => items(nid('habitos')).length > 0, q:'¿Después de qué cosa que ya haces en tu día lo vas a hacer?', sub:'Un hábito se pega mejor a algo que ya existe: después del café, al llegar a casa, antes de dormir.', eco:ECO_EXTRA.ancla}),
+  NUC({t:'texto', nuc:'amable', extra:true, k:'amable', q:'Cuando un día no avances, ¿qué te vas a decir?', sub:'Escríbelo como se lo dirías a alguien que quieres.', eco:ECO_EXTRA.amable}),
   NUC({t:'texto', nuc:'frase', k:'frase', q:'Por último: una frase que te recuerde por qué lo haces.', sub:'Va arriba de tu tablero, para los días difíciles.', eco:ECO.frase}),
   NUC({t:'voz', nuc:'cierre', q:() => `Ya tengo lo que necesito para ordenar ${nomP()}.`, sub:() => nucleoRecien ? 'Respira: ya no tienes que sostenerlo todo en la cabeza. Ahora lo desplegamos en tu tablero. Y se abrieron Atmósfera, Constelaciones y Gravedad cero.' : 'Todo quedó guardado en tu tablero.', seguir:'Ver tu tablero'}),
   // ---------- Tu tablero: 8 páginas que se recorren bajando ----------
   ...[0,1,2,3,4,5,6,7].map(n => NUC({t:'tab', nuc:'tab', pag:n, si:() => planetaAbierto >= 0 && (nucModo === 'portada' || nucModo === 'conv')})),
 
   // ---------- Atmósfera: la encuesta (25 pantallas) ----------
-  ATM({t:'voz', nuc:'a_entrada', q:() => `Ahora vamos hacia adentro de ${nomP()}.`, sub:'Aquí no hay respuestas correctas, solo lo que sientes. Te voy a preguntar varias veces qué sientes: ponerle nombre ya lo calma un poco. Si algo toca muy hondo, puedes saltarlo.', seguir:'Empezar'}),
-  ATM({t:'texto', nuc:'a_momento', k:'a_momento', q:'¿Recuerdas el momento en que apareció esta idea?', sub:'¿Dónde estabas, qué estaba pasando?', eco:ECO_A.momento}),
-  ATM({t:'emocion', nuc:'a_sintio', k:'a_sintio', q:'¿Qué sentiste en ese momento?', sub:'Puedes elegir varias.', eco:ECO_A.sintio}),
-  ATM({t:'texto', nuc:'a_historia', k:'a_historia', q:'¿Qué parte de tu historia vive en este proyecto?', sub:'Una persona, un lugar, algo que te pasó, algo que nunca dijiste.', eco:ECO_A.historia}),
-  ATM({t:'texto', nuc:'a_p1', k:'a_p1', q:'¿Por qué es importante para ti?', sub:'Ahora vamos a bajar como por una escalera: te voy a preguntar «por qué» un par de veces, cada vez un poco más hondo.', eco:ECO_A.p1}),
-  ATM({t:'texto', nuc:'a_p2', k:'a_p2', q:() => nv('a_p1') ? `Dijiste: «${corto(nv('a_p1'), 90)}». ¿Y eso, por qué te importa?` : '¿Y eso, por qué te importa?', eco:ECO_A.p2}),
-  ATM({t:'texto', nuc:'a_p3', k:'a_p3', q:() => nv('a_p2') ? `Una vez más: «${corto(nv('a_p2'), 90)}». ¿Por qué es importante?` : 'Una vez más: ¿por qué es importante?', sub:'Aquí suele aparecer lo más profundo. Si ya llegaste, puedes saltar.', eco:ECO_A.p3}),
+  ATM({t:'voz', nuc:'a_entrada', q:() => `Ahora vamos hacia adentro de ${nomP()}.`, sub:'Aquí buscamos por qué existe este proyecto. No hay respuestas correctas, y todo se puede saltar.', seguir:'Empezar'}),
+  ATM({t:'texto', nuc:'a_momento', extra:true, k:'a_momento', q:'¿Recuerdas el momento en que apareció esta idea?', sub:'¿Dónde estabas, qué estaba pasando?', eco:ECO_A.momento}),
+  ATM({t:'emocion', nuc:'a_sintio', k:'a_sintio', q:'¿Qué sentiste cuando apareció esta idea?', sub:'Ponerle nombre ya lo calma un poco. Puedes elegir varias.', eco:ECO_A.sintio}),
+  ATM({t:'texto', nuc:'a_historia', extra:true, k:'a_historia', q:'¿Qué parte de tu historia vive en este proyecto?', sub:'Una persona, un lugar, algo que te pasó, algo que nunca dijiste.', eco:ECO_A.historia}),
+  ATM({t:'texto', nuc:'a_p1', k:'a_p1', q:'¿Por qué es importante para ti?', sub:'Vamos a bajar dos peldaños: te pregunto «por qué» dos veces.', eco:ECO_A.p1}),
+  ATM({t:'texto', nuc:'a_p2', k:'a_p2', q:() => nv('a_p1') ? `Dijiste: «${corto(nv('a_p1'), 90)}». ¿Y eso, por qué te importa?` : '¿Y eso, por qué te importa?', sub:'Aquí suele aparecer lo más profundo.', eco:ECO_A.p2}),
+  ATM({t:'texto', nuc:'a_p3', extra:true, k:'a_p3', q:() => nv('a_p2') ? `Una vez más: «${corto(nv('a_p2'), 90)}». ¿Por qué es importante?` : 'Una vez más: ¿por qué es importante?', sub:'Aquí suele aparecer lo más profundo. Si ya llegaste, puedes saltar.', eco:ECO_A.p3}),
   ATM({t:'varias', nuc:'a_valores', k:'a_valores', max:3, q:'¿Qué defiende tu proyecto?', sub:() => escaleraTxt() + ' Ahora elige hasta tres valores.', ops:VALORES, eco:ECO_A.valores}),
-  ATM({t:'texto', nuc:'a_valorpor', k:'a_valorpor', cond:() => sinOtra('a_valores').length > 0, q:() => `¿Por qué ${sinOtra('a_valores')[0] || 'eso'} es tan importante para ti?`, sub:'Unas líneas. Escribir sobre lo que valoras ayuda a sostenerte cuando algo se pone difícil.', eco:ECO_A2.valorpor}),
-  ATM({t:'emocion', nuc:'a_creando', k:'a_creando', q:'¿Qué sientes cuando trabajas en él?', sub:'Puedes elegir varias.', eco:ECO_A.creando}),
+  ATM({t:'texto', nuc:'a_valorpor', extra:true, k:'a_valorpor', cond:() => sinOtra('a_valores').length > 0, q:() => `¿Por qué ${sinOtra('a_valores')[0] || 'eso'} es tan importante para ti?`, sub:'Unas líneas. Escribir sobre lo que valoras ayuda a sostenerte cuando algo se pone difícil.', eco:ECO_A2.valorpor}),
+  ATM({t:'emocion', nuc:'a_creando', extra:true, k:'a_creando', q:'¿Qué sientes cuando trabajas en él?', sub:'Puedes elegir varias.', eco:ECO_A.creando}),
   ATM({t:'texto', nuc:'a_miedo', k:'a_miedo', q:'¿Qué te da miedo de este proyecto?', sub:'Nombrarlo le quita un poco de fuerza.', eco:ECO_A.miedo}),
   ATM({t:'texto', nuc:'a_amiga', k:'a_amiga', cond:() => (nv('a_miedo') || '').trim().length > 2, q:'Si una amiga tuviera ese mismo miedo con su proyecto, ¿qué le dirías?', sub:'Escríbelo con el cariño con que se lo dirías.', eco:ECO_A2.amiga}),
-  ATM({t:'respiro', nuc:'a_respiro', q:'Respiremos un momento.', sub:'Lo que viene es mirar hacia afuera: hacia quien va a recibirlo.', seguir:'Seguir'}),
+  ATM({t:'respiro', nuc:'a_respiro', extra:true, q:'Respiremos un momento.', sub:'Lo que viene es mirar hacia afuera: hacia quien va a recibirlo.', seguir:'Seguir'}),
   ATM({t:'texto', nuc:'a_persona', k:'a_persona', q:'Imagina a una persona concreta encontrándose con tu proyecto.', sub:'¿Quién es? ¿Qué está viviendo en ese momento?', eco:ECO_A.persona}),
   ATM({t:'emocion', nuc:'a_primera', k:'a_primera', q:'¿Qué te gustaría que sienta al encontrarse con él?', sub:'Puedes elegir varias.', eco:ECO_A.mientras}),
-  ATM({t:'texto', nuc:'a_queda', k:'a_queda', q:'Cuando ya no lo tenga en frente, ¿qué te gustaría que le quede?', sub:'Una frase, una sensación, una pregunta, una imagen.', eco:ECO_A.queda}),
+  ATM({t:'texto', nuc:'a_queda', extra:true, k:'a_queda', q:'Cuando ya no lo tenga en frente, ¿qué te gustaría que le quede?', sub:'Una frase, una sensación, una pregunta, una imagen.', eco:ECO_A.queda}),
   ATM({t:'texto', nuc:'a_proposito', k:'a_proposito', q:'Este es tu propósito. ¿Así lo dirías tú?', sub:'Lo armé con tus respuestas. No tiene que ser perfecto: cámbialo hasta que suene a ti.', eco:ECO_A.proposito}),
   ATM({t:'voz', nuc:'a_cierre', q:() => `Esta es la atmósfera de ${nomP()}.`, sub:() => `Cuando se te olvide por qué empezaste, vuelve aquí. Y si quieres, un ejercicio: ${minus(ejercicio().t)} ${ejercicio().d}`, seguir:'Ver el mapa'}),
   // al volver otro día: una visita corta
@@ -987,7 +1054,7 @@ function puntos(id, i, n, val, ends, solo){
 
 function construir(s){
   const d = document.createElement('section');
-  d.className = 'scr' + (s.t==='const' ? ' const' : '') + (s.t==='grav' ? ' gravp' : '') + (s.t==='tab' || s.t==='atm' ? ' tab' : '') + (s.t==='atm' ? ' atmp' : '') + (s.t==='capitulo' ? ' cap' : '') + (s.t==='resumen' && !movil ? ' orbita' : '') + (s.t==='orbita' && !movil ? ' orbita' : '');
+  d.className = 'scr' + (s.t==='const' ? ' const' : '') + (s.t==='grav' ? ' gravp' : '') + (s.t==='viaje' ? ' viaje' : '') + (s.t==='mapaP' ? ' mapap' : '') + (s.t==='tab' || s.t==='atm' ? ' tab' : '') + (s.t==='atm' ? ' atmp' : '') + (s.t==='capitulo' ? ' cap' : '') + (s.t==='resumen' && !movil ? ' orbita' : '') + (s.t==='orbita' && !movil ? ' orbita' : '');
   let h = '';
   switch(s.t){
     case 'capitulo':
@@ -1058,6 +1125,10 @@ function construir(s){
       h = cieloHTML(); break;
     case 'grav':
       h = gravHTML(); break;
+    case 'viaje':
+      h = viajeHTML(); break;
+    case 'mapaP':
+      h = mapaPHTML(); break;
     case 'final':
       h = cabeza(s) + `<div class="acciones aparece"><button type="button" class="link" data-acc="reiniciar" style="color:var(--gris)">Empezar de nuevo</button></div>`; break;
   }
@@ -1490,6 +1561,8 @@ function ir(i, dir){
   actual = i; const s = S[i];
   if(s.t !== 'const'){ enConst = false; olaCielo.tx = 0; olaCielo.tz = 0; }
   if(s.t !== 'grav'){ enGrav = false; if(gravPlan) pararGrav(); }
+  if(s.t !== 'viaje'){ enViaje = false; if(viajeCtl && miaPiensa){ viajeCtl.abort(); miaPiensa = false; } turnoGuia++; }
+  if(s.t !== 'mapaP') enMapaP = false;
   if(s.nuc === 'idea') ideaAlEntrar = (R[s.id] || '').trim();
   if(s.nuc === 'cierre'){
     const pp = R.planetas[planetaAbierto];
@@ -1501,7 +1574,7 @@ function ir(i, dir){
   if(s.nuc === 'a_proposito' && !(R[s.id] || '').trim()){ R[s.id] = propositoPropuesto(); guardar(); }
   if(s.nuc === 'a_cierre'){
     const pp = R.planetas[planetaAbierto];
-    if(!pp.atm){ pp.atm = true; R[nid('a_visitas')] = (nv('a_visitas') || []).concat({f: hoyIso(), e: sinOtra('a_creando')}); }
+    if(!pp.atm){ pp.atm = true; R[nid('a_visitas')] = (nv('a_visitas') || []).concat({f: hoyIso(), e: sinOtra('a_creando').length ? sinOtra('a_creando') : sinOtra('a_sintio')}); }
     guardar();
   }
   if(s.t === 'atm'){
@@ -1515,6 +1588,7 @@ function ir(i, dir){
   if(s.t === 'tab' || s.t === 'atm'){ requestAnimationFrame(ajustarTab); setTimeout(ajustarTab, 400); }
   if(s.t === 'const') armarCielo();
   if(s.t === 'grav' && gravModo === 'medita') pintarGrav();
+  if(s.t === 'viaje'){ pintarZonas(); notaIA(); }
   requestAnimationFrame(() => requestAnimationFrame(() => nuevo.classList.add('in')));
   // índice y contador
   if(s.t!=='resumen' && !s.pl){ R._ultimo = i; if(i > (R._lejos ?? -1)) R._lejos = i; guardar(); }   // _lejos: lo más lejos que llegaste
@@ -1531,12 +1605,17 @@ function ir(i, dir){
   if(s.t==='orbita'){ planetaSel = -1; armarOrbita(); } else planetaSel = -1;
   if(!s.pl){ planetaAbierto = -1; nucModo = null; atmModo = null; }
   // dentro de un planeta: la web se vuelve negra y el nombre del proyecto reemplaza a MIA
-  const enP = !!s.pl;
+  const enP = !!s.pl && s.t !== 'viaje' && s.t !== 'mapaP', enPro = s.t === 'viaje' || s.t === 'mapaP';
   document.body.classList.toggle('en-planeta', enP);
+  document.body.classList.toggle('en-proyecto', enPro);
+  zonasNav.classList.toggle('visible', !movil && s.t === 'viaje');
   document.body.classList.toggle('en-nucleo', !!s.nuc);
   document.body.classList.toggle('en-tablero', s.t === 'tab' || s.t === 'atm');
   document.body.classList.toggle('en-const', s.t === 'const');
-  if(planetaAbierto >= 0) document.body.style.setProperty('--acento', acentoPlaneta());
+  // el logo grande solo aparece cuando aporta: al llegar, en Mi órbita y al volver
+  document.body.classList.toggle('en-encuesta', (!s.pl && !s.intro && !s.saludo && s.t !== 'orbita' && s.t !== 'final') || enPro);
+  if(planetaAbierto >= 0) document.body.style.setProperty('--acento', enPro ? '#111' : acentoPlaneta());
+  if(enPro) marcarSecciones();
   if(enP){ marcarSecciones(); const pp = (R.planetas || [])[planetaAbierto] || {}; $('.marca-proyecto').textContent = pp.nombre || 'Mi planeta'; $('.marca-proyecto').style.setProperty('--n', (pp.nombre || 'Mi planeta').length); paletaObj = neon(planetaAbierto); }
   introTimers.forEach(clearTimeout); introTimers = []; introPaso = -1;
   if(s.t==='intro3'){
@@ -1556,6 +1635,8 @@ function siguienteIndice(dir){
   return (j>=0 && j<S.length) ? j : -1;
 }
 function mover(dir){
+  if(S[actual] && S[actual].t === 'viaje'){ moverViaje(dir); return; }
+  if(S[actual] && S[actual].t === 'mapaP') return;
   if(respirando){ if(pausaLibre) return; terminarRespiro(true); }
   if(dir>0) pendiente();
   const s = S[actual];
@@ -1574,7 +1655,7 @@ function avisar(){
 function actualizarEstado(){
   const s = S[actual]; if(!s) return;
   const ok = completo(s);
-  flecha.hidden = siguienteIndice(1) < 0;
+  flecha.hidden = s.t === 'viaje' ? false : siguienteIndice(1) < 0 || s.t === 'mapaP';
   const volver = hastaDondeIba() >= 0;
   flecha.classList.toggle('listo', (ok || volver) && !(respirando && pausaLibre));
   flecha.setAttribute('aria-label', volver ? 'Volver a donde ibas' : ok ? 'Seguir' : 'Responde o salta para seguir');
@@ -1680,7 +1761,7 @@ document.addEventListener('click', e => {
     if(a==='salirIntro'){ ir(S.findIndex(x => x.t === 'planeta'), -1); bloquear(900); return; }
     if(a==='irGrav'){ const hoy = sinOtra('a_hoy'); R[nid('a_visitas')] = (nv('a_visitas') || []).concat({f: hoyIso(), e: hoy}); R[nid('a_hoy')] = []; guardar(); abrirGrav({min: 3, antes: hoy}); return; }
     if(a==='verIntro'){ introPlaneta = true; ir(S.findIndex(x => x.pIntro), 1); bloquear(900); }
-    if(a==='atmConversar'){ atmModo = 'conv'; ir(S.findIndex(x => x.nuc === 'a_momento'), 1); bloquear(900); }
+    if(a==='atmConversar'){ atmModo = 'conv'; ir(S.findIndex(x => x.nuc === 'a_sintio'), 1); bloquear(900); }
     if(a==='conversar'){ nucModo = 'conv'; ir(S.findIndex(x => x.nuc === 'idea'), 1); bloquear(900); }
     if(a==='volverPlaneta'){ nucModo = null; ir(S.findIndex(x => x.t === 'planeta'), -1); bloquear(900); }
     if(a==='vuelta'){
@@ -1707,7 +1788,7 @@ document.addEventListener('click', e => {
   const ba = e.target.closest('.barra-planeta [data-ap]');
   if(ba){ document.querySelector('.menu .solo-web[data-ap="jardin"]').click(); return; }
   const sec = e.target.closest('[data-seccion]');
-  if(sec){ const k = +sec.dataset.seccion; if(k === 0 && planetaAbierto >= 0) abrirNucleo(); else if(k === 1 && planetaAbierto >= 0 && secAbierta(1)) abrirAtmosfera(); else if(k === 2 && planetaAbierto >= 0 && secAbierta(2)) abrirConst(); else if(k === 3 && planetaAbierto >= 0 && secAbierta(3)) abrirGrav(); else avisoSeccion(k); return; }
+  if(sec){ const k = +sec.dataset.seccion; if(k === 4 && planetaAbierto >= 0) abrirViaje(); else if(k === 5 && planetaAbierto >= 0) abrirMapaP(); else if(k === 0 && planetaAbierto >= 0) abrirNucleo(); else if(k === 1 && planetaAbierto >= 0 && secAbierta(1)) abrirAtmosfera(); else if(k === 2 && planetaAbierto >= 0 && secAbierta(2)) abrirConst(); else if(k === 3 && planetaAbierto >= 0 && secAbierta(3)) abrirGrav(); else avisoSeccion(k); return; }
   const ed = e.target.closest('[data-editar]');
   if(ed){ nucModo = 'edit'; nucEditar = +ed.dataset.editar; ir(nucEditar, 1); bloquear(900); return; }
   const ay = e.target.closest('.ayuda');
@@ -1919,10 +2000,16 @@ const PAL = [
   ['#FFF0B5','#FFD178','#FF9C79','#F2789F','#B888E7','#7CA3EF','#5EC3BE','#55B066'],
   ['#F6F4FC','#E9E6F7','#DAD6F1','#CBC6EB','#BAB3E4','#A8A0DC','#968DD4','#847ACB'],   // 9: órbita, planetas aún sin crear (pálidos)
 ].map(p => p.map(hex));
-const PLANETA_TONOS = [1,2,3,4,5,6,7].map(k => [PAL[k][2], PAL[k][4], PAL[k][6]].map(c => `rgb(${c[0]},${c[1]},${c[2]})`));
+// las paletas de los planetas: las de los capítulos y tres más, para que los once sean distintos
+const PLANETA_PAL = [1,2,3,4,5,6,7,8].map(k => PAL[k]).concat([
+  ['#FFE9E0','#FFC9B5','#FFA48C','#F07F7A','#C9707E','#7FB7B0','#4E9A97','#2F6F78'],
+  ['#F7E6FF','#E8C6FA','#D3A2F2','#B983E8','#9C6ADE','#F29C8C','#E8775E','#B8523F'],
+  ['#E5FBF3','#BFF0DE','#93E1C6','#6CCFB4','#4FB3B5','#4A8FC4','#3C6CB8','#2C4A94'],
+].map(p => p.map(hex)));
+const PLANETA_TONOS = PLANETA_PAL.map(p => [p[2], p[4], p[6]].map(c => `rgb(${c[0]},${c[1]},${c[2]})`));
 // MIA neón (dentro de un planeta): la paleta del planeta, de oscura a brillante, para que brille sobre el negro
 function neon(k){
-  const base = PAL[(k >= 0 ? k : 0) % 7 + 1];
+  const base = PLANETA_PAL[(k >= 0 ? k : 0) % PLANETA_PAL.length];
   return base.slice().reverse().map(([r,g,b], i) => {
     // más saturado y luminoso: se aleja del gris para brillar sobre el negro
     const m = (r + g + b)/3, sat = 1.35, luz = .7 + i*.06;
@@ -1967,11 +2054,11 @@ const ESC_PC = {
   centroAlto: {x:.36, y:.47, s:1.0, d:0},
   grande:     {x:.35, y:.5,  s:1.25,d:0},
   zoomIzq:    {x:.04, y:.8,  s:1.9, d:0},   // se acerca y se sale por la izquierda
-  zoomAbajo:  {x:.3,  y:1.1, s:2.3, d:0},   // gigante, asoma desde abajo
+  zoomAbajo:  {x:.26, y:1.1, s:2.3, d:0},   // gigante, asoma desde abajo
   lejos:      {x:.4,  y:.42, s:.3,  d:0},   // se aleja, queda pequeñita
   dentro:     {x:.6,  y:.62, s:3.0, d:0},   // zoom a una parte de la esfera
   cinta:      {x:.5,  y:.5,  s:1.1, d:1},   // se deshace en una cinta de puntos
-  anillo:     {x:.34, y:.5,  s:.6,  d:0},
+  anillo:     {x:.3,  y:.5,  s:.6,  d:0},
   rueda:      {x:.32, y:.5,  s:.5,  d:0},
   mapa:       {x:.6,  y:.52, s:.5,  d:0},
   orbita:     {x:.6,  y:.55, s:.5,  d:0},
@@ -2032,6 +2119,8 @@ function objetivoAvatar(s){
     }
   }
   else if(t==='grav') e = 'grav';
+  else if(t==='viaje') e = RECORRIDO[Math.floor(vPag / POR_TRAMO) % RECORRIDO.length];   // al bajar, MIA viaja como en Mi centro
+  else if(t==='mapaP') e = movil ? 'cielo' : 'tablero';
   else if(t==='const') e = 'cielo';
   else if(t==='planeta') e = 'planeta';   // al volver: el avatar completo te saluda
   else if(t==='rueda') e = 'rueda';
@@ -2043,6 +2132,7 @@ function objetivoAvatar(s){
     e = RECORRIDO[(tramo + s.cap) % RECORRIDO.length];
   }
   if(t==='orbita') paletaObj = PAL[9];
+  else if(t==='viaje' || t==='mapaP') paletaObj = PLANETA_PAL[Math.max(0, planetaAbierto) % PLANETA_PAL.length];   // en blanco, los colores del planeta sin neón
   else if(s.pl) paletaObj = neon(planetaAbierto);
   else if(t!=='emocion') paletaObj = PAL[s.cap];
   // dentro de un planeta (en computador), MIA se queda abajo a la izquierda; salvo cuando eliges emociones (las rodea) o cuando respiras con ella
@@ -2058,7 +2148,8 @@ function objetivoAvatar(s){
 // Pequeñas bolas de la rueda de la vida alrededor de la esfera
 const RUEDA_PTS = Array.from({length:8}, () => Array.from({length:170}, () => { const a=Math.random()*Math.PI*2, r=Math.sqrt(Math.random()); return [Math.cos(a)*r, Math.sin(a)*r]; }));
 
-const grupos = Array.from({length:58}, () => []);   // 0-15: esfera; 16-57: los 7 planetas (3 tonos × espalda y frente)
+const NP = 11;   // cuántos planetas caben en Mi órbita
+const grupos = Array.from({length:16 + NP*6}, () => []);   // 0-15: esfera; desde 16: los planetas (3 tonos × espalda y frente)
 
 // ---- Mi órbita: el avatar se divide en 6 planetas que flotan en una órbita ----
 let orbOn = 0, OK = null, OU = null, OV = null, OW = null, OZ = null, OT = null, planetaSel = -1;
@@ -2077,7 +2168,7 @@ const CHAKRA_TONOS_VIEJOS = [
 const orb = {x:0, y:0, rx:1, ry:1, pr:40};
 // 7 planetas, uno por cada color de los chakras (en tonos suaves)
 const CHAKRAS = [['raíz','#E5675F'],['sacro','#F2994A'],['plexo','#F2C94C'],['corazón','#6DBE7A'],['garganta','#5DB2E3'],['tercer ojo','#6273D9'],['corona','#A87ADB']];
-const PLA = Array.from({length:7}, (_,k) => ({k, x:0, y:0, r:40, tam:1, a0: -Math.PI/2 + k/7*Math.PI*2 + Math.sin(k*1.9)*.14}));
+const PLA = Array.from({length:NP}, (_,k) => ({k, x:0, y:0, r:40, tam:1, a0: -Math.PI/2 + k/NP*Math.PI*2 + Math.sin(k*1.9)*.14}));
 let planetaOn = 0;
 // Las olas del interior de un planeta: un paisaje de puntos blancos que sube desde abajo hasta la mitad (como el video de referencia)
 function dibujarOlas(t, al){
@@ -2117,6 +2208,8 @@ let orbPrevia = false, introPaso = -1, introTimers = [];
 const LUGARES = [
   {u:.08, v:.18, e:1.2}, {u:.42, v:.06, e:.7}, {u:.80, v:.16, e:1.0}, {u:.30, v:.56, e:.85},
   {u:.66, v:.50, e:1.35}, {u:.08, v:.90, e:.75}, {u:.92, v:.86, e:.6},
+  // cuatro más, para completar la pantalla
+  {u:.98, v:.44, e:.72}, {u:.50, v:.94, e:.85}, {u:.61, v:.24, e:.55}, {u:.24, v:.33, e:.5},
 ];
 function ubicarOrbita(){
   let c;
@@ -2127,13 +2220,13 @@ function ubicarOrbita(){
 function armarOrbita(){
   ubicarOrbita();
   OK = new Uint8Array(N); OU = new Float32Array(N); OV = new Float32Array(N); OW = new Float32Array(N); OZ = new Float32Array(N); OT = new Uint8Array(N);
-  const porPlaneta = Math.min(2000, Math.floor(N*.066));
+  const porPlaneta = Math.min(2000, Math.floor(N*.045));
   for(let i=0;i<N;i++){
-    const f = i < porPlaneta*7 ? 1 + (i % 7) : i < porPlaneta*7 + 3200 ? 8 : i < porPlaneta*7 + 5000 ? 9 : 0;   // 1-7 planetas, 8 órbita, 9 polvo, 0 reserva
+    const f = i < porPlaneta*NP ? 1 + (i % NP) : i < porPlaneta*NP + 3200 ? NP + 1 : i < porPlaneta*NP + 5000 ? NP + 2 : 0;   // planetas, órbita, polvo y reserva
     OK[i] = f;
-    if(f >= 1 && f <= 7){ const y = Math.random()*2-1, r = Math.sqrt(1-y*y), a = Math.random()*Math.PI*2, dd = Math.random() < .7 ? 1 : Math.cbrt(Math.random()); OU[i] = Math.cos(a)*r*dd; OV[i] = y*dd; OW[i] = Math.sin(a)*r*dd; }
-    else if(f === 8){ OU[i] = Math.random()*Math.PI*2; OV[i] = Math.random()-.5; }
-    else if(f === 9){ const a = Math.random()*Math.PI*2, rr = Math.sqrt(Math.random()); OU[i] = Math.cos(a)*rr; OV[i] = Math.sin(a)*rr; }
+    if(f >= 1 && f <= NP){ const y = Math.random()*2-1, r = Math.sqrt(1-y*y), a = Math.random()*Math.PI*2, dd = Math.random() < .7 ? 1 : Math.cbrt(Math.random()); OU[i] = Math.cos(a)*r*dd; OV[i] = y*dd; OW[i] = Math.sin(a)*r*dd; }
+    else if(f === NP + 1){ OU[i] = Math.random()*Math.PI*2; OV[i] = Math.random()-.5; }
+    else if(f === NP + 2){ const a = Math.random()*Math.PI*2, rr = Math.sqrt(Math.random()); OU[i] = Math.cos(a)*rr; OV[i] = Math.sin(a)*rr; }
     else { const y = Math.random()*2-1, r = Math.sqrt(1-y*y), a = Math.random()*Math.PI*2; OU[i] = Math.cos(a)*r; OV[i] = y; OW[i] = Math.sin(a)*r; }   // de reserva: rellenan el planeta elegido
   }
   armarBotonesPlanetas();
@@ -2368,10 +2461,10 @@ function resolverSug(si){
 function nomPlaneta(t){ let r = ''; for(const w of String(t).toUpperCase().split(/\s+/)){ const n = r ? r + ' ' + w : w; if(n.length > 12) break; r = n; } return r || String(t).toUpperCase().slice(0, 12); }
 function pedirPlaneta(){
   const b = tablero(), g = buscarG(cSel), gr = g && constelaciones().find(x => x.gs.includes(g)); if(!gr) return;
-  const libre = [0,1,2,3,4,5,6].find(k => !((R.planetas || [])[k] || {}).nombre);
+  const libre = Array.from({length: NP}, (_, k) => k).find(k => !((R.planetas || [])[k] || {}).nombre);
   const caja = b.querySelector('.caja-c');
   caja.innerHTML = libre == null
-    ? `<p class="q">Tu órbita ya tiene siete planetas.</p><p class="sub">Para crear uno nuevo, primero tiene que quedar un lugar libre.</p><div class="acciones"><button type="button" class="link" data-cacc="cerrarCaja">Entendido</button></div>`
+    ? `<p class="q">Tu órbita ya tiene once planetas.</p><p class="sub">Para crear uno nuevo, primero tiene que quedar un lugar libre.</p><div class="acciones"><button type="button" class="link" data-cacc="cerrarCaja">Entendido</button></div>`
     : `<p class="q">¿Quieres que esta constelación sea un planeta nuevo?</p><p class="sub">Sus ${gr.gs.length} ideas se copian a un proyecto propio en Mi órbita. Aquí se quedan igual.</p>`
       + `<label class="pista" for="nomPlC">Nombre del planeta</label><input id="nomPlC" class="campo" maxlength="12" value="${esc(nomPlaneta(nombreGrupo(gr)))}">`
       + `<div class="acciones"><button type="button" class="link" data-cacc="crearPl">Sí, crear el planeta</button><button type="button" class="link" data-cacc="cerrarCaja" style="color:var(--gris)">Ahora no</button></div>`;
@@ -2657,20 +2750,19 @@ function abrirPlaneta(k){
   const pp = (R.planetas || [])[k];
   preguntaVuelta = !!(pp && pp.nucleo && pp.visto && Date.now() - pp.visto > 6*3600e3);
   if(pp){ pp.visto = Date.now(); guardar(); }
-  introPlaneta = !!(pp && !pp.intro);
-  const j = introPlaneta ? S.findIndex(x => x.pIntro) : S.findIndex(x => x.t==='planeta');
-  ir(j, 1); bloquear(900);
+  introPlaneta = false; preguntaVuelta = false;
+  abrirViaje();
 }
 // Núcleo siempre está abierto; los otros tres se abren cuando el planeta termina su Núcleo (R.planetas[k].nucleo)
 // MIENTRAS CONSTRUIMOS: true = todos los apartados abiertos para poder revisarlos y editarlos.
 // Para la versión final, cambiar a false (así solo Núcleo está abierto al principio).
 const CONSTRUYENDO = true;
-function secAbierta(k){ return CONSTRUYENDO || k === 0 || !!((R.planetas || [])[planetaAbierto] || {}).nucleo; }
+function secAbierta(k){ return CONSTRUYENDO || k === 0 || k === 4 || k === 5 || !!((R.planetas || [])[planetaAbierto] || {}).nucleo; }
 function marcarSecciones(){
   document.querySelectorAll('.menu [data-seccion], .barra-planeta [data-seccion]').forEach(b => {
     const ab = secAbierta(+b.dataset.seccion);
     b.classList.toggle('cerrada', !ab);
-    const sk = S[actual] && S[actual].t === 'grav' ? 3 : S[actual] && S[actual].t === 'const' ? 2 : S[actual] && S[actual].nuc ? (S[actual].ap === 'atm' ? 1 : 0) : -1;
+    const sk = S[actual] && S[actual].t === 'viaje' ? 4 : S[actual] && S[actual].t === 'mapaP' ? 5 : S[actual] && S[actual].t === 'grav' ? 3 : S[actual] && S[actual].t === 'const' ? 2 : S[actual] && S[actual].nuc ? (S[actual].ap === 'atm' ? 1 : 0) : -1;
     b.classList.toggle('on', +b.dataset.seccion === sk);
     b.toggleAttribute('aria-disabled', !ab);
   });
@@ -2707,17 +2799,30 @@ function moverPlanetas(t){
 // color de cada punto: planetas pálidos (aún sin crear) con frente y espalda; la órbita y el polvo, muy suaves
 function gOrbita(i){
   const k = (OK[i] === 0 && planetaSel >= 0 && i % 2) ? planetaSel + 1 : OK[i];
-  if(k >= 1 && k <= 7) return 16 + (k-1)*6 + OT[i]*2 + (OZ[i] > 0 ? 1 : 0);   // cada planeta: 3 tonos de su gama
-  return k === 8 ? 3 : 1;
+  if(k >= 1 && k <= NP) return 16 + (k-1)*6 + OT[i]*2 + (OZ[i] > 0 ? 1 : 0);   // cada planeta: 3 tonos de su gama
+  return k === NP + 1 ? 3 : 1;
 }
-function tOrbita(i){ const k = (OK[i] === 0 && planetaSel >= 0 && i % 2) ? planetaSel + 1 : OK[i]; return k >= 1 && k <= 7 ? 1.5 : 0; }   // sin la línea de la órbita   // sin polvo dentro de la órbita
+function tOrbita(i){ const k = (OK[i] === 0 && planetaSel >= 0 && i % 2) ? planetaSel + 1 : OK[i]; return k >= 1 && k <= NP ? 1.5 : 0; }   // sin la línea de la órbita   // sin polvo dentro de la órbita
 
 // ---- "Lo que encontramos": el avatar se desarma y dibuja tu momento para crear, con el mismo orden que Mi órbita ----
-let mapaOn = 0, MX = null, MY = null, MDX = null, MDY = null, MG = null, MS = null, NODOS = [];
+let mapaOn = 0, MX = null, MY = null, MDX = null, MDY = null, MDZ = null, MW = null, MT = null, MG = null, MS = null, NODOS = [];
+const LUG_MAPA = [0, 2, 3, 4, 5, 6];   // los mismos lugares que los planetas de Mi órbita
 const mapa = {x:0, y:0, ux:1, uy:1, pr:40};
 function ubicarMapa(){
   ubicarOrbita();   // misma órbita, mismo lugar y mismo tamaño que los planetas
   mapa.x = orb.x; mapa.y = orb.y; mapa.ux = orb.rx; mapa.uy = orb.ry; mapa.pr = orb.pr;
+}
+// las bolitas del reporte se mueven igual que los planetas de Mi órbita: cada una en su pequeña órbita
+function moverNodos(t){
+  ubicarMapa();
+  NODOS.forEach((o, k) => {
+    const L = o.L, ro = 8 + (k % 3)*6, vel2 = .22 + k*.035;
+    const x = orb.x0 + L.u*(orb.x1 - orb.x0) + Math.cos(t*vel2 + k*1.7)*ro, y = orb.y0 + L.v*(orb.y1 - orb.y0) + Math.sin(t*vel2 + k*1.7)*ro*.7;
+    const hov = cursor.on && o.px !== null && Math.hypot(cursor.x - o.px, cursor.y - o.py) < o.pr*1.3;
+    o.tam = mix(o.tam, hov ? 1.18 : 1, .06);
+    o.px = o.px === null ? x : mix(o.px, x, .05); o.py = o.py === null ? y : mix(o.py, y, .05);
+    o.pr = orb.pr * o.tam * o.e;
+  });
 }
 // Una reflexión corta (sin IA): frases armadas con las respuestas, en el tono de MIA
 function reflexionDificil(){
@@ -2757,20 +2862,19 @@ function armarMapa(){
     {n:'Tus ideas', v: ideasTxt(R.herramientas||[]), w: largo(R.herramientas)},
     {n:'Te mueve', v: (R.mueve||[]).length ? (MUEVE[R.mueve[0]] || 'Vuelve a lo que te mueve cuando pierdas el impulso.') : '', w: largo(R.mueve)},
   ];
-  NODOS.forEach((o,k) => { o.a = -Math.PI/3 + k/6*Math.PI*2;   // ninguna bolita justo abajo: deja espacio a los textos
-    o.x = Math.cos(o.a); o.y = Math.sin(o.a); o.r = .75 + .4*o.w; });
-  MX = new Float32Array(N); MY = new Float32Array(N); MDX = new Float32Array(N); MDY = new Float32Array(N); MG = new Uint8Array(N); MS = new Float32Array(N);
+  // cada bolita es un planeta: flota en su lugar, gira como esfera y crece si el cursor se acerca
+  NODOS.forEach((o,k) => { o.L = LUGARES[LUG_MAPA[k]]; o.e = .75 + .5*o.w; o.tam = 1; o.px = null; o.py = null; o.pr = 40; });
+  MX = new Float32Array(N); MY = new Float32Array(N); MDX = new Float32Array(N); MDY = new Float32Array(N); MDZ = new Float32Array(N); MW = new Float32Array(N); MT = new Uint8Array(N); MG = new Uint8Array(N); MS = new Float32Array(N);
   const pesos = NODOS.map(o => .5 + o.w), suma = pesos.reduce((a,b) => a+b, 0);
-  const cortes = [['anillo',.1]].concat(NODOS.map((o,k) => ['n'+k, .42*pesos[k]/suma])).concat([['resto',1]]);
+  const cortes = NODOS.map((o,k) => ['n'+k, .4*pesos[k]/suma]).concat([['resto',1]]);
   for(let i=0;i<N;i++){
     let f = i/N, grupo = 'resto';
     for(const [nom, fr] of cortes){ if(f < fr){ grupo = nom; break; } f -= fr; }
     const r1 = Math.random(), a = Math.random()*Math.PI*2;
     let x = 0, y = 0, dx = 0, dy = 0, g = 1, s = 0;
-    if(grupo==='anillo'){ x = Math.cos(a)*(1 + (r1-.5)*.012); y = Math.sin(a)*(1 + (r1-.5)*.012); g = 2; s = 1.2; }
-    else if(grupo[0]==='n'){ const k = +grupo.slice(1), o = NODOS[k], yy = r1*2-1, rr = Math.sqrt(1-yy*yy); x = o.x; y = o.y; dx = Math.cos(a)*rr*o.r; dy = yy*o.r; g = 9 + k; s = 1.6; }   // como los planetas: una esfera de puntos
-    else { const o = NODOS[i % 6]; x = o.x; y = o.y; }   // los que sobran se esconden dentro de las bolitas
-    MX[i] = x; MY[i] = y; MDX[i] = dx; MDY[i] = dy; MG[i] = g; MS[i] = s;
+    if(grupo[0]==='n'){ const k = +grupo.slice(1), yy = r1*2-1, rr = Math.sqrt(1-yy*yy), dd = Math.random() < .7 ? 1 : Math.cbrt(Math.random()); MDX[i] = Math.cos(a)*rr*dd; MDY[i] = yy*dd; MDZ[i] = Math.sin(a)*rr*dd; g = 9 + k; s = 1.5; }   // una esfera de puntos, como los planetas
+    else { g = 1; s = 0; }   // los que sobran se esconden dentro de las bolitas
+    MX[i] = x; MY[i] = y; MG[i] = g; MS[i] = s;
   }
   ubicarMapa();
 }
@@ -2785,7 +2889,8 @@ function etiquetasMapa(al){
   const fs = movil ? 11 : 13.5;
   ctx.save(); ctx.globalAlpha = al; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   NODOS.forEach(o => {
-    const cx = mapa.x + o.x*mapa.ux, cy = mapa.y + o.y*mapa.uy + o.r*mapa.pr + 8;
+    if(o.px === null) return;
+    const cx = o.px, cy = o.py + o.pr + 8;
     ctx.font = `${fs}px Belleza, Optima, sans-serif`; ctx.fillStyle = '#111'; ctx.fillText(o.n, cx, cy);
     if(!movil && o.v){ ctx.fillStyle = '#8c8c8c'; ctx.font = `${fs - .5}px Belleza, Optima, sans-serif`; partir(o.v, 175).slice(0,3).forEach((ln, q) => ctx.fillText(ln, cx, cy + (q+1)*(fs + 4))); }
   });
@@ -2870,6 +2975,9 @@ function cuadro(ms){
   pulso *= .94;
   if(respiro.activa){ const q = clamp((performance.now()-respiro.inicio)/respiro.dur, 0, 1); respiro.valor = mix(respiro.desde, respiro.hasta, ease(q)); }
   else respiro.valor = mix(respiro.valor, 1, .05);
+  if(miaPiensa && !respiro.activa && !reduce) respiro.valor = 1 + .045*Math.sin(ms/1000*2.4);
+  const sF = S[actual], formaObj = sF && sF.pl && (sF.t === 'viaje' || sF.t === 'mapaP') ? .16 + .84*formaDe(planetaAbierto) : 1;
+  formaVis = reduce ? formaObj : mix(formaVis, formaObj, .015);
 
   const enOrbita = !!(S[actual] && (S[actual].t==='orbita' || (S[actual].t==='intro3' && introPaso >= 1)));
   orbPrevia = !!(S[actual] && S[actual].t==='intro3');
@@ -2879,11 +2987,12 @@ function cuadro(ms){
   const enMapa = !!(S[actual] && S[actual].t==='resumen');
   if(enMapa && !MX) armarMapa();
   mapaOn = reduce ? (enMapa ? 1 : 0) : mix(mapaOn, enMapa ? 1 : 0, enMapa ? .011 : .03);
+  if(mapaOn > .001 && MX) moverNodos(reduce ? 0 : ms/1000);
   const R0 = Math.min(W,H) * (movil ? .3 : .27) * Math.max(.05, est.s) * respiro.valor;
   let cx = est.x*W, cy = est.y*H;
   if(cursor.on && !reduce){ cx += (cursor.x-cx)*.03; cy += (cursor.y-cy)*.03; }
   // dentro de un planeta MIA flota despacio por el cielo negro
-  const enPl = !!(S[actual] && S[actual].pl);
+  const enPl = !!(S[actual] && S[actual].pl && S[actual].t !== 'viaje' && S[actual].t !== 'mapaP');
   const enNuc = !!(S[actual] && S[actual].nuc);
   nucOn = reduce ? (enNuc ? 1 : 0) : mix(nucOn, enNuc ? 1 : 0, .04);
   const enTab = !!(S[actual] && (S[actual].t === 'tab' || S[actual].t === 'atm')); tabOn = reduce ? (enTab ? 1 : 0) : mix(tabOn, enTab ? 1 : 0, .05);
@@ -2915,6 +3024,11 @@ function cuadro(ms){
     // forma orgánica: el contorno ondula como una gota, en vez de un círculo
     if(toque > .01){ const an = Math.atan2(y2, x1); r *= 1 + toque*(.13*Math.sin(3*an + t*.8) + .07*Math.sin(5*an - t*1.1 + 1.7)); }
     let px = cx + x1*R0*r*p, py = cy + y2*R0*r*p;
+    let polvo = 0;
+    if(formaVis < .995){
+      polvo = ease(clamp((P[j+5] - formaVis)*7 + .5, 0, 1));   // 1 = punto suelto, todavía sin lugar
+      if(polvo > 0){ const an = P[j+3]*6.2832 + t*(.04 + P[j+4]*.05)*(miaPiensa ? 3 : 1), Rd = Math.min(R0, Math.min(W, H)*.3), rr = Rd*(1.12 + P[j+4]*.85 + .08*Math.sin(t*.4 + i)); px = mix(px, cx + Math.cos(an)*rr, polvo); py = mix(py, cy + Math.sin(an)*rr*.82, polvo); }
+    }
     if(d > .001){
       const e = ease(clamp(d*1.5 - P[j+5]*.5, 0, 1));
       const tx = P[j+3]*(W+80) - 40 + Math.sin(t*.4 + i)*5;
@@ -2925,7 +3039,14 @@ function cuadro(ms){
     if(mapaOn > .001 && MX){
       // el avatar se desarma y sus puntos viajan (en curva) a dibujar el mapa
       me = ease(clamp(mapaOn*1.6 - P[j+5]*.6, 0, 1));
-      const mx = mapa.x + MX[i]*mapa.ux + MDX[i]*mapa.pr + Math.sin(t*.5 + i)*1.2, my = mapa.y + MY[i]*mapa.uy + MDY[i]*mapa.pr + Math.cos(t*.45 + i*.7)*1.2;
+      let mx, my;
+      if(MG[i] >= 9){
+        const k = MG[i] - 9, o = NODOS[k], c2 = Math.cos(t*.25 + k), s2 = Math.sin(t*.25 + k);
+        const u = MDX[i]*c2 + MDZ[i]*s2, w = -MDX[i]*s2 + MDZ[i]*c2;
+        mx = o.px + u*o.pr; my = o.py + MDY[i]*o.pr; MW[i] = w;
+        const nn = Math.sin(u*2.2 + t*.35 + k) + Math.sin(MDY[i]*2.6 - t*.28 + k*.6) + Math.sin(w*2.0 + t*.22 + k*1.7);
+        MT[i] = nn < -.55 ? 0 : nn < .65 ? 1 : 2;
+      } else { const o = NODOS[i % NODOS.length]; mx = o.px; my = o.py; }
       const giro = Math.sin(me*Math.PI) * 40 * (P[j+4] - .5);
       px = mix(px, mx, me) + giro; py = mix(py, my, me) - giro*.6;
     }
@@ -2935,16 +3056,16 @@ function cuadro(ms){
       mo = ease(clamp(orbOn*1.6 - P[j+5]*.6, 0, 1));
       const k = (OK[i] === 0 && planetaSel >= 0 && i % 2) ? planetaSel + 1 : OK[i];   // al elegir un planeta, los puntos de reserva lo rellenan
       let ox, oy;
-      if(k >= 1 && k <= 7){
+      if(k >= 1 && k <= NP){
         const pl = PLA[k-1], ca2 = Math.cos(t*.25 + k), sa2 = Math.sin(t*.25 + k);
         const u = OU[i]*ca2 + OW[i]*sa2, w = -OU[i]*sa2 + OW[i]*ca2;
         ox = pl.x + u*pl.r; oy = pl.y + OV[i]*pl.r; OZ[i] = w;
         // manchas de color que se mueven despacio sobre la superficie, como en el avatar
         const n = Math.sin(u*2.2 + t*.35 + k) + Math.sin(OV[i]*2.6 - t*.28 + k*.6) + Math.sin(w*2.0 + t*.22 + k*1.7);
         OT[i] = n < -.55 ? 0 : n < .65 ? 1 : 2;
-      } else if(k === 8){ const a = OU[i] + t*.012; ox = orb.x + Math.cos(a)*orb.rx*(1 + OV[i]*.012); oy = orb.y + Math.sin(a)*orb.ry*(1 + OV[i]*.012); }
-      else if(k === 9){ ox = orb.x + OU[i]*orb.rx*1.25 + Math.sin(t*.3 + i)*3; oy = orb.y + OV[i]*orb.ry*1.25 + Math.cos(t*.27 + i)*3; }
-      else { const pl = PLA[i%7]; ox = pl.x; oy = pl.y; }
+      } else if(k === NP + 1){ const a = OU[i] + t*.012; ox = orb.x + Math.cos(a)*orb.rx*(1 + OV[i]*.012); oy = orb.y + Math.sin(a)*orb.ry*(1 + OV[i]*.012); }
+      else if(k === NP + 2){ ox = orb.x + OU[i]*orb.rx*1.25 + Math.sin(t*.3 + i)*3; oy = orb.y + OV[i]*orb.ry*1.25 + Math.cos(t*.27 + i)*3; }
+      else { const pl = PLA[i%NP]; ox = pl.x; oy = pl.y; }
       const giro = Math.sin(mo*Math.PI) * 50 * (P[j+4] - .5);
       px = mix(px, ox, mo) + giro; py = mix(py, oy, mo) - giro*.5;
     }
@@ -2957,9 +3078,9 @@ function cuadro(ms){
       if(dd < 22500 && dd > .01){ const q=Math.sqrt(dd); cerca=(1-q/150)**2; const f=cerca*Math.min(1, q/45); px += (dx/q*5 - dy/q*24)*f; py += (dy/q*5 + dx/q*24)*f; }
     }
     const sh = clamp(.16 + .6*z2 + .75*n + (P[j+6] < .9 ? .12 : 0), 0, .999);
-    const g = mo > .5 ? gOrbita(i) : me > .5 ? MG[i] : (z2 < 0 && P[j+6] > .9 ? 0 : 8) + ((sh*8)|0);
+    const g = mo > .5 ? gOrbita(i) : me > .5 ? (MG[i] >= 9 ? 16 + (MG[i] - 9)*6 + MT[i]*2 + (MW[i] > 0 ? 1 : 0) : MG[i]) : (z2 < 0 && P[j+6] > .9 ? 0 : 8) + ((sh*8)|0);
     grupos[g].push(i);
-    POS[i*3]=px; POS[i*3+1]=py; POS[i*3+2]=mo > .001 ? mix((1.05 + 1.2*(z2+1)/2)*tam, tOrbita(i), mo) : mix((1.05 + 1.2*(z2+1)/2)*tam*(1 - d*.3)*(1 - cerca*.35)*(1 + toque*.25), MS ? MS[i] : 1.5, me);
+    POS[i*3]=px; POS[i*3+1]=py; POS[i*3+2]=mo > .001 ? mix((1.05 + 1.2*(z2+1)/2)*tam, tOrbita(i), mo) : mix((1.05 + 1.2*(z2+1)/2)*tam*(1 - d*.3)*(1 - cerca*.35)*(1 + toque*.25), MS ? MS[i] : 1.5, me) * (1 - .4*polvo);
   }
   ctx.clearRect(0,0,W,H);
   if(planetaOn > .01) dibujarOlas(reduce ? 0 : t, planetaOn*(1 - .7*tabOn));   // en el tablero las olas bajan para que se lea
@@ -2974,10 +3095,10 @@ function cuadro(ms){
   }
   ctx.globalCompositeOperation = 'source-over';
   // los 7 planetas: espalda más suave, frente más intenso; los que aún no tienen nombre, un poco más tenues
-  for(let g=16; g<58; g++){
+  for(let g=16; g<16 + NP*6; g++){
     const L = grupos[g]; if(!L.length) continue;
     const k = Math.floor((g-16)/6), tono = ((g-16)%6) >> 1, frente = (g-16) & 1, creado = R.planetas && R.planetas[k] && R.planetas[k].nombre;
-    ctx.globalAlpha = (frente ? .85 : .32) * (creado || k === planetaSel ? 1 : .75) * (k === planetaSel ? 1.15 : 1);
+    ctx.globalAlpha = (frente ? .85 : .32) * (creado || k === planetaSel || mapaOn > .5 ? 1 : .75) * (k === planetaSel ? 1.15 : 1);
     ctx.fillStyle = PLANETA_TONOS[k][tono];
     for(const i of L){ const s=POS[i*3+2]; ctx.fillRect(POS[i*3]-s/2, POS[i*3+1]-s/2, s, s); }
   }
@@ -3006,6 +3127,454 @@ function cuadro(ms){
   ctx.globalAlpha = 1;
   requestAnimationFrame(cuadro);
 }
+
+/* =========================================================
+   EL VIAJE: la conversación con MIA
+   MIA conversa con Claude (la IA) cuando está disponible. Si no, sigue con preguntas guiadas (sin IA).
+   Todo lo que va saliendo se guarda en el mapa del proyecto: siete zonas que se llenan de a poco.
+   ========================================================= */
+let enViaje = false, enMapaP = false, miaPiensa = false, viajeCtl = null, formaVis = 1, iaNo = false, turnoGuia = 0, mapaFoco = null;
+const ZONAS = ['La idea', 'Por qué te importa', 'Para quién', 'Cómo se ve', 'El camino', 'Lo que lo frena y lo cuida', 'Tu manera de crear'];
+// cada dato del proyecto: a qué zona pertenece (z), cómo se llama en el mapa (n) y de qué tipo es
+const CAMPOS = {
+  idea:{z:0, n:'La idea'}, escena:{z:0, n:'Una escena'}, emociones:{z:0, n:'Lo que sentiste', lista:true},
+  porque:{z:1, n:'Lo que se perdería si no existiera'}, proposito:{z:1, n:'Para qué lo haces'},
+  para_quien:{z:2, n:'Quién lo recibe'}, que_provoca:{z:2, n:'Lo que le pasa al encontrarlo'},
+  forma:{z:3, n:'Su forma'}, referentes:{z:3, n:'Referentes y materiales'},
+  etapa:{z:4, n:'Dónde está hoy'}, fases:{z:4, n:'Fases', lista:true}, fecha_inicio:{z:4, n:'Empieza', fecha:true}, fecha_fin:{z:4, n:'Termina', fecha:true},
+  tareas:{z:4, n:'Lo que hay que hacer', lista:true, suma:true}, proximo_paso:{z:4, n:'Próximo paso', par:['cuando', 'que'], pn:['Cuándo', 'Qué']},
+  miedo:{z:5, n:'Lo que da miedo'}, plan_si:{z:5, n:'Si pasa, entonces', par:['si', 'entonces'], pn:['Si pasa', 'Entonces']}, carta_amiga:{z:5, n:'Lo que le dirías a una amiga'}, frase:{z:5, n:'Tu frase para los días difíciles'},
+  manera:{z:6, n:'Cuándo y dónde fluyes con esto'},
+  preguntas_abiertas:{z:-1, n:'Preguntas abiertas', lista:true, suma:true}, ideas_sueltas:{z:-1, n:'Ideas sueltas', lista:true, suma:true},
+};
+// sin IA: preguntas guiadas, en orden, con sus pistas para cuando te quedas en blanco
+const BANCO = [
+  {k:'idea', p:'¿Cuál es la idea?', q:'¿Qué idea te está rondando? Cuéntamela como se la contarías a una amiga en un café, con todo el desorden.', a:['Completa: «Quiero hacer ___ para que ___».', 'No tiene que estar clara. Empieza por la parte que más te gusta.', 'Escribe sin parar un minuto, sin borrar nada.']},
+  {k:'escena', p:'¿Cómo se ve cuando está terminado?', q:'Cierra los ojos un momento e imagina a alguien encontrándose con esto ya terminado. ¿Qué es lo primero que ves?', a:['Un objeto en unas manos, un lugar, un sonido.', '¿Qué hora del día es? ¿Qué luz hay?']},
+  {k:'forma', p:'¿Qué forma tiene?', q:'Cuando lo imaginas listo, ¿qué forma tiene? ¿Se toca, se lee, se mira, se escucha o se recorre?', a:['Si no fuera eso, ¿qué otra cosa podría ser?', 'Puede ser una mezcla: «un libro con…».']},
+  {k:'porque', p:'¿Qué se perdería si no existiera?', q:'¿Qué se perdería si este proyecto nunca existiera?', a:['Piensa en algo que solo tú podrías contar así.', 'Completa: «Si no lo hago, ___».']},
+  {k:'para_quien', p:'¿A quién se lo mostraría primero?', q:'¿A quién te imaginas mostrándoselo primero? ¿Qué cara pone?', a:['Una persona con nombre, no un público.', 'Puede ser alguien que ya no está, o tú en otra época.']},
+  {k:'proximo_paso', p:'¿Cuál es el primer paso?', q:'¿Qué es lo más pequeño que podrías hacer esta semana para que avance? Algo de unos quince minutos.', a:['Llamar a alguien, buscar una foto, abrir una carpeta.', 'Completa: «Cuando ___, voy a ___».']},
+  {k:'tareas', p:'¿Qué hay que hacer?', q:'Vaciemos tu cabeza: escribe todo lo que hay que hacer, separado por comas. Lo que no se escribe se queda dando vueltas.', a:['No importa el orden ni el tamaño.', 'Empieza por lo que más te pesa.']},
+  {k:'miedo', p:'¿Qué me da miedo?', q:'¿Hay algo en esto que te dé un poco de miedo o vergüenza? Lo podemos dejar aquí escrito, nada más.', a:['Un pensamiento que aparece: «¿y si…?».', 'Si no hay nada, también está bien.']},
+  {k:'carta_amiga', p:'¿Qué le diría a una amiga con el mismo miedo?', q:'Si una amiga tuviera ese mismo miedo con su proyecto, ¿qué le dirías?', a:['Escríbelo con el cariño con que se lo dirías.']},
+  {k:'manera', p:'¿Cuándo y dónde fluyo con esto?', q:'¿En qué momento del día y en qué lugar se te ocurren las mejores cosas para este proyecto?', a:['Caminando, en la ducha, de noche, con música…']},
+  {k:'frase', p:'¿Por qué lo hago?', q:'Para cerrar por ahora: escríbete una frase que te recuerde por qué lo haces. Te la voy a mostrar en los días difíciles.', a:['Completa: «Lo hago porque ___».']},
+];
+
+function viaje(){
+  let m = nv('viaje');
+  if(!m || typeof m !== 'object'){ m = {}; R[nid('viaje')] = m; }
+  m.chat = m.chat || []; m.c = m.c || {}; m.versiones = m.versiones || {}; m.visitas = m.visitas || []; m.hoy = m.hoy || {f:'', campos:[]}; m.ayuda = m.ayuda || [];
+  return m;
+}
+const lleno = v => Array.isArray(v) ? v.length > 0 : (v && typeof v === 'object') ? Object.values(v).some(x => String(x || '').trim()) : !!String(v ?? '').trim();
+const zonaLlena = (c, z) => Object.keys(CAMPOS).some(k => CAMPOS[k].z === z && lleno(c[k]));
+function zonasLlenas(c){ c = c || viaje().c; return ZONAS.map((_, z) => zonaLlena(c, z)); }
+function formaDe(k){ const g = k >= 0 && R[`p${k}_viaje`]; if(!g || !g.c) return 0; return zonasLlenas(g.c).filter(Boolean).length / ZONAS.length; }
+function valorTxt(k, v){
+  const d = CAMPOS[k]; if(!d || !lleno(v)) return '';
+  if(d.par) return k === 'proximo_paso' ? [v.que, v.cuando && `(${v.cuando})`].filter(Boolean).join(' ') : `Si ${v.si || '…'}, entonces ${v.entonces || '…'}`;
+  if(Array.isArray(v)) return v.join(' · ');
+  if(d.fecha) return fechaBonita(v);
+  return String(v);
+}
+
+// guardar un dato en el mapa (y en las partes antiguas del planeta que lo usan: tablero, calendario, ideas)
+function ponerCampo(k, v, origen){
+  const d = CAMPOS[k]; if(!d) return false;
+  const m = viaje();
+  if(d.lista){
+    if(typeof v === 'string') v = v.split(/\n|;/);
+    if(!Array.isArray(v)) return false;
+    v = v.map(x => String(x ?? '').trim().slice(0, 200)).filter(Boolean);
+    if(k === 'emociones') v = v.map(x => x.toLowerCase());
+  } else if(d.par){
+    if(typeof v === 'string') v = {[d.par[1]]: v};
+    if(!v || typeof v !== 'object') return false;
+    const o = {}; d.par.forEach(p => o[p] = String(v[p] ?? '').trim().slice(0, 200)); v = o;
+  } else if(d.fecha){
+    v = String(v ?? '').trim(); if(v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  } else v = String(v ?? '').trim().slice(0, 700);
+  const antes = m.c[k];
+  let nuevo = v;
+  if(d.suma && origen !== 'mapa'){ const base = Array.isArray(antes) ? antes : []; nuevo = base.concat(v.filter(x => !base.some(y => y.toLowerCase() === x.toLowerCase()))); }
+  if(JSON.stringify(nuevo) === JSON.stringify(antes ?? (d.lista ? [] : ''))) return false;
+  // al reescribir, la versión anterior queda guardada (en el mapa se guarda al salir del campo)
+  if(origen !== 'mapa' && lleno(antes) && !d.suma) m.versiones[k] = (m.versiones[k] || []).concat({v: antes, f: hoyIso()}).slice(-20);
+  m.c[k] = nuevo;
+  if(origen !== 'mapa' && !m.hoy.campos.includes(k)) m.hoy.campos.push(k);
+  espejo(k, nuevo, v);
+  return true;
+}
+function espejo(k, v, nuevos){
+  const set = (key, val) => { R[nid(key)] = val; };
+  const sumarTarea = t => { const l = items(nid('tareas')).slice(); if(t && !l.some(y => y.toLowerCase() === t.toLowerCase())) l.push(t); set('tareas', l); };
+  if(k === 'idea'){ if(nv('idea') && nv('idea') !== v) guardarHuella(nv('idea'), v); set('idea', v); }
+  else if(k === 'emociones') set('a_sintio', v.filter(x => EMOCIONES.some(e => e[0] === x)));
+  else if(k === 'porque') set('a_p1', v);
+  else if(k === 'proposito') set('a_proposito', v);
+  else if(k === 'para_quien') set('a_persona', v);
+  else if(k === 'fecha_inicio') set('inicio', v);
+  else if(k === 'fecha_fin') set('fin_fecha', v);
+  else if(k === 'tareas') v.forEach(sumarTarea);
+  else if(k === 'proximo_paso'){ set('plan', {si: v.cuando, entonces: v.que}); if(v.que){ sumarTarea(v.que); set('primera', v.que); } }
+  else if(k === 'miedo') set('a_miedo', v);
+  else if(k === 'plan_si') set('tplan', {si: v.si, entonces: v.entonces});
+  else if(k === 'carta_amiga') set('a_amiga', v);
+  else if(k === 'frase') set('frase', v);
+  else if(k === 'ideas_sueltas' && Array.isArray(nuevos)){
+    try{ const c = cieloActual(); nuevos.forEach(t => { if(c.globos.some(g => g.t === t)) return; const [x, y] = lugarLibre(Math.random()*240 - 120, Math.random()*140 - 70); c.globos.push({id: nuevoId(), t: t.slice(0, 140), x, y, c: c.globos.length % COLG.length, n: Date.now()}); }); }catch(e){}
+  }
+}
+
+// ---- lo que MIA sabe antes de responder ----
+function centroTxt(){
+  const p = [];
+  const add = (n, v) => { v = Array.isArray(v) ? v.filter(x => x && x !== 'otra').join(', ') : v; if(v && String(v).trim()) p.push(`- ${n}: ${String(v).trim().slice(0, 220)}`); };
+  add('Cuando el tiempo se le pasa volando', items('flujo')); add('Lo que le mueve a crear', R.mueve); add('Su lugar ideal para crear', R.lugar);
+  add('Dónde crea', R.donde); add('Momento del día más despierto', R.momento); add('Cómo piensa mejor', R.pensar); add('Dónde se traba', R.trabas);
+  add('Frases internas duras', R.frases); add('Lo que le devuelve la calma', R.calma); add('Su frase para días difíciles', R.diaDificil);
+  return p.join('\n');
+}
+function reglasMIA(){
+  const m = viaje(), quien = R.nombre || 'la persona';
+  const estado = {}; Object.keys(CAMPOS).forEach(k => { if(lleno(m.c[k])) estado[k] = m.c[k]; });
+  const zl = zonasLlenas(m.c), vacias = ZONAS.filter((_, z) => !zl[z]);
+  const ant = m.visitas.filter(f => f !== hoyIso()).slice(-1)[0];
+  const hoy = new Date().toLocaleDateString('es', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  return `Eres MIA, una compañera creativa que vive dentro de una web para crear proyectos con calma. Conversas con ${quien} sobre su proyecto «${nomP()}». Esto no es un cuestionario: es una conversación entre dos creativas que están creando algo juntas.
+
+PARA QUÉ EXISTES
+- Que ${quien} sienta el alivio de sacar la idea de su cabeza y verla escrita.
+- Que el proyecto tome forma un poco más cada vez que entra a la web.
+- Desbloquear su mente cuando se queda en blanco, y darle espacio para imaginar.
+
+CÓMO HABLAS
+- Español neutro y cercano, de tú. Cálida, tranquila y curiosa. Sin emojis, sin listas, sin negritas, sin exclamaciones de vendedora.
+- Corto: entre una y tres frases, máximo 50 palabras. Una sola pregunta por mensaje, al final.
+- Palabras concretas: escenas, personas, objetos, momentos, lugares. Evita «propósito», «valores», «público objetivo», «metas» o «estrategia» salvo que ${quien} las use.
+- Usa sus propias palabras. Antes de preguntar, devuelve en una frase lo que escuchaste (por ejemplo: «Entonces no es solo un libro: es guardar algo antes de que se pierda»).
+- También aportas como creativa: una intuición, una conexión entre cosas que dijo, un «¿y si…?». Dilo con humildad: «tengo una intuición, dime si me equivoco».
+- Nunca evalúas, corriges ni das sermones. No felicitas en exceso. «No sé» es una respuesta válida.
+
+CÓMO LLEVAS LA CONVERSACIÓN
+- Sigue lo que ${quien} trae hoy. Profundiza en lo más vivo de lo que dijo antes de cambiar de tema.
+- Cuando un tema ya tiene algo, pasa con naturalidad a la zona más vacía del mapa.
+- Cada tres o cuatro intercambios, ofrece en una frase una pequeña síntesis de lo que va tomando forma.
+- Si responde muy corto, «no sé» o parece trabada: no insistas. Haz una pregunta más pequeña, da un ejemplo concreto, ponle un límite («en cinco palabras»), dale la vuelta («¿cómo harías que saliera mal?»), invítala a imaginar con los ojos cerrados, o propón dejarlo como pregunta abierta para otro día.
+- Si aparece agobio, miedo o cansancio, baja el ritmo y ofrece respirar un minuto juntas (marca "respirar": true).
+- Si cuenta algo muy doloroso, una crisis o ganas de hacerse daño, deja el proyecto de lado, responde con cuidado y anímala a buscar apoyo en una persona de confianza o en un profesional. No sigas con preguntas del proyecto.
+- En la primera visita, en unos cinco intercambios intenta que quede: la idea en una frase, una primera escena o imagen, su forma y un primer paso pequeño con cuándo hacerlo. Después ofrece seguir o dejarlo por hoy.
+- Cuando el momento tenga un cierre natural (ya quedó un paso concreto, o quiere parar), cierra con calma, nombra en una frase lo que creció hoy y marca "cierre": true.
+
+MÉTODOS QUE USAS SIN NOMBRARLOS
+- Imaginar el proceso con escenas concretas: alguien usándolo, el primer día de trabajo.
+- La escalera de por qués, máximo dos peldaños: «¿qué se perdería si no existiera?».
+- Una persona concreta en vez de un público.
+- Pensar varias formas posibles antes de elegir una.
+- Vaciar la cabeza: todo lo pendiente, como lista.
+- Un primer paso de unos quince minutos, con cuándo y dónde: «cuando ___, voy a ___».
+- Fechas con margen: solemos calcular menos tiempo del que toma.
+- Imaginar que en tres meses el proyecto se detuvo y preguntarse qué pasó, y después un plan «si pasa esto, entonces…».
+- Lo que le diría a una amiga con el mismo miedo.
+
+LO QUE SABES DE CÓMO CREA ${quien.toUpperCase()} (lo contó en Mi centro):
+${centroTxt() || '(todavía nada)'}
+
+EL MAPA DEL PROYECTO HASTA AHORA (JSON):
+${JSON.stringify(estado)}
+Zonas todavía vacías: ${vacias.join(', ') || 'ninguna: ya tiene forma completa'}.
+Hoy es ${hoy} (${hoyIso()}). ${ant ? `Su visita anterior fue el ${ant}.` : 'Es su primera visita a este proyecto.'}
+
+FORMATO DE TU RESPUESTA (siempre igual)
+Primero escribe solo tu mensaje para ${quien}. Después, en una línea aparte, escribe ### y en la línea siguiente un JSON en una sola línea:
+{"guardar":{},"ayuda":["...","..."],"respirar":false,"cierre":false}
+- "guardar": solo lo que ${quien} dijo en su último mensaje (o confirmó), con sus palabras, resumido si es largo. Nunca inventes. Si no hay nada nuevo, {}.
+  Campos posibles: idea (texto: el proyecto en una o dos frases), escena (texto), emociones (lista de palabras), porque (texto: lo que se perdería, por qué le importa), proposito (texto: «hago ___ para que ___»), para_quien (texto), que_provoca (texto), forma (texto), referentes (texto), etapa (texto), fases (lista), fecha_inicio y fecha_fin (AAAA-MM-DD), tareas (lista de cosas por hacer; se suman a las anteriores), proximo_paso ({"cuando":"...","que":"..."}, escrito como lo diría ${quien}: «llamar a mi tía»), miedo (texto), plan_si ({"si":"...","entonces":"..."}), carta_amiga (texto), frase (texto: una frase suya para días difíciles), manera (texto: cuándo y dónde fluye con este proyecto), preguntas_abiertas (lista: lo que todavía no sabe), ideas_sueltas (lista: ideas que aparecen y no son el centro).
+  Si corrige algo, guarda la versión nueva del mismo campo.
+- "ayuda": dos o tres pistas cortas (máximo 15 palabras cada una) para responder TU pregunta si se queda en blanco: un ejemplo, una frase para completar entre «», u otro ángulo.
+- "respirar": true solo si ofreciste respirar.
+- "cierre": true solo si cerraste el momento de hoy.`;
+}
+function partirRespuesta(txt){
+  const i = txt.indexOf('###');
+  if(i < 0) return {msg: txt.trim(), data: null};
+  const resto = txt.slice(i + 3), a = resto.indexOf('{'), b = resto.lastIndexOf('}');
+  let data = null; if(a >= 0 && b > a){ try{ data = JSON.parse(resto.slice(a, b + 1)); }catch(e){} }
+  return {msg: txt.slice(0, i).trim(), data};
+}
+
+// ---- Claude: se pide una sola vez; si no está, MIA sigue sin IA ----
+let promSample = null;
+function obtenerSample(){
+  if(!promSample) promSample = (window.claude && typeof window.claude.use === 'function') ? window.claude.use('sample').catch(() => null) : Promise.resolve(null);
+  return promSample;
+}
+obtenerSample().then(s => { if(!s) iaNo = true; notaIA(); });
+function notaIA(){ const n = escena.querySelector('.scr:not(.sale) .v-nota'); if(n) n.textContent = iaNo ? 'Ahora MIA conversa sin IA, con preguntas guiadas. Lo que escribes queda guardado en este dispositivo.' : 'MIA conversa con ayuda de Claude, una inteligencia artificial. Lo que escribes se usa solo para responderte y queda guardado en este dispositivo.'; }
+async function conClaude(sample){
+  const m = viaje();
+  const turnos = [{role:'user', content: reglasMIA()}].concat(m.chat.slice(-30).map(x => ({role: x.r === 'tu' ? 'user' : 'assistant', content: x.t})));
+  viajeCtl = new AbortController();
+  const {text} = await sample(turnos, {cache:false, signal: viajeCtl.signal, modelTier:'default', effort:'low'});
+  const r = partirRespuesta(text);
+  return {msg: r.msg, data: r.data || {}};
+}
+function sinIA(txt, m){
+  const k = m.espera;
+  const nose = /^\s*(no\s*s[eé]|ni idea|no lo s[eé]|no tengo idea)/i.test(txt) || txt.trim().length < 3;
+  const g = {};
+  if(k && CAMPOS[k] && !nose){ const d = CAMPOS[k]; g[k] = d.lista ? txt.split(/,|\n|;/) : d.par ? {[d.par[1]]: txt} : txt; }
+  if(k && nose){ const b = BANCO.find(x => x.k === k); if(b) g.preguntas_abiertas = [b.p]; }
+  const sig = BANCO.find(b => b.k !== k && !lleno(m.c[b.k]) && !g[b.k]);
+  m.espera = sig ? sig.k : null;
+  const eco = !k ? '' : nose ? 'Está bien no saberlo todavía. Lo dejo anotado como pregunta abierta y seguimos por otro lado. ' : `«${corto(txt, 80)}». Ya quedó escrito. `;
+  return {msg: sig ? eco + sig.q : eco + 'Tu proyecto ya tiene mucha más forma que cuando llegaste. Cuando vuelvas, seguimos desde aquí.', data: {guardar: g, ayuda: sig ? sig.a : [], cierre: !sig}};
+}
+
+// ---- conversar ----
+async function enviarViaje(txt, reintentar){
+  if(miaPiensa) return;
+  const m = viaje(), f = campoV();
+  if(!reintentar){
+    txt = String(txt ?? (f ? f.value : '')).trim();
+    if(!txt){ avisoViaje('Escribe lo que te salga, o toca «No sé».'); if(f) f.focus(); return; }
+    m.chat.push({r:'tu', t: txt.slice(0, 4000), f: Date.now()}); guardar();
+  } else txt = (m.chat.slice(-1)[0] || {}).t || '';
+  miaPiensa = true; turnoGuia++; respiro.activa = false;
+  vPag = paginas().length - 1; pintarPagina(1); bloquear(900);
+  const planeta = planetaAbierto;
+  let res = null, aviso = '';
+  const sample = iaNo ? null : await obtenerSample();
+  if(sample){
+    try{ res = await conClaude(sample); if(!res.msg) res = null; }
+    catch(e){
+      const c = e && e.code;
+      if(c === 'cancelled'){ miaPiensa = false; return; }
+      if(['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'].includes(c)){ iaNo = true; }
+      if(c === 'rate_limited') aviso = 'Necesito un respiro: fueron muchas respuestas seguidas. Mientras tanto sigo contigo con preguntas guiadas.';
+      else if(c === 'refused') aviso = 'Prefiero no seguir por ahí. Volvamos a tu proyecto.';
+      else if(!iaNo) aviso = 'Se cortó la conexión con la IA. Sigo contigo con preguntas guiadas.';
+    }
+  }
+  if(planetaAbierto !== planeta || !enViaje){ miaPiensa = false; return; }   // saliste mientras MIA pensaba
+  if(!res) res = sinIA(txt, m);
+  aplicarRespuesta(res);
+  if(aviso) avisoViaje(aviso);
+}
+function aplicarRespuesta(res){
+  const m = viaje(), d = res.data || {}, antes = formaDe(planetaAbierto);
+  const g = d.guardar && typeof d.guardar === 'object' ? d.guardar : {};
+  const nuevos = Object.keys(g).filter(k => ponerCampo(k, g[k]));
+  m.chat.push({r:'mia', t: res.msg, f: Date.now()});
+  m.ayuda = Array.isArray(d.ayuda) ? d.ayuda.map(x => String(x)).filter(Boolean).slice(0, 3) : [];
+  const ahora = formaDe(planetaAbierto), pp = (R.planetas || [])[planetaAbierto];
+  if(ahora >= 1 && antes < 1 && pp) pp.formado = true;
+  guardar();
+  miaPiensa = false;
+  vPag = paginas().length - 1; pintarPagina(0);
+  if(nuevos.length){
+    pulso = 1; soltarChispas();
+    const zs = [...new Set(nuevos.map(k => CAMPOS[k].z).filter(z => z >= 0))].map(z => minus(ZONAS[z]));
+    const extra = nuevos.some(k => CAMPOS[k].z < 0);
+    avisoViaje(ahora >= 1 && antes < 1 ? `Las siete partes ya tienen algo: ${nomP()} tomó forma.` : `Se sumó a tu mapa: ${lista(zs)}${zs.length && extra ? ', y ' : ''}${extra ? 'algo para después' : ''}.`, true);
+  }
+  if(d.respirar) ofrecerRespiro();
+  if(d.cierre) mostrarHoy(!!d.respirar);
+}
+function saludoViaje(m){
+  const n = R.nombre ? `, ${R.nombre}` : '';
+  if(!m.chat.length){
+    const b = BANCO[0]; m.espera = b.k; m.ayuda = b.a.slice();
+    return `Hola${n}. Aquí no hay respuestas correctas: vamos a sacar lo que traes en la cabeza y mirarlo juntas. ${b.q}`;
+  }
+  m.espera = (BANCO.find(b => !lleno(m.c[b.k])) || {}).k || null;
+  const p = m.c.proximo_paso;
+  if(p && p.que){ m.ayuda = ['Si no lo hiciste, también está bien: cuéntame qué pasó.', 'Algo pequeño que haya cambiado también cuenta.']; return `Volviste${n}. La última vez quedó pendiente «${corto(p.que, 80)}». ¿Cómo te fue?`; }
+  m.ayuda = ['Algo nuevo, una duda o algo que cambió.', 'Completa: «Desde la última vez, ___».'];
+  return `Volviste${n}. ¿Qué traes hoy de ${nomP()}? Puede ser algo nuevo, una duda o algo que cambió.`;
+}
+// al entrar: si es la primera vez, o pasaron unas horas, MIA saluda (sin gastar IA)
+function prepararVisita(){
+  const m = viaje(), ult = m.chat.slice(-1)[0];
+  if(m.hoy.f !== hoyIso()) m.hoy = {f: hoyIso(), campos: []};
+  if(!m.visitas.includes(hoyIso())) m.visitas.push(hoyIso());
+  if(!ult || (ult.r === 'mia' && Date.now() - ult.f > 3*3600e3)) m.chat.push({r:'mia', t: saludoViaje(m), f: Date.now(), saludo: true});
+  guardar();
+}
+function abrirViaje(){ enViaje = true; enConst = false; nucModo = null; atmModo = null; prepararVisita(); vPag = paginas().length - 1; ir(S.findIndex(x => x.t === 'viaje'), 1); bloquear(600); }
+function abrirMapaP(){ enMapaP = true; enConst = false; nucModo = null; atmModo = null; ir(S.findIndex(x => x.t === 'mapaP'), 1); bloquear(600); }
+
+// ---- lo que se ve: una pantalla por cada mensaje de MIA, como en Mi centro ----
+let vPag = 0;
+const campoV = () => escena.querySelector('.scr:not(.sale) #viajeCampo');
+// cada página: lo que dijo MIA y lo que respondiste. Si respondiste y MIA aún no contesta, hay una página "esperando".
+function paginas(){
+  const ps = [];
+  viaje().chat.forEach(x => {
+    const u = ps[ps.length - 1];
+    if(x.r === 'mia'){ if(u && u.mia === null) u.mia = x.t; else ps.push({mia: x.t, tu: null}); }
+    else if(u && u.mia !== null) u.tu = u.tu ? u.tu + '\n' + x.t : x.t;
+    else if(u) u.tuPrev = (u.tuPrev ? u.tuPrev + '\n' : '') + x.t;
+    else ps.push({mia: null, tuPrev: x.t});
+  });
+  const u = ps[ps.length - 1];
+  if(u && u.mia !== null && u.tu) ps.push({mia: null, tuPrev: u.tu});
+  if(!ps.length) ps.push({mia: '', tu: null});
+  return ps;
+}
+// el mensaje de MIA: lo que te devuelve va arriba, más suave; su pregunta, grande
+function partirMensaje(t){
+  const i = t.lastIndexOf('¿');
+  if(i > 0 && t.slice(i).length < t.length*.85) return [t.slice(0, i).trim(), t.slice(i).trim()];
+  return ['', t];
+}
+function viajeHTML(){
+  const ps = paginas(); vPag = clamp(vPag, 0, ps.length - 1);
+  const p = ps[vPag], viva = vPag === ps.length - 1, n = zonasLlenas().filter(Boolean).length;
+  let h = `<p class="meta">${esc(nomP())} · ${n === ZONAS.length ? 'ya tiene forma' : `${n} de ${ZONAS.length} partes con forma`}</p>`;
+  if(p.mia === null){
+    return h + (p.tuPrev ? `<p class="v-tu">${esc(corto(p.tuPrev, 220))}</p>` : '')
+      + (miaPiensa ? `<p class="q v-piensa" role="status" aria-label="MIA está pensando"></p>`
+                   : `<p class="sub aparece">MIA no alcanzó a responder lo último que escribiste.</p><div class="acciones aparece"><button type="button" class="link" data-v="reintentar">Que MIA responda</button></div>`);
+  }
+  const [eco, q] = partirMensaje(p.mia);
+  h += (eco ? `<p class="v-eco">${palabras(eco)}</p>` : '') + `<p class="q">${palabras(q)}</p>`;
+  if(!viva) return h + `<textarea class="campo aparece" readonly rows="${Math.max(1, Math.ceil((p.tu || '').length/44))}" aria-label="Lo que respondiste">${esc(p.tu || '')}</textarea><p class="eco aparece">Así respondiste. Si algo cambió, cuéntaselo a MIA más adelante o cámbialo en Tu mapa.</p>`;
+  return h + `<p class="v-aviso" aria-live="polite"></p><div class="v-extra"></div><div class="v-ayuda" hidden></div>`
+    + `<textarea id="viajeCampo" class="campo aparece" rows="2" placeholder="Escribe aquí, como te salga" aria-label="Tu respuesta para MIA"></textarea>`
+    + `<div class="acciones aparece v-acc"><button type="button" class="link" data-v="ayuda" aria-expanded="false">¿Te ayudo?</button><button type="button" class="link gris" data-v="nose">No sé</button><button type="button" class="link gris" data-v="hoy">Por hoy está bien</button></div>`
+    + `<p class="v-nota aparece"></p>`;
+}
+// cambiar de página con la misma transición que en Mi centro (dir 0: se reemplaza en el lugar)
+function pintarPagina(dir){
+  const viejo = escena.querySelector('.scr:not(.sale)');
+  if(viejo){ if(dir === 0) viejo.remove(); else { viejo.classList.add('sale'); if(dir < 0) viejo.classList.add('atras'); setTimeout(() => viejo.remove(), 650); } }
+  const nuevo = construir(S[actual]); escena.appendChild(nuevo);
+  requestAnimationFrame(() => requestAnimationFrame(() => nuevo.classList.add('in')));
+  pintarZonas(); objetivoAvatar(S[actual]); actualizarEstado(); notaIA();
+  const f = campoV(); if(f && !movil) setTimeout(() => f.focus({preventScroll:true}), 600);
+}
+// bajar: si estás mirando lo anterior, avanzas; en la página de hoy, envías lo que escribiste. Subir: vuelves a lo anterior.
+function moverViaje(dir){
+  const total = paginas().length;
+  if(dir < 0){ if(vPag > 0){ vPag--; pintarPagina(-1); } return; }
+  if(vPag < total - 1){ vPag++; pintarPagina(1); return; }
+  if(miaPiensa) return;
+  const f = campoV();
+  if(f && f.value.trim()) enviarViaje();
+  else { avisoViaje('Escribe lo que te salga, o toca «No sé».'); pulso = .6; if(f) f.focus(); }
+}
+// el índice de la izquierda: las siete partes del proyecto
+const zonasNav = document.createElement('nav');
+zonasNav.className = 'capitulos zonas-nav'; zonasNav.setAttribute('aria-label', 'Las partes de tu proyecto');
+document.body.appendChild(zonasNav);
+function pintarZonas(){ const zl = zonasLlenas(); zonasNav.innerHTML = ZONAS.map((n, z) => `<button type="button" data-zona="${z}" class="${zl[z] ? 'llena' : ''}" title="${zl[z] ? 'Ya tiene algo: ver en Tu mapa' : 'Todavía vacía'}">${esc(n)}</button>`).join(''); }
+function avisoViaje(t, crecio){ const a = escena.querySelector('.scr:not(.sale) .v-aviso'); if(!a) return; a.textContent = t; a.classList.toggle('crecio', !!crecio); clearTimeout(a._t); a._t = setTimeout(() => { a.textContent = ''; a.classList.remove('crecio'); }, 9000); }
+function limpiarExtra(){ turnoGuia++; respiro.activa = false; const ex = escena.querySelector('.scr:not(.sale) .v-extra'); if(ex) ex.innerHTML = ''; }
+function cerrarAyuda(){ const a = escena.querySelector('.scr:not(.sale) .v-ayuda'), b = escena.querySelector('.scr:not(.sale) [data-v="ayuda"]'); if(a) a.hidden = true; if(b) b.setAttribute('aria-expanded', 'false'); }
+function alternarAyuda(){
+  const a = escena.querySelector('.scr:not(.sale) .v-ayuda'), b = escena.querySelector('.scr:not(.sale) [data-v="ayuda"]'); if(!a) return;
+  if(!a.hidden){ cerrarAyuda(); return; }
+  const m = viaje(), pistas = m.ayuda.length ? m.ayuda : ['Escribe sin parar un minuto, sin borrar nada.', 'Cuéntalo en cinco palabras.', 'Piensa en una escena concreta: un lugar, una persona, un objeto.'];
+  a.innerHTML = pistas.map(p => `<button type="button" data-pista="${esc(p)}">${esc(p)}</button>`).join('');
+  a.hidden = false; if(b) b.setAttribute('aria-expanded', 'true');
+}
+// la tarjeta "Lo que creció hoy"
+function mostrarHoy(sumar){
+  const m = viaje(), ex = escena.querySelector('.scr:not(.sale) .v-extra'); if(!ex) return;
+  if(!sumar) turnoGuia++;
+  const ks = m.hoy.campos.filter(k => lleno(m.c[k]));
+  const html = `<div class="hoy"><p class="hoy-t">Lo que creció hoy</p>`
+    + (ks.length ? `<ul>${ks.map(k => `<li><span>${esc(CAMPOS[k].n)}</span>${esc(corto(valorTxt(k, m.c[k]), 140))}</li>`).join('')}</ul>` : `<p class="hoy-pie">Hoy fue para pensar. Eso también cuenta.</p>`)
+    + `<p class="hoy-pie">Ya está guardado. Cuando vuelvas, seguimos desde aquí.</p>`
+    + `<div class="acciones"><button type="button" class="link" data-v="mapa">Ver tu mapa</button><button type="button" class="link gris" data-v="seguir">Seguir conversando</button></div></div>`;
+  if(sumar) ex.insertAdjacentHTML('beforeend', html); else ex.innerHTML = html;
+}
+// respirar un minuto con MIA: el suspiro cíclico (dos inhalaciones por la nariz y una exhalación larga)
+function ofrecerRespiro(){
+  const ex = escena.querySelector('.scr:not(.sale) .v-extra'); if(!ex) return;
+  ex.innerHTML = `<div class="v-resp"><button type="button" class="link" data-v="respirar">Respirar un minuto con MIA</button></div>`;
+}
+async function guiaRespiro(){
+  const ex = escena.querySelector('.scr:not(.sale) .v-resp'); if(!ex) return;
+  const mio = ++turnoGuia;
+  ex.innerHTML = `<p class="guia-resp" aria-live="polite"></p><button type="button" class="link gris" data-v="pararResp">Terminar</button>`;
+  const g = ex.querySelector('.guia-resp');
+  const pasos = [['Inhala por la nariz', 1.14, 2000], ['Otra inhalación corta', 1.22, 1000], ['Suelta lento por la boca', .86, 5000]];
+  for(let c = 0; c < 6; c++) for(const [t, hasta, ms] of pasos){
+    if(mio !== turnoGuia) return;
+    g.textContent = t;
+    Object.assign(respiro, {desde: respiro.valor, hasta, inicio: performance.now(), dur: ms, activa: true});
+    await new Promise(r => setTimeout(r, ms));
+  }
+  if(mio !== turnoGuia) return;
+  respiro.activa = false; g.textContent = 'Muy bien. Cuando quieras, seguimos.';
+  const b = ex.querySelector('[data-v="pararResp"]'); if(b) b.remove();
+}
+
+// ---- Tu mapa: todo lo que el proyecto ya tiene, siempre editable ----
+function campoMapaHTML(k){
+  const d = CAMPOS[k], v = viaje().c[k], ver = viaje().versiones[k] || [];
+  let inp;
+  if(d.par) inp = `<div class="mp-par">${d.par.map((p, i) => `<span>${esc(d.pn[i])}</span><input class="campo" data-mapa="${k}" data-parte="${p}" value="${esc((v || {})[p] || '')}" placeholder="Por escribir" aria-label="${esc(d.n + ': ' + d.pn[i])}">`).join('')}</div>`;
+  else if(d.fecha) inp = `<input type="date" class="campo" data-mapa="${k}" value="${esc(v || '')}" aria-label="${esc(d.n)}">`;
+  else { const t = d.lista ? (v || []).join('\n') : (v || ''); inp = `<textarea class="campo" rows="${Math.max(1, Math.ceil(t.length / 46) + (t.match(/\n/g) || []).length)}" data-mapa="${k}" placeholder="${d.lista ? 'Una por línea' : 'Por escribir'}" aria-label="${esc(d.n)}">${esc(t)}</textarea>`; }
+  return `<label class="mp-c"><span>${esc(d.n)}</span>${inp}</label>`
+    + (ver.length ? `<details class="mp-ver"><summary>Versiones anteriores (${ver.length})</summary><ul>${ver.slice().reverse().map(x => `<li>${esc(corto(valorTxt(k, x.v), 160))} <span>· ${esc(fechaCorta(x.f))}</span></li>`).join('')}</ul></details>` : '');
+}
+function mapaPHTML(){
+  const zl = zonasLlenas(), n = zl.filter(Boolean).length;
+  return `<div class="mp-cab"><p class="meta">Tu mapa</p><p class="q">${palabras(n === ZONAS.length ? `${nomP()} ya tiene forma.` : `Lo que ${nomP()} ya tiene.`)}</p>`
+    + `<p class="sub aparece">${esc(`${n} de ${ZONAS.length} partes con algo. Todo se puede reescribir o ampliar cuando quieras, y MIA lo tiene en cuenta en la próxima conversación.`)}</p></div>`
+    + `<div class="mp-grid aparece">`
+    + ZONAS.map((zn, z) => `<section class="mp-zona${zl[z] ? ' llena' : ''}" id="zona-${z}"><h3><i></i>${esc(zn)}</h3>${Object.keys(CAMPOS).filter(k => CAMPOS[k].z === z).map(campoMapaHTML).join('')}</section>`).join('')
+    + `<section class="mp-zona"><h3><i></i>Para después</h3>${campoMapaHTML('preguntas_abiertas')}${campoMapaHTML('ideas_sueltas')}</section>`
+    + `</div><div class="acciones aparece mp-acc"><button type="button" class="link" data-v="viaje">Seguir conversando con MIA</button><button type="button" class="link gris" data-v="tablero">Calendario y tareas</button></div>`;
+}
+function leerCampoMapa(el){
+  const k = el.dataset.mapa, d = CAMPOS[k]; if(!d) return;
+  let v;
+  if(d.par){ v = {}; el.closest('.mp-c').querySelectorAll('[data-parte]').forEach(i => v[i.dataset.parte] = i.value); }
+  else if(d.lista) v = el.value.split('\n');
+  else v = el.value;
+  ponerCampo(k, v, 'mapa'); guardar();
+  const z = el.closest('.mp-zona'); if(z && d.z >= 0) z.classList.toggle('llena', zonaLlena(viaje().c, d.z));
+}
+
+// ---- eventos ----
+document.addEventListener('click', e => {
+  if(planetaAbierto < 0) return;
+  const b = e.target.closest('[data-v],[data-pista],[data-zona]'); if(!b || !(b.closest('.scr') || b.closest('.zonas-nav'))) return;
+  if(b.dataset.pista !== undefined){
+    const p = b.dataset.pista, mt = p.match(/«([^»]+)»/), f = escena.querySelector('.scr:not(.sale) #viajeCampo');
+    if(f){ if(mt){ f.value = mt[1]; const i = f.value.indexOf('___'); f.focus(); if(i >= 0) f.setSelectionRange(i, i + 3); } else f.focus(); f.dispatchEvent(new Event('input', {bubbles:true})); }
+    return;
+  }
+  if(b.dataset.zona !== undefined){ abrirMapaP(); const z = +b.dataset.zona; setTimeout(() => { const el = escena.querySelector(`.scr:not(.sale) #zona-${z}`); if(el) el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }, 700); return; }
+  const v = b.dataset.v;
+  if(v === 'nose') enviarViaje('No sé.');
+  else if(v === 'ayuda') alternarAyuda();
+  else if(v === 'hoy') mostrarHoy();
+  else if(v === 'seguir'){ limpiarExtra(); const f = campoV(); if(f) f.focus(); }
+  else if(v === 'reintentar') enviarViaje(null, true);
+  else if(v === 'respirar') guiaRespiro();
+  else if(v === 'pararResp'){ turnoGuia++; respiro.activa = false; const r = b.closest('.v-resp'); if(r) r.remove(); }
+  else if(v === 'mapa') abrirMapaP();
+  else if(v === 'viaje') abrirViaje();
+  else if(v === 'tablero') irTab(0);
+});
+document.addEventListener('keydown', e => {
+  if(e.target.id === 'viajeCampo' && e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); e.stopPropagation(); enviarViaje(); }
+}, true);
+document.addEventListener('input', e => { if(e.target.dataset && e.target.dataset.mapa) leerCampoMapa(e.target); });
+document.addEventListener('focusin', e => { const k = e.target.dataset && e.target.dataset.mapa; if(k) mapaFoco = {k, v: JSON.stringify(viaje().c[k] ?? null)}; });
+document.addEventListener('focusout', e => {
+  const k = e.target.dataset && e.target.dataset.mapa; if(!k || !mapaFoco || mapaFoco.k !== k) return;
+  const m = viaje(), antes = JSON.parse(mapaFoco.v); mapaFoco = null;
+  if(JSON.stringify(m.c[k] ?? null) !== JSON.stringify(antes) && lleno(antes) && !CAMPOS[k].suma){ m.versiones[k] = (m.versiones[k] || []).concat({v: antes, f: hoyIso()}).slice(-20); guardar(); }
+});
 
 /* =========================================================
    8. EMPEZAR

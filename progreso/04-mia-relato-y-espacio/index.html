@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIA · prueba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Marcellus&family=Belleza&display=swap" rel="stylesheet">
+<style>
+/* MIA · línea gráfica
+   Blanco puro, tinta casi negra y gris para lo secundario; el color vive solo en los puntos.
+   Inter en el nombre y el menú, Marcellus para la voz de MIA y Belleza para lo pequeño.
+   La marca arriba a la izquierda, el índice a la izquierda, MIA (la esfera de puntos) al centro y el texto a la derecha. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--gris:#8c8c8c;--claro:#c9c9c9;--linea:#e6e6e6;--acento:#111;
+  --f:"Belleza","Optima","Candara",sans-serif;--voz:"Marcellus","Optima","Candara",serif;--titulo:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 var(--f);overflow:hidden;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+a,button.link{color:var(--ink);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+button.link:disabled{color:var(--claro);cursor:default}
+:focus-visible{outline:1.5px solid var(--acento);outline-offset:3px}
+
+.cabecera{position:fixed;top:var(--arriba);left:var(--izq);display:flex;align-items:stretch;gap:clamp(12px,2.2vw,34px);z-index:3}
+.marca{margin:0;font:400 clamp(40px,5vw,76px)/.73 var(--titulo);letter-spacing:-.015em;transition:opacity .6s ease}
+/* la I lleva una barrita arriba que mira hacia la A (como en el Figma) */
+.marca .i{position:relative;margin-right:.04em}
+.marca .i::after{content:"";position:absolute;left:calc(100% - .045em);top:.242em;width:.18em;height:.082em;background:currentColor}
+.mia-peque{position:fixed;left:clamp(14px,2.2vw,34px);top:50%;transform:translateY(-50%);color:var(--ink);opacity:0;pointer-events:none;transition:opacity 1s ease;z-index:3}
+.logo-peque{margin:0;font:400 26px/.73 var(--titulo);letter-spacing:-.015em}
+.hora-peque{margin:10px 0 0;font:400 13px/1 var(--titulo);color:var(--gris)}
+.mia-peque .i{position:relative;margin-right:.04em}
+.mia-peque .i::after{content:"";position:absolute;left:calc(100% - .045em);top:.242em;width:.18em;height:.082em;background:currentColor}
+/* Medidas comunes: todo se alinea al mismo margen izquierdo que el logo */
+:root{--izq:clamp(16px,2.2vw,34px);--arriba:clamp(20px,3.4vw,52px);--bajo-logo:calc(var(--arriba) + clamp(40px,5vw,76px)*.73 + clamp(30px,3.6vw,56px))}
+.capitulos{position:fixed;left:var(--izq);bottom:calc(clamp(14px,1.6vw,24px) + clamp(56px,5vw,72px));z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:400 clamp(12px,.92vw,13.5px)/1.25 var(--titulo);opacity:0;pointer-events:none;transition:opacity .6s ease}
+.capitulos.visible{opacity:1;pointer-events:auto}
+.capitulos button{all:unset;cursor:pointer;color:#9a9a9a;transform-origin:left center;transition:transform .35s ease,color .3s;text-shadow:0 0 4px #fff,0 0 10px #fff}
+.capitulos button:hover,.capitulos button:focus-visible{color:var(--ink)}
+.capitulos button.on{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.menu{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3px;font:400 clamp(11px,.9vw,13px)/1 var(--titulo)}
+.menu p{margin:0}
+.menu button{all:unset;cursor:pointer;transform-origin:left center;transition:transform .35s ease}
+.menu button:not(:disabled):not(.pausa):hover{transform:scale(1.18)}
+.menu button:disabled{color:var(--claro);cursor:default}
+.menu button:focus-visible{outline:1.5px solid var(--acento)}
+.menu .pausa{text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+.menu,.abajo,.marca{text-shadow:0 0 4px #fff,0 0 10px #fff,0 0 18px #fff}
+.abajo{position:fixed;left:var(--izq);right:clamp(16px,3.4vw,50px);bottom:clamp(14px,1.6vw,24px);display:flex;justify-content:space-between;align-items:end;font-size:clamp(10.5px,.97vw,14px);z-index:3}
+.abajo p{margin:0}
+.abajo p::before{content:"";display:block;width:clamp(30px,3.7vw,54px);height:1px;background:var(--ink);margin-bottom:clamp(8px,.9vw,13px)}
+#flecha{all:unset;font-size:clamp(22px,2vw,30px);line-height:1;color:var(--claro);cursor:pointer;transition:color .4s,transform .4s;padding:4px}
+#flecha.listo{color:var(--ink)}
+#flecha.listo:hover{transform:translateY(3px)}
+#flecha[hidden]{display:none}
+#flecha:focus-visible{outline:1.5px solid var(--acento)}
+
+/* Pantallas */
+.scr{position:fixed;left:var(--izq);width:clamp(320px,31vw,470px);top:50%;transform:translateY(-50%);max-height:72vh;overflow-y:auto;z-index:2;padding:4px 2px 8px;scrollbar-width:thin}
+.scr.cap{overflow:visible}
+/* Mi órbita (computador): el texto va bajo el título MIA y la órbita ocupa la pantalla */
+.scr.orbita{width:clamp(280px,24vw,360px)}
+.scr.orbita .q{font-size:clamp(22px,1.8vw,27px);line-height:1.28;margin-bottom:8px}
+.scr.orbita .sub{font-size:clamp(15.5px,1.2vw,17px);line-height:1.5;margin-bottom:12px}
+.scr.orbita .acciones{gap:16px}
+.scr.orbita .acciones .link{font-size:15px}
+.scr .w{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.3em);transition:opacity 1s ease,filter 1s ease,transform 1s ease;transition-delay:calc(var(--i)*45ms)}
+.scr.in .w{opacity:1;filter:none;transform:none}
+.scr .aparece{opacity:0;transform:translateY(8px);transition:opacity .9s ease .35s,transform .9s ease .35s}
+.scr.in .aparece{opacity:1;transform:none}
+.scr.sale{opacity:0;filter:blur(6px);transform:translateY(calc(-50% - 24px));transition:opacity .6s,filter .6s,transform .6s}
+.scr.sale.atras{transform:translateY(calc(-50% + 24px))}
+.meta{color:var(--ink);font-size:13px;margin:0 0 8px}
+.q{font:400 clamp(24px,2.05vw,31px)/1.28 var(--voz);margin:0 0 10px;text-wrap:pretty}
+@media(min-width:761px){.scr{top:var(--bajo-logo);transform:none;max-height:calc(100vh - var(--bajo-logo) - clamp(190px,17vw,230px))}.scr.sale{transform:translateY(-24px)}.scr.sale.atras{transform:translateY(24px)}}
+.sub{font:400 clamp(16px,1.3vw,19px)/1.5 var(--f);color:#707070;margin:0 0 18px;text-wrap:pretty}
+.scr .q,.scr .sub,.scr .meta,.scr .op,.cap .titulo{text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff}
+.cap .meta{margin-bottom:10px}
+.cap .titulo{font:400 clamp(32px,3.6vw,50px)/1.1 var(--voz);margin:0}
+
+/* Opciones: lista de texto con un punto */
+.ops{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:0}
+.op{all:unset;display:flex;align-items:center;gap:10px;min-height:27px;line-height:1.25;font-size:16.5px;color:#4a4a4a;cursor:pointer;transition:color .3s}
+.op::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;border:1px solid var(--claro);transition:all .3s}
+.op:hover{color:var(--ink)}
+.op[aria-pressed=true],.op[aria-checked=true]{color:var(--ink)}
+.op[aria-pressed=true]::before,.op[aria-checked=true]::before{background:var(--c,#6e6e6e);border-color:var(--c,#6e6e6e);opacity:.55;animation:marca .55s cubic-bezier(.3,.7,.3,1)}
+/* al elegir: el círculo se aplana en una línea y luego vuelve a abrirse en su círculo relleno */
+@keyframes marca{0%{background:transparent;opacity:1;transform:scale(1,1)}38%{background:var(--c,#6e6e6e);opacity:.8;transform:scale(1.7,.14)}100%{opacity:.55;transform:scale(1,1)}}
+.op:focus-visible{outline:1.5px solid var(--acento)}
+.op.otra[aria-expanded=true]{color:var(--ink)}
+.nueva .campo-op{font-size:15px;margin:2px 0 6px 19px;width:calc(100% - 19px);padding:4px 0}
+
+/* Campos de texto: solo una línea */
+.campo{display:block;width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:400 18px/1.45 var(--f);padding:6px 0;margin:0 0 16px;resize:none;outline:none;border-radius:0}
+.campo:focus{border-bottom-color:var(--acento)}
+textarea.campo{min-height:2.2em;overflow:hidden}
+textarea.grande{min-height:7em}
+.linea-si{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:18px}
+.linea-si .campo{flex:1 1 9em;margin:0 0 12px}
+
+/* Puntos para escalas */
+.fila{display:grid;grid-template-columns:1fr;gap:6px;margin:0 0 16px}
+.fila p{margin:0;font-size:15px;color:#444}
+.fila.en-linea{grid-template-columns:minmax(0,11.5em) auto;align-items:center;margin:0 0 4px}
+.puntos{display:flex;align-items:center;gap:6px}
+.puntos span{color:var(--gris);font-size:12px}
+.pt{all:unset;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.pt::before{content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--claro);transition:all .3s}
+.pt.lleno::before{background:var(--c,var(--acento));border-color:var(--c,var(--acento))}
+.pt:focus-visible{outline:1.5px solid var(--acento);border-radius:50%}
+.num{display:flex;gap:4px;flex-wrap:wrap}
+.num .pt{width:30px;height:30px;font-size:12px;color:var(--gris)}
+.num .pt::before{display:none}
+.num .pt.lleno{color:#fff;background:var(--acento)}
+
+.acciones{display:flex;gap:22px;align-items:center;margin-top:6px}
+.acciones button.link{font-size:15px;text-decoration:none;transform-origin:left center;transition:transform .35s ease,color .3s}
+.acciones button.link:not(:disabled):hover{transform:scale(1.12)}
+.items{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:2px}
+.items li{display:flex;align-items:baseline;gap:10px;font-size:17px;line-height:1.35;color:var(--ink)}
+.items li::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:#6e6e6e;opacity:.55;transform:translateY(-2px)}
+.items li span{flex:1}
+.items .quitar{all:unset;cursor:pointer;color:var(--claro);font-size:16px;padding:0 4px;transition:color .3s}
+.items .quitar:hover,.items .quitar:focus-visible{color:var(--ink)}
+.tres{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.tres li{opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease;margin:0}
+.tres li.visto{opacity:1;transform:none}
+.nota{margin-top:18px}
+.partes{margin:14px 0 22px;display:grid;gap:12px}.partes p{margin:0}.partes b{display:block;font-weight:400;color:var(--ink)}
+.cuenta{margin-left:12px;color:var(--gris);font-size:.8em}
+.ayuda{all:unset;cursor:pointer;font-size:13px;color:var(--claro);margin:2px 0 0;transition:color .3s}
+.ayuda:hover,.ayuda:focus-visible,.ayuda[aria-expanded=true]{color:var(--gris)}
+.ayuda-txt{margin:2px 0 0;font-size:14px}
+.eco{color:var(--gris);font-size:15px;min-height:1.4em;margin:4px 0 12px}
+.aviso{color:var(--acento);font-size:13px;min-height:1.3em}
+/* Emociones alrededor de MIA y las esferas de Tu espacio */
+#anillo{position:fixed;inset:0;pointer-events:none;z-index:2}
+#planetas{position:fixed;inset:0;pointer-events:none;z-index:2}
+.planeta{all:unset;position:absolute;--r:40px;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;opacity:0}
+.planeta span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-size:13.5px;color:var(--claro);transition:color .3s;text-shadow:0 0 4px #fff,0 0 10px #fff}
+.planeta:hover span,.planeta:focus-visible span{color:var(--ink)}
+.planeta:focus-visible{outline:1px solid var(--claro);outline-offset:4px}
+#anillo .op{position:absolute;pointer-events:auto;display:block;font-size:13.5px;color:#7a7a7a;white-space:nowrap;min-height:0;text-align:center;opacity:0;--r:12px;min-width:calc(var(--r)*2 + 10px);padding-top:calc(var(--r)*2 + 8px);transform:translate(-50%,calc(-1*var(--r) - 4px));text-shadow:0 0 4px #fff,0 0 10px #fff}
+#anillo .op::before{display:none}
+#anillo .op:hover,#anillo .op[aria-pressed=true]{color:var(--ink)}
+.planeta span{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);top:calc(100% + 10px)}
+.planeta:hover span,.planeta:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:760px){
+  .op{min-height:32px}
+  .marca{font-size:52px}
+  .scr{left:max(5vw,16px);right:max(5vw,16px);width:auto;top:auto;bottom:48px;transform:none;max-height:56vh}
+  .scr.sale{transform:translateY(-24px)}.scr.sale.atras{transform:translateY(24px)}
+  .scr.cap{bottom:auto;top:46%}
+  #anillo{display:none}
+  .abajo{font-size:11px}.abajo p{max-width:24em}
+  .mia-peque{display:none}
+}
+/* pantallas de computador más bajitas (notebooks): todo un poco más compacto para que se lea completo sin cortar */
+@media(min-width:761px) and (max-height:820px){
+  :root{--bajo-logo:calc(var(--arriba) + clamp(40px,5vw,76px)*.73 + 24px)}
+  .scr{max-height:calc(100vh - var(--bajo-logo) - 168px)}
+  .q{font-size:clamp(23px,1.9vw,28px);margin-bottom:8px}
+  .sub{margin-bottom:12px}
+  .op{min-height:23px}
+  .ops{margin-bottom:12px}
+  .capitulos{gap:1px;bottom:calc(clamp(14px,1.6vw,24px) + 52px)}
+}
+@media(prefers-reduced-motion:reduce){.op::before{animation:none!important}.scr .w,.scr .aparece,.scr.sale{transition:opacity .3s;filter:none;transform:none}}
+.retrato{font:400 clamp(20px,1.65vw,25px)/1.45 var(--voz);margin:0 0 14px;text-wrap:pretty;text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+
+<header class="cabecera">
+<h1 class="marca" aria-label="MIA">M<span class="i">I</span>A</h1>
+<nav class="menu" aria-label="Apartados">
+  <p id="hora"></p>
+  <button type="button" data-ap="forma" title="El relato inicial: cómo creas">Tu forma de crear</button>
+  <button type="button" data-ap="espacio" title="Tus seis lugares para crear con calma">Tu espacio</button>
+  <button type="button" disabled title="Llega más adelante">Bitácora</button>
+</nav>
+</header>
+<div id="anillo"></div>
+<div id="planetas" aria-label="Los apartados de tu espacio"></div>
+<nav class="capitulos" aria-label="Capítulos del relato"></nav>
+<div class="mia-peque"><p class="logo-peque" aria-hidden="true">M<span class="i">I</span>A</p><p class="hora-peque"></p></div>
+<main id="escena" aria-live="polite"></main>
+<div class="abajo">
+  <p>Este espacio acompaña, pero no reemplaza a una terapeuta.</p>
+  <button type="button" id="flecha" aria-label="Seguir">↓</button>
+</div>
+
+<script>
+{
+/* =========================================================
+   1. AYUDANTES
+   ========================================================= */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const mix = (a,b,t) => a+(b-a)*t;
+const ease = t => t*t*(3-2*t);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const guardar = () => { try{ localStorage.setItem('mia.respuestas.v2', JSON.stringify(R)); }catch(e){} };
+let regreso = false;   // true cuando vuelves a entrar después del relato: MIA te saluda y te lleva a Tu espacio
+// Tus respuestas se guardan en este navegador y se mantienen para las siguientes visitas.
+let R = {}; try{ R = JSON.parse(localStorage.getItem('mia.respuestas.v2')) || {}; }catch(e){ R = {}; }
+
+/* =========================================================
+   2. CONTENIDO: capítulos, pantallas y apartados
+   ========================================================= */
+const CAPS = ['','Llegar','Crear','Frenos','Cuidado','Retrato','Tu espacio'];   // el índice usa una palabra por capítulo
+const navCaps = document.querySelector('.capitulos');
+navCaps.innerHTML = [1,2,3,4,5].map(k => `<button type="button" data-cap="${k}" aria-label="Ir al capítulo ${k}: ${CAPS[k]}">${CAPS[k]}</button>`).join('');
+navCaps.addEventListener('click', e => {
+  const b = e.target.closest('[data-cap]'); if(!b) return;
+  if(typeof respirando !== 'undefined' && respirando) terminarRespiro(true);
+  let j = S.findIndex(x => x.t==='capitulo' && x.cap === +b.dataset.cap);
+  if(j < 0) j = S.findIndex(x => x.cap === +b.dataset.cap);   // el capítulo 1 empieza sin portada
+  if(j >= 0 && j !== actual){ ir(j, j < actual ? -1 : 1); bloquear(900); }
+});
+
+const EMOCIONES = [ // 10 emociones que más aparecen al crear (colores de las familias de la rueda de emociones)
+  ['alegría','#F2C53D'],['entusiasmo','#F39A3D'],['curiosidad','#E98AB8'],['esperanza','#8EC9F0'],['frustración','#8A63D2'],
+  ['inspiración','#D59BE6'],['tristeza','#4A7FD9'],['ansiedad','#35B5C6'],['confianza','#3BAA5C'],['calma','#9CCB6B'],
+  // diez más, comunes al crear
+  ['asombro','#5CC8E0'],['nostalgia','#8E9BDB'],['ternura','#F4A6C0'],['gratitud','#F7B267'],['orgullo','#E3B23C'],
+  ['ilusión','#F6D36B'],['miedo','#3E8E6E'],['inseguridad','#7FA7A0'],['agobio','#9C6ADE'],['cansancio','#9A9AAE']];
+const corto = (t, n) => { t = String(t || '').trim().replace(/\s+/g, ' ').replace(/[.]+$/, ''); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
+const minus = t => t ? t[0].toLowerCase() + t.slice(1) : t;
+// Los seis apartados de Tu espacio (se construyen en las próximas etapas)
+const APARTADOS = [
+  ['Empezar', 'Para cuando no arrancas, tienes la página en blanco o postergas.'],
+  ['Idear', 'Para cuando no salen ideas o te repites.'],
+  ['Sentir', 'Para cuando algo te pesa y no sabes qué es.'],
+  ['Caer y volver', 'Para cuando algo salió mal: un rechazo, una crítica, compararte, el perfeccionismo.'],
+  ['Pausar', 'Para cuando hay agobio, cansancio o un bloqueo fuerte.'],
+  ['Bitácora', 'Para cerrar el día y ver tu proceso con el tiempo.'],
+];
+
+const S = [
+  // ---------- Relato inicial · Capítulo 1: Llegar ----------
+  {t:'voz', cap:0, intro:true, q:'Hola. Qué bueno que llegaste.', sub:'Crear algo es hermoso, pero no siempre es fácil: hay días en que todo fluye, y otros en que la página en blanco pesa más de lo que debería.'},
+  {t:'voz', cap:0, intro:true, q:'Si alguna vez te ha pasado, no te pasa solo a ti.', sub:'Le ocurre a todas las personas que crean, aunque pocas lo cuenten.'},
+  {t:'voz', cap:0, intro:true, q:'Soy MIA.', sub:'No vengo a decirte cómo crear ni a medir lo que haces. Vengo a acompañarte: cuando empiezas, cuando te trabas y cuando algo no sale como esperabas.'},
+  {t:'nombre', id:'nombre', cap:1, q:'Antes de seguir, ¿cómo te gustaría que te llame?'},
+  {t:'voz', cap:1, q:a => `${a.nombre ? a.nombre + ', d' : 'D'}urante unos minutos vamos a conocernos.`, sub:'Te voy a preguntar cómo creas, qué te frena y qué te cuida, y con eso voy a preparar un espacio a tu medida. No hay respuestas correctas: puedes saltar lo que no quieras contestar y cambiarlo todo después.'},
+  {t:'emocion', id:'llegada', cap:1, max:3, q:'Para empezar, ¿cómo llegas hoy?', sub:'No tiene que ser una sola cosa. Hasta tres.', eco:() => items('llegada').length ? 'Gracias por contármelo. Ponerle nombre a lo que sientes ya es una forma de cuidarte.' : ''},
+
+  // ---------- Capítulo 2: Crear ----------
+  {t:'capitulo', cap:2},
+  {t:'voz', cap:2, q:'Cada persona tiene su propio clima para crear.', sub:'Una hora del día, un rincón, un sonido. No hay uno mejor que otro. Vamos a encontrar el tuyo.'},
+  {t:'varias', id:'creas', cap:2, q:'¿Qué tipo de cosas creas?', sub:'Todas las que quieras.', ops:['escribo','diseño o ilustro','pinto, dibujo o hago manualidades','hago música','foto o video','arquitectura o espacios','invento o emprendo','estudio o investigo','otra']},
+  {t:'varias', id:'momento', cap:2, q:'¿En qué momento del día se te ocurren las mejores cosas?', sub:'Todas las que quieras.', ops:['temprano','a media mañana','en la tarde','de noche','de madrugada','depende del día']},
+  {t:'varias', id:'donde', cap:2, q:'¿Dónde te gusta crear?', sub:'Todas las que quieras.', ops:['en casa, en mi rincón','en un café o un lugar con gente','afuera, en la naturaleza','en movimiento','en un taller o estudio','donde pueda','otra']},
+  {t:'varias', id:'sonido', cap:2, q:'¿Con qué sonido creas mejor?', sub:'Todas las que quieras.', ops:['en silencio','con un murmullo de fondo','con música sin letra','con música con letra','con sonidos de naturaleza','depende del día'], eco:() => items('sonido').length ? 'Un dato: un murmullo suave, como el de un café, suele ayudar más a idear que el silencio total.' : ''},
+  {t:'varias', id:'pensar', cap:2, q:'Cuando una idea está naciendo, ¿cómo la piensas mejor?', sub:'Todas las que quieras.', ops:['escribiendo','dibujando o con bocetos','hablando con alguien','caminando o moviéndome','haciendo con las manos','en silencio, en mi cabeza','otra']},
+  {t:'varias', id:'enciende', cap:2, q:'¿Qué te da ganas de crear?', sub:'Todas las que quieras.', ops:['una idea que no me suelta','ver el trabajo de otros','un plazo o un encargo','compartirlo con alguien','aprender algo nuevo','expresar lo que siento','resolver un problema','otra']},
+
+  // ---------- Capítulo 3: Frenos ----------
+  {t:'capitulo', cap:3},
+  {t:'voz', cap:3, q:'Ahora vamos a mirar con cariño lo que a veces te frena.', sub:'Trabarse no es fallar: es parte de crear, y le pasa a todo el mundo, solo que en momentos distintos.'},
+  {t:'varias', id:'trabas', cap:3, q:'¿En qué momento te trabas más?', sub:'Todas las que quieras.', ops:['al empezar','cuando no salen ideas','a la mitad, cuando pierdo el rumbo','al terminar','al mostrarlo','cuando algo sale mal','otra']},
+  {t:'texto', id:'vozCritica', lista:true, cap:3, q:'Muchas personas tienen una voz interna que, cuando se traban, les habla con dureza. ¿Qué te dice la tuya?', sub:'Escríbela tal como suena: solo la vas a ver tú, y vamos a aprender a responderle. Por ejemplo: «no es suficientemente bueno» o «otros lo hacen mejor».'},
+  {t:'varias', id:'apaga', cap:3, q:'¿Qué te apaga las ganas?', sub:'Todas las que quieras.', ops:['las interrupciones','la presión o el apuro','compararme','el desorden','las pantallas y las redes','el cansancio','que me corrijan','estar demasiado tiempo sola o solo','otra']},
+
+  // ---------- Capítulo 4: Cuidado ----------
+  {t:'capitulo', cap:4},
+  {t:'respirar', cap:4, q:'Eso no siempre es fácil de mirar. Gracias por hacerlo.', sub:'Antes de seguir, respiremos juntas un momento. Inhala 4 segundos, sostén 4, exhala 4 y sostén 4. MIA marca el ritmo.'},
+  {t:'varias', id:'calma', cap:4, q:'¿Qué te devuelve la calma cuando todo se enreda?', sub:'Todas las que quieras.', ops:['respirar','caminar','escribir lo que siento','hablar con alguien','escuchar música','ordenar mi espacio','descansar','estar en la naturaleza','otra']},
+  {t:'varias', id:'acompana', cap:4, max:2, q:'Cuando te trabes, ¿cómo quieres que te acompañe?', sub:'Elige una o dos.', ops:['que me ordene','que me empuje','que me calme','que me inspire']},
+  {t:'texto', id:'diaDificil', lista:true, cap:4, q:'Escríbete una frase para los días difíciles.', sub:'Como si se la dijeras a alguien que quieres. Por ejemplo: «lo estoy haciendo, aunque sea lento».'},
+
+  // ---------- Capítulo 5: Retrato ----------
+  {t:'capitulo', cap:5},
+  {t:'retrato', cap:5, fin:true, meta:'Tu forma de crear'},
+
+  // ---------- Al volver: saludo, y Tu espacio ----------
+  {t:'voz', cap:6, saludo:true, si:() => regreso, q:a => `Hola de nuevo${a.nombre ? ', '+a.nombre : ''}.`, sub:'Qué bueno que volviste. Tómate un momento para llegar.'},
+  {t:'respiro', cap:6, saludo:true, si:() => regreso, q:'Suelta el aire lento.', sub:'Tu espacio te espera.'},
+  {t:'espacio', cap:6, q:() => regreso ? 'Este es tu espacio.' : 'Estos son tus seis lugares para crear con calma.', sub:() => regreso ? 'Seis lugares para acompañar tu proceso. Toca uno para saber de qué se trata.' : 'Vuelve cuando quieras: aquí voy a estar. Toca uno para saber de qué se trata.'},
+];
+
+// ---- El retrato: MIA arma con tus respuestas cómo creas (con frases fijas, funciona sin IA) ----
+const aTi = t => String(t).replace(/\bmi\b/g, 'tu').replace(/\bmis\b/g, 'tus').replace(/\bme\b/g, 'te').replace(/\bmoviéndome\b/g, 'moviéndote');
+const elegidas = (k, fuera) => items(k).filter(x => x !== 'otra' && !(fuera || []).includes(x)).map(aTi);
+const ACOMPANA = {'que me ordene':'ayudarte a ordenar', 'que me empuje':'darte un empujón suave', 'que me calme':'ayudarte a volver a la calma', 'que me inspire':'traerte algo que te inspire'};
+function retrato(a){
+  const fr = [];
+  const cuando = elegidas('momento', ['depende del día']), donde = elegidas('donde', ['donde pueda']), son = elegidas('sonido', ['depende del día']);
+  const clima = [lista(cuando), lista(donde), lista(son)].filter(Boolean).join(', ');
+  fr.push(`${a.nombre ? a.nombre + ', c' : 'C'}reas mejor ${clima || 'a tu manera, sin un solo clima fijo'}.`);
+  const piensa = elegidas('pensar'); if(piensa.length) fr.push(`Las ideas te llegan ${lista(piensa)}.`);
+  const tr = elegidas('trabas'), voz = items('vozCritica')[0];
+  if(tr.length || voz) fr.push(`${tr.length ? `Te trabas más ${lista(tr)}` : 'A veces te trabas'}${voz ? `, y tu voz crítica te dice «${corto(minus(voz), 70)}»; ya vamos a aprender a responderle` : ''}.`);
+  const ca = elegidas('calma'); if(ca.length) fr.push(`Te devuelve la calma ${lista(ca)}.`);
+  const ac = items('acompana').map(x => ACOMPANA[x]).filter(Boolean);
+  fr.push(ac.length ? `Cuando te trabes, voy a ${lista(ac)}.` : 'Cuando te trabes, aquí voy a estar.');
+  return fr.join(' ');
+}
+
+function lista(arr){ arr = arr || []; if(arr.length < 2) return arr.join(''); return arr.slice(0,-1).join(', ') + ' y ' + arr[arr.length-1]; }
+const val = v => typeof v === 'function' ? v(R) : v;
+const visible = s => !s.si || !!s.si(R);
+const requiere = s => ['texto','nombre','uno','varias','eje','emocion'].includes(s.t) && !s.opcional;
+// Hasta dónde llegó la persona: también se calcula con lo ya respondido (sirve para avances guardados antes)
+function calcularLejos(){
+  let l = Math.max(R._lejos ?? -1, R._ultimo ?? -1);
+  S.forEach((s, i) => {
+    if(s.pl) return;   // lo de los planetas no cuenta para el cuestionario
+    const v = s.id ? R[s.id] : undefined;
+    const tiene = s.id && (R[s.id+'_saltada'] || (v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
+    if(tiene) l = Math.max(l, Math.min(i + 1, S.length - 1));
+  });
+  R._lejos = l;
+}
+function completo(s){
+  if(!requiere(s)) return true;
+  if(R[s.id+'_saltada']) return true;
+  if(s.lista){ const f = escena.querySelector('.scr:not(.sale) [data-lista]'); if(f && f.value.trim()) return true; }
+  const v = R[s.id];
+  if(s.t==='escala') return Array.isArray(v) && s.items.every((_,i)=>v[i]);
+  if(s.t==='tono') return Array.isArray(v) && s.filas.every((_,i)=>v[i]);
+  if(s.t==='sientonces') return v && (v.si||'').trim() && (v.entonces||'').trim();
+  if(s.t==='emocion') return Array.isArray(v) && v.length && (!s.intensidad || R[s.id+'_int']);
+  if(Array.isArray(v)) return v.length > 0;
+  return v !== undefined && v !== null && String(v).trim() !== '';
+}
+
+/* =========================================================
+   3. MENÚ Y HORA
+   ========================================================= */
+document.querySelector('.menu').addEventListener('click', e => {
+  const b = e.target.closest('[data-ap]'); if(!b) return;
+  if(respirando) terminarRespiro(true);
+  // El menú sigue el orden del relato: primero Tu forma de crear (el cuestionario), después Tu espacio (los seis apartados)
+  const j = b.dataset.ap === 'espacio' ? S.findIndex(s => s.t === 'espacio') : S.findIndex(s => s.t === 'nombre');
+  ir(j, j < actual ? -1 : 1); bloquear(900);
+});
+function hora(){ const d=new Date(), hh = d.toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'}); $('#hora').textContent = 'Hoy, ' + hh; $('.hora-peque').textContent = hh; }
+hora(); setInterval(hora, 30000);
+
+/* =========================================================
+   4. DIBUJAR CADA PANTALLA
+   ========================================================= */
+const escena = $('#escena'), anillo = $('#anillo'), flecha = $('#flecha');
+function palabras(txt){ return esc(txt).split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' '); }
+function cabeza(s){
+  const q = val(s.q), sub = val(s.sub);
+  return (s.meta ? `<p class="meta">${esc(s.meta)}</p>` : s.cap>0 && s.cap<6 ? `<p class="meta">${esc(CAPS[s.cap])}</p>` : '') + (q ? `<p class="q">${palabras(q)}</p>` : '') + (sub ? `<p class="sub">${palabras(sub)}</p>` : '');
+}
+function pie(s){
+  const atras = '';
+  if(!requiere(s)) return s.t==='texto' ? `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Seguir</button>${atras}</div>` : '';
+  return `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Seguir</button>${s.sinSaltar ? '' : `<button type="button" class="link" data-acc="saltar" style="color:var(--gris)">Saltar</button>`}${atras}</div><p class="aviso" aria-live="polite"></p>`;
+}
+const ecoHTML = s => s.eco ? `<p class="eco eco-mia aparece" aria-live="polite">${esc(s.eco())}</p>` : '';
+function opsHTML(s, multi){
+  const v = multi ? items(s.id) : R[s.id];
+  // "otra" no es una respuesta: abre una línea para escribir opciones propias, que se suman a la lista
+  const tieneOtra = s.ops.includes('otra');
+  const lista = s.ops.filter(o => o!=='otra').concat(R[s.id+'_propias'] || []);
+  return `<div class="ops aparece" role="${multi?'group':'radiogroup'}"${multi ? ' data-multi="1"' : ''}${s.max ? ` data-max="${s.max}"` : ''}>` + lista.map(o => opBoton(s.id, o, multi, multi ? v.includes(o) : v===o)).join('')
+    + (tieneOtra ? `<button type="button" class="op otra" aria-expanded="false">otra</button><div class="nueva" hidden><input class="campo campo-op" data-nueva="${esc(s.id)}" maxlength="60" aria-label="Escribe otra opción" placeholder="escribe y presiona Enter"></div>` : '')
+    + `</div>`;
+}
+// Preguntas con varias respuestas: cada Enter guarda una y el campo queda en blanco para la siguiente
+const items = id => Array.isArray(R[id]) ? R[id] : (R[id] ? [R[id]] : []);
+function itemHTML(id, t, i){ return `<li><span>${esc(t)}</span><button type="button" class="quitar" data-quitar="${esc(id)}" data-i="${i}" aria-label="Quitar">×</button></li>`; }
+function listaHTML(s){
+  const v = items(s.id);
+  return `<div class="aparece"><ul class="items">${v.map((t,i) => itemHTML(s.id, t, i)).join('')}</ul>`
+    + `<textarea class="campo" rows="1" data-lista="${esc(s.id)}"${s.max ? ` data-max="${s.max}"` : ''} aria-label="Escribe una respuesta y presiona Enter" placeholder="${v.length ? '¿algo más? escribe y presiona Enter' : 'escribe y presiona Enter'}"></textarea></div>`;
+}
+function agregarItem(inp){
+  const id = inp.dataset.lista, txt = inp.value.trim().replace(/\s+/g,' ');
+  if(!txt) return;
+  const max = +inp.dataset.max || 0;
+  if(max && items(id).length >= max){ inp.value = ''; inp.placeholder = 'ya tienes tres: quita una para cambiarla'; return; }
+  const v = items(id).concat(txt); R[id] = v;
+  inp.closest('.aparece').querySelector('.items').insertAdjacentHTML('beforeend', itemHTML(id, txt, v.length-1));
+  inp.value = ''; inp.style.height = 'auto'; inp.placeholder = '¿algo más? escribe y presiona Enter';
+  guardar(); actualizarEstado();
+}
+function pendiente(){ const f = escena.querySelector('.scr:not(.sale) [data-lista]'); if(f) agregarItem(f); }
+// Explica en palabras el punto elegido en una escala de dos extremos
+function ejeTexto(s, k){
+  if(!k) return '';
+  const [a, b] = s.ends;
+  return ['', `Totalmente: ${a}`, `Bastante: ${a}`, `Un poco más: ${a}`, 'Justo en el medio: un poco de ambos', `Un poco más: ${b}`, `Bastante: ${b}`, `Totalmente: ${b}`][k];
+}
+function opBoton(id, o, multi, on){
+  return `<button type="button" class="op" ${multi?`aria-pressed="${on}"`:`role="radio" aria-checked="${on}"`} data-para="${esc(id)}" data-v="${esc(o)}">${esc(o)}</button>`;
+}
+function agregarPropia(inp){
+  const id = inp.dataset.nueva, txt = inp.value.trim().replace(/\s+/g,' ');
+  if(!txt) return;
+  const caja = inp.closest('.ops'), multi = caja.dataset.multi === '1';
+  const propias = R[id+'_propias'] || [], ya0 = [...caja.querySelectorAll('.op[data-v]')].some(b => b.dataset.v===txt);
+  if(!propias.includes(txt) && !ya0) R[id+'_propias'] = propias.concat(txt);
+  if(multi){ const arr = items(id); if(!arr.includes(txt)) R[id] = arr.concat(txt); }
+  else { R[id] = txt; caja.querySelectorAll('.op[role=radio]').forEach(b => b.setAttribute('aria-checked','false')); }
+  const ya = [...caja.querySelectorAll('.op[data-v]')].find(b => b.dataset.v===txt);
+  if(ya) ya.setAttribute(multi ? 'aria-pressed' : 'aria-checked', 'true');
+  else caja.querySelector('.op.otra').insertAdjacentHTML('beforebegin', opBoton(id, txt, multi, true));
+  inp.value = ''; inp.placeholder = '¿algo más? escribe y presiona Enter';
+  guardar(); actualizarEstado();
+}
+function puntos(id, i, n, val, ends, solo){
+  let h = `<div class="puntos" role="radiogroup"${solo ? ' data-solo' : ''}>` + (ends?`<span>${esc(ends[0])}</span>`:'');
+  for(let k=1;k<=n;k++) h += `<button type="button" class="pt ${val && (solo ? k===val : k<=val) ? 'lleno':''}" role="radio" aria-checked="${val===k}" aria-label="${k} de ${n}" data-id="${id}" data-i="${i}" data-k="${k}"></button>`;
+  return h + (ends?`<span>${esc(ends[1])}</span>`:'') + `</div>`;
+}
+
+function construir(s){
+  const d = document.createElement('section');
+  d.className = 'scr' + (s.t==='capitulo' ? ' cap' : '') + (s.t==='espacio' && !movil ? ' orbita' : '');
+  let h = '';
+  switch(s.t){
+    case 'capitulo':
+      h = `<p class="meta">${s.cap===0?'':s.cap===6?'Epílogo':'Capítulo '+s.cap}</p><p class="titulo">${palabras(CAPS[s.cap])}</p>`; break;
+    case 'voz': case 'respiro':
+      h = cabeza(s) + (s.nota ? `<p class="q aparece nota">${esc(s.nota)}</p>` : '') + (s.t==='respiro' ? `<div class="acciones aparece"><button type="button" class="link" data-acc="respirar">Respirar un minuto</button></div>` : '')
+        + (s.seguir ? `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">${esc(s.seguir)}</button></div>` : '')
+        + ecoHTML(s) + pie(s); break;
+    case 'respirar':
+      // la guía de respiración empieza sola; con movimiento reducido se ofrece con un botón
+      h = cabeza(s) + (reduce ? `<div class="acciones aparece"><button type="button" class="link" data-acc="respirar">Respirar un minuto</button><button type="button" class="link" data-acc="seguir" style="color:var(--gris)">Ahora no</button></div>` : `<div class="acciones"></div>`); break;
+    case 'nombre':
+      h = cabeza(s) + `<input class="campo aparece" id="f-${s.id}" autocomplete="given-name" maxlength="40" aria-label="Tu nombre" value="${esc(R.nombre||'')}"><p class="eco" id="ecoNombre">${R.nombre?esc(`Hola, ${R.nombre}.`):''}</p>` + pie(s); break;
+    case 'texto':
+      if(s.lista){ h = cabeza(s) + listaHTML(s) + ecoHTML(s) + pie(s); break; }
+      h = cabeza(s) + (s.corto ? `<input class="campo aparece" data-id="${s.id}" aria-label="Tu respuesta" value="${esc(R[s.id]||'')}">`
+                               : `<textarea class="campo aparece ${s.grande?'grande':''}" data-id="${s.id}" aria-label="Tu respuesta" rows="${s.grande?6:2}">${esc(R[s.id]||'')}</textarea>`)
+        + (s.fecha ? `<label class="fecha aparece">¿Quieres ponerle fecha? Si no, también está bien.<input type="date" class="campo" data-id="${s.id}_fecha" value="${esc(R[s.id+'_fecha']||'')}"></label>` : '')
+        + ecoHTML(s) + pie(s); break;
+    case 'varias': case 'uno':
+      h = cabeza(s) + opsHTML(s, s.t==='varias') + (s.extra && !s.ops.includes('otra') ? `<input class="campo aparece" data-id="${s.id}_extra" aria-label="${esc(s.extra)}" placeholder="${esc(s.extra)}" value="${esc(R[s.id+'_extra']||'')}" style="font-size:15px">` : '') + ecoHTML(s) + pie(s); break;
+    case 'eje':
+      h = cabeza(s)
+        + `<div class="aparece fila">${puntos(s.id,0,7,R[s.id],s.ends,true)}</div>`
+        + `<button type="button" class="ayuda aparece" aria-expanded="false">¿cómo se responde?</button><p class="eco ayuda-txt" hidden>Elige el punto más cercano a ti.</p>`
+        + `<p class="eco eje-txt aparece" aria-live="polite">${esc(ejeTexto(s, R[s.id]))}</p>` + ecoHTML(s) + pie(s); break;
+    case 'emocion':
+      h = cabeza(s) + (s.intensidad ? `<p class="sub aparece" style="margin-bottom:6px">¿Qué tan fuerte la sientes?</p>` + opsHTML({id:s.id+'_int', ops:['suave','media','intensa']}, false) : '') + `<div class="aparece solo-movil-emo"></div>` + ecoHTML(s) + pie(s); break;
+    case 'retrato':
+      h = cabeza(s) + `<p class="retrato">${palabras(retrato(R))}</p><p class="sub aparece">Si algo no suena a ti, puedes cambiar tus respuestas cuando quieras desde Tu forma de crear.</p>`
+        + `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Ver tu espacio</button></div>`; break;
+    case 'espacio':
+      h = `<div class="orb-txt">` + cabeza(s) + `</div>`; break;
+  }
+  d.innerHTML = h;
+  // En celular, las emociones se muestran como lista
+  const m = d.querySelector('.solo-movil-emo');
+  if(m && movil) m.innerHTML = opsHTML({id:s.id, ops:EMOCIONES.map(e=>e[0])}, true);
+  return d;
+}
+
+/* =========================================================
+   5. NAVEGACIÓN POR PASOS (el scroll avanza de a una pantalla)
+   ========================================================= */
+let actual = -1, capMax = 0, bloqueadoHasta = 0, inicioBloqueo = 0, respirando = false;
+const visibles = () => S.map((s,i)=>i).filter(i=>visible(S[i]));
+
+function ir(i, dir){
+  const viejo = escena.querySelector('.scr:not(.sale)');
+  if(viejo){ viejo.classList.add('sale'); if(dir<0) viejo.classList.add('atras'); setTimeout(()=>viejo.remove(), 650); }
+  actual = i; const s = S[i];
+  capMax = Math.max(capMax, s.cap);
+  const nuevo = construir(s);
+  escena.appendChild(nuevo);
+  requestAnimationFrame(() => requestAnimationFrame(() => nuevo.classList.add('in')));
+  R._ultimo = i; if(i > (R._lejos ?? -1)) R._lejos = i; guardar();   // _lejos: lo más lejos que llegaste
+  document.querySelectorAll('.menu [data-ap]').forEach(b => b.classList.toggle('on', (b.dataset.ap === 'espacio') === (s.t === 'espacio' || !!s.saludo)));
+  // índice de capítulos a la izquierda: solo mientras respondes el relato
+  navCaps.classList.toggle('visible', !movil && ((s.cap >= 1 && s.cap <= 5) || (s.cap === 0 && !s.intro)));
+  navCaps.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.cap === s.cap));
+  armarAnillo(s);
+  actualizarEstado();
+  objetivoAvatar(s);
+  const f = nuevo.querySelector('input,textarea');
+  if(f && !movil) setTimeout(() => f.focus({preventScroll:true}), 500);
+  planetaSel = -1;
+  if(s.t === 'espacio') armarOrbita();
+  // el logo grande solo aparece cuando aporta: al llegar, en Tu espacio y al volver
+  document.body.classList.toggle('en-encuesta', !s.intro && !s.saludo && s.t !== 'espacio');
+  if(s.t==='respirar' && !reduce) setTimeout(() => { if(actual===i && !respirando) respirar(); }, 1200);
+}
+function siguienteIndice(dir){
+  let j = actual + dir;
+  while(j>=0 && j<S.length && !visible(S[j])) j += dir;
+  return (j>=0 && j<S.length) ? j : -1;
+}
+function mover(dir){
+  if(respirando){ if(pausaLibre) return; terminarRespiro(true); }
+  if(dir>0) pendiente();
+  const s = S[actual];
+  if(dir>0 && !completo(s)){ avisar(); return; }
+  const j = siguienteIndice(dir);
+  if(j<0) return;
+  ir(j, dir);
+  bloquear(1100);
+}
+function bloquear(ms){ inicioBloqueo = performance.now(); bloqueadoHasta = inicioBloqueo + ms; }
+function avisar(){
+  const a = escena.querySelector('.scr:not(.sale) .aviso');
+  if(a) a.textContent = 'Responde o toca “Saltar” para seguir.';
+  pulso = .6; bloquear(700);
+}
+function actualizarEstado(){
+  const s = S[actual]; if(!s) return;
+  const ok = completo(s);
+  flecha.hidden = siguienteIndice(1) < 0;
+  const volver = hastaDondeIba() >= 0;
+  flecha.classList.toggle('listo', (ok || volver) && !(respirando && pausaLibre));
+  flecha.setAttribute('aria-label', volver ? 'Volver a donde ibas' : ok ? 'Seguir' : 'Responde o salta para seguir');
+  const a = escena.querySelector('.scr:not(.sale) .aviso'); if(a && ok) a.textContent = '';
+  const em = escena.querySelector('.scr:not(.sale) .eco-mia');
+  if(em && s.eco){ const tx = s.eco(); if(em.textContent !== tx) em.textContent = tx; }
+}
+
+// Rueda del mouse / trackpad: un gesto = un paso. La inercia no cuenta como otro paso.
+let acumulado = 0;
+addEventListener('wheel', e => {
+  const zona = e.target.closest('.desliza, .tab .items, .scr, textarea');
+  if(zona && zona.scrollHeight > zona.clientHeight + 2 && getComputedStyle(zona).overflowY !== 'hidden'){
+    const arriba = zona.scrollTop <= 0, abajo = zona.scrollTop + zona.clientHeight >= zona.scrollHeight - 2;
+    if((e.deltaY > 0 && !abajo) || (e.deltaY < 0 && !arriba)) return; // deja que esa caja haga scroll
+  }
+  e.preventDefault();
+  const ahora = performance.now();
+  if(ahora < bloqueadoHasta){ bloqueadoHasta = Math.min(inicioBloqueo + 1800, Math.max(bloqueadoHasta, ahora + 160)); acumulado = 0; return; }
+  acumulado += e.deltaY;
+  if(Math.abs(acumulado) > 50){ const d = Math.sign(acumulado); acumulado = 0; mover(d); }
+}, {passive:false});
+
+// Dedo en el celular
+// Dedo en el celular
+let y0 = null;
+addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, {passive:true});
+addEventListener('touchend', e => {
+  if(y0===null) return; const dy = y0 - e.changedTouches[0].clientY; y0 = null;
+  const zona = e.target.closest('.scr');
+  if(zona && zona.scrollHeight > zona.clientHeight + 2){
+    const arriba = zona.scrollTop <= 0, abajo = zona.scrollTop + zona.clientHeight >= zona.scrollHeight - 2;
+    if((dy > 0 && !abajo) || (dy < 0 && !arriba)) return;
+  }
+  if(Math.abs(dy) > 60 && performance.now() > bloqueadoHasta) mover(Math.sign(dy));
+}, {passive:true});
+// Teclado
+addEventListener('keydown', e => {
+  const campo = !!(e.target.matches && e.target.matches('input,textarea'));
+  if(e.key==='Escape' && respirando){ terminarRespiro(); return; }
+  if(campo && e.target.dataset.lista !== undefined){ if(e.key==='Enter'){ e.preventDefault(); agregarItem(e.target); } return; }
+  if(campo && e.target.dataset.nueva !== undefined){ if(e.key==='Enter'){ e.preventDefault(); agregarPropia(e.target); } return; }
+  if(campo){ if(e.key==='Enter' && e.target.tagName==='INPUT'){ e.preventDefault(); if(S[actual].t==='nombre') guardarNombre(); mover(1); } return; }
+  if(['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); if(performance.now()>bloqueadoHasta) mover(1); }
+  if(['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); if(performance.now()>bloqueadoHasta) mover(-1); }
+});
+
+/* =========================================================
+   6. RESPUESTAS
+   ========================================================= */
+function guardarNombre(){
+  const f = $('#f-nombre'); if(!f) return;
+  const n = f.value.trim().replace(/\s+/g,' ');
+  if(!n) return;
+  R.nombre = n; guardar(); pulso = 1;
+  const eco = $('#ecoNombre'); if(eco) eco.textContent = `Hola, ${n}. Lo voy a recordar.`;
+}
+document.addEventListener('input', e => {
+  const el = e.target; const s = S[actual];
+  if(el.id==='f-nombre'){ R.nombre = el.value.trim(); }
+  else if(el.dataset.id){
+    const id = el.dataset.id;
+    if(el.dataset.parte){ R[id] = R[id] || {}; R[id][el.dataset.parte] = el.value; }
+    else if(el.dataset.i!==undefined){ R[id] = R[id] || []; R[id][+el.dataset.i] = el.value; }
+    else R[id] = el.value;
+  }
+  if(el.tagName==='TEXTAREA' && !el.classList.contains('grande')){ el.style.height='auto'; el.style.height = el.scrollHeight+'px'; }
+  guardar(); actualizarEstado();
+});
+document.addEventListener('focusout', e => { if(e.target.id==='f-nombre') guardarNombre(); if(e.target.dataset && e.target.dataset.nueva !== undefined) agregarPropia(e.target); });
+
+document.addEventListener('click', e => {
+  const s = S[actual];
+  const acc = e.target.closest('[data-acc]');
+  if(acc){
+    const a = acc.dataset.acc;
+    if(a==='seguir'){ if(s.t==='nombre') guardarNombre(); mover(1); }
+    if(a==='saltar'){ R[s.id+'_saltada'] = true; guardar(); mover(1); }
+    if(a==='respirar') respirar();
+    if(a==='volverEspacio'){ planetaSel = -1; textoOrbita(); }
+    return;
+  }
+  // Tu espacio: al tocar un apartado, se acerca y MIA cuenta para qué sirve
+  const pb = e.target.closest('[data-planeta]');
+  if(pb){
+    planetaSel = +pb.dataset.planeta;
+    const [n, desc] = APARTADOS[planetaSel], tx = escena.querySelector('.scr:not(.sale) .orb-txt');
+    if(tx) tx.innerHTML = `<p class="q">${palabras(n)}</p><p class="sub">${palabras(desc)}</p>`
+      + `<p class="sub aparece" style="color:var(--gris)">Lo vamos a construir en las próximas etapas.</p>`
+      + `<div class="acciones aparece"><button type="button" class="link" data-acc="volverEspacio">Volver a tu espacio</button></div>`;
+    requestAnimationFrame(() => { const sc = escena.querySelector('.scr:not(.sale)'); if(sc){ sc.classList.remove('in'); requestAnimationFrame(() => sc.classList.add('in')); } });
+    return;
+  }
+  const ay = e.target.closest('.ayuda');
+  if(ay){ const tx = ay.nextElementSibling, abrir = tx.hidden; tx.hidden = !abrir; ay.setAttribute('aria-expanded', abrir); return; }
+  const q = e.target.closest('[data-quitar]');
+  if(q){
+    const id = q.dataset.quitar, v = items(id).slice(); v.splice(+q.dataset.i, 1); R[id] = v;
+    const ul = q.closest('.items'); ul.innerHTML = v.map((t,i) => itemHTML(id, t, i)).join('');
+    guardar(); actualizarEstado(); return;
+  }
+  const otraB = e.target.closest('.op.otra');
+  if(otraB){
+    const caja = otraB.nextElementSibling, abrir = caja.hidden;
+    caja.hidden = !abrir; otraB.setAttribute('aria-expanded', abrir);
+    if(abrir) caja.querySelector('input').focus({preventScroll:true});
+    return;
+  }
+  const op = e.target.closest('.op');
+  if(op){
+    const grupo = op.parentElement;
+    const multi = op.hasAttribute('aria-pressed');
+    // ¿a qué respuesta pertenece? (emociones del anillo, intensidad o la pregunta actual)
+    const id = op.dataset.para || s.id;
+    const v = op.dataset.v;
+    if(multi){
+      let arr = items(id).slice();
+      const max = +grupo.dataset.max || ((id===s.id && s.max) ? s.max : 99);
+      if(arr.includes(v)) arr = arr.filter(x=>x!==v);
+      else { if(arr.length >= max) arr = arr.slice(1); arr = arr.concat(v); }
+      R[id] = arr;
+      document.querySelectorAll('.op[aria-pressed]').forEach(b => { if(b.dataset.para===id) b.setAttribute('aria-pressed', arr.includes(b.dataset.v)); });
+      if(s.t==='emocion' && id===s.id) tintarEmocion(arr);
+    } else {
+      R[id] = v;
+      grupo.querySelectorAll('.op').forEach(b => b.setAttribute('aria-checked', b.dataset.v===v));
+    }
+    pulso = .7; guardar(); actualizarEstado(); return;
+  }
+  const pt = e.target.closest('.pt');
+  if(pt){
+    const id = pt.dataset.id, k = +pt.dataset.k;
+    R[id] = k;
+    pt.parentElement.querySelectorAll('.pt').forEach(b => { const kk=+b.dataset.k; b.classList.toggle('lleno', kk===k); b.setAttribute('aria-checked', kk===k); });
+    if(s.t==='eje'){ const tx = escena.querySelector('.scr:not(.sale) .eje-txt'); if(tx) tx.textContent = ejeTexto(s, k); }
+    pulso = .5; guardar(); actualizarEstado(); return;
+  }
+});
+
+/* Anillo de emociones alrededor de la esfera (computador) */
+function armarAnillo(s){
+  anillo.innerHTML = '';
+  if(s.t!=='emocion' || movil) return;
+  const v = R[s.id] || [];
+  anillo.innerHTML = EMOCIONES.map(([n,c],i) => `<button type="button" class="op" aria-pressed="${v.includes(n)}" data-para="${s.id}" data-v="${n}" data-i="${i}" style="--c:${c}">${n}</button>`).join('');
+  tintarEmocion(v);
+}
+function ubicarAnillo(cx, cy, R0){
+  const bs = anillo.querySelectorAll('.op'); if(!bs.length) return;
+  bs.forEach((b,i) => {
+    const a = -Math.PI/2 + i/bs.length*Math.PI*2;
+    b.style.left = (cx + Math.cos(a)*R0*1.55) + 'px';
+    b.style.top = (cy + Math.sin(a)*R0*1.35) + 'px';
+  });
+}
+
+/* Respiración guiada: suspiro cíclico */
+let turnoResp = 0;
+async function respirar(){
+  const mio = ++turnoResp; respirando = true; actualizarEstado();
+  const scr = escena.querySelector('.scr:not(.sale)');
+  const guia = document.createElement('p'); guia.className = 'q'; guia.style.marginTop = '18px';
+  const fin = document.createElement('button'); fin.className = 'link'; fin.type='button'; fin.textContent = 'Terminar la pausa'; fin.style.color='var(--gris)';
+  fin.onclick = terminarRespiro;
+  scr.querySelector('.acciones').replaceWith(guia); scr.appendChild(fin);
+  // Respiración cuadrada (box breathing): 4 tiempos de 4 segundos, 4 vueltas ≈ 1 minuto
+  const fases = [['Inhala por la nariz',1.18],['Sostén el aire',1.18],['Exhala por la boca',.86],['Sostén, sin aire',.86]];
+  caja.activa = true;
+  for(let c=0;c<4;c++) for(let k=0;k<4;k++){
+    if(mio!==turnoResp) return;
+    const [t, esc2] = fases[k];
+    caja.lado = k; caja.inicio = performance.now();
+    respiro.desde = respiro.valor; respiro.hasta = esc2; respiro.inicio = performance.now(); respiro.dur = 4000; respiro.activa = true;
+    for(let seg=4; seg>=1; seg--){
+      if(mio!==turnoResp) return;
+      guia.innerHTML = `${t}<span class="cuenta">${seg}</span>`;
+      await new Promise(r => setTimeout(r, 1000));
+    }
+  }
+  if(mio===turnoResp){ guia.textContent = 'Muy bien. Cuando quieras, seguimos.'; terminarRespiro(true); }
+}
+function terminarRespiro(silencio){
+  turnoResp++; respirando = false; respiro.activa = false; caja.activa = false; actualizarEstado();
+  if(pausaLibre){ pausaLibre = false; setTimeout(() => ir(actual, -1), silencio === true ? 2200 : 300); }
+  if(silencio !== true){ const g = escena.querySelector('.scr:not(.sale) .q:last-of-type'); if(g) g.textContent = 'Cuando quieras, seguimos.'; }
+  const b = [...escena.querySelectorAll('.scr:not(.sale) button.link')].find(x => x.textContent==='Terminar la pausa'); if(b) b.remove();
+}
+
+/* Pausa desde el menú: respirar en cualquier momento y volver donde estabas */
+let pausaLibre = false;   // (la pausa libre del menú se fue; se deja apagada)
+// La flecha: si volviste atrás, te lleva de vuelta hasta donde ibas; si no, avanza una pantalla
+function hastaDondeIba(){
+  let l = Math.min(R._lejos ?? -1, S.length - 1);
+  while(l > actual && !visible(S[l])) l--;          // si esa pantalla ya no aplica, la anterior que sí
+  return l > actual ? l : -1;
+}
+$('#flecha').addEventListener('click', () => {
+  if(respirando && pausaLibre) return;
+  const l = hastaDondeIba();
+  if(l >= 0){ pendiente(); ir(l, 1); bloquear(900); } else mover(1);
+});
+
+
+/* =========================================================
+   7. MIA: LA ESFERA DE PUNTOS
+   ========================================================= */
+const cv = $('#c'), ctx = cv.getContext('2d');
+let W=0, H=0, N=0, P=null, POS=null, movil = innerWidth < 760, pulso = 0;
+let toque = 0, blurPuesto = 0;   // toque: 0 = cursor lejos, 1 = cursor encima del avatar
+const respiro = {activa:false, desde:1, hasta:1, inicio:0, dur:1, valor:1};
+const caja = {activa:false, alfa:0, lado:0, inicio:0};
+// El cuadrado de la respiración: cada lado es un tiempo de 4 segundos y un punto lo recorre
+function dibujarCaja(cx, cy, Rb){
+  const L = Rb*3.7, h = L/2, gap = Math.max(10, L*.04), x0 = cx-h, y0 = cy-h, x1 = cx+h, y1 = cy+h;
+  const f = clamp((performance.now() - caja.inicio)/4000, 0, 1);
+  const lados = [[x0,y0,x1,y0,'Inhala'],[x1,y0,x1,y1,'Sostén'],[x1,y1,x0,y1,'Exhala'],[x0,y1,x0,y0,'Sostén']];
+  const fs = movil ? 11 : 13;
+  ctx.save(); ctx.globalAlpha = caja.alfa; ctx.lineWidth = 1; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lados.forEach(([ax,ay,bx,by,txt], k) => {
+    const dx = Math.sign(bx-ax), dy = Math.sign(by-ay);
+    const sx = ax + dx*gap, sy = ay + dy*gap, ex = bx - dx*gap, ey = by - dy*gap;
+    const on = k === caja.lado;
+    ctx.strokeStyle = ctx.fillStyle = on ? '#111' : '#bdbdbd';
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex - dx*6 - dy*3.5, ey - dy*6 + dx*3.5); ctx.lineTo(ex - dx*6 + dy*3.5, ey - dy*6 - dx*3.5); ctx.closePath(); ctx.fill();   // punta de flecha
+    // nombre afuera del cuadrado y "4 segundos" adentro (como en la referencia)
+    const mx = (ax+bx)/2, my = (ay+by)/2, nx = dy, ny = -dx;   // normal hacia afuera
+    const rot = dy !== 0 ? (dy > 0 ? Math.PI/2 : -Math.PI/2) : 0;
+    [[txt, 22, on ? '#111' : '#9a9a9a', fs], ['4 segundos', -20, on ? '#555' : '#b5b5b5', fs - 1.5]].forEach(([tx, off, c, sz]) => {
+      ctx.save(); ctx.translate(mx + nx*off, my + ny*off); ctx.rotate(rot); ctx.fillStyle = c; ctx.font = `${sz}px Belleza, Optima, sans-serif`; ctx.fillText(tx, 0, 0); ctx.restore();
+    });
+  });
+  const [ax,ay,bx,by] = lados[caja.lado], e = ease(f);
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(mix(ax,bx,e), mix(ay,by,e), 4, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+const cursor = {x:-999, y:-999, on:false};
+addEventListener('pointermove', e => { cursor.x=e.clientX; cursor.y=e.clientY; cursor.on=true; }, {passive:true});
+const miaPos = {x:0, y:0, r:60};
+addEventListener('touchmove', e => { const t=e.touches[0]; if(t){ cursor.x=t.clientX; cursor.y=t.clientY; cursor.on=true; } }, {passive:true});
+document.addEventListener('pointerleave', () => cursor.on=false);
+
+const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+// Paletas por capítulo (del borde pálido al núcleo intenso)
+const PAL = [
+  ['#E3E8FA','#C6D3F7','#B6BEF2','#D9B2EE','#F1A7C7','#9A8CF0','#6A61DF','#3F35B3'],
+  ['#FFF2C6','#FFE08A','#FFC777','#FCA67B','#F58A86','#EC6E87','#D8567F','#B4426C'],
+  ['#FFF5BF','#FCE07F','#D2ECF7','#A3DAF2','#76C2EE','#559DE5','#3A6FD4','#2A46AA'],
+  ['#EFF8D6','#D3EFA8','#AEE095','#86D0A1','#62BEB0','#45A2BD','#3A7BBE','#2E56A3'],
+  ['#E8F4F2','#C4E8E3','#A2D5E8','#9AB5EE','#A497EA','#8B78DF','#6B57CD','#4A38A5'],
+  ['#FBD9E3','#F5B3C8','#EE8FB0','#E4769F','#CB6DB8','#A35FC9','#7D4CC2','#5634A6'],
+  ['#FFF0B5','#FFD178','#FF9C79','#F2789F','#B888E7','#7CA3EF','#5EC3BE','#55B066'],
+  ['#E6F5D8','#BCE4A3','#8CD2B3','#78B5E9','#9B94EB','#E398C7','#F6B588','#F3D46A'],
+  ['#FFF0B5','#FFD178','#FF9C79','#F2789F','#B888E7','#7CA3EF','#5EC3BE','#55B066'],
+  ['#F6F4FC','#E9E6F7','#DAD6F1','#CBC6EB','#BAB3E4','#A8A0DC','#968DD4','#847ACB'],   // 9: órbita, planetas aún sin crear (pálidos)
+].map(p => p.map(hex));
+// las paletas de los planetas: las de los capítulos y tres más, para que los once sean distintos
+const PLANETA_PAL = [1,2,3,4,5,6,7,8].map(k => PAL[k]).concat([
+  ['#FFE9E0','#FFC9B5','#FFA48C','#F07F7A','#C9707E','#7FB7B0','#4E9A97','#2F6F78'],
+  ['#F7E6FF','#E8C6FA','#D3A2F2','#B983E8','#9C6ADE','#F29C8C','#E8775E','#B8523F'],
+  ['#E5FBF3','#BFF0DE','#93E1C6','#6CCFB4','#4FB3B5','#4A8FC4','#3C6CB8','#2C4A94'],
+].map(p => p.map(hex)));
+const PLANETA_TONOS = PLANETA_PAL.map(p => [p[2], p[4], p[6]].map(c => `rgb(${c[0]},${c[1]},${c[2]})`));
+let paleta = PAL[0].map(c => c.slice()), paletaObj = PAL[0];
+function tintarEmocion(arr){
+  if(!arr || !arr.length){ paletaObj = PAL[6]; return; }
+  const cols = arr.map(n => hex((EMOCIONES.find(e=>e[0]===n)||['','#B888E7'])[1]));
+  paletaObj = Array.from({length:8}, (_,i) => {
+    const c = cols[i % cols.length], t = i/7;
+    return t < .5 ? c.map(v => mix(255, v, .25 + t*1.4)) : c.map(v => v * (1.1 - (t-.5)*.9));
+  });
+}
+
+
+function preparar(){
+  movil = innerWidth < 760;
+  const dpr = Math.min(devicePixelRatio||1, 2);
+  W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  N = movil ? 14000 : 30000;
+  P = new Float32Array(N*7); POS = new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    const y = Math.random()*2-1, r = Math.sqrt(1-y*y), a = Math.random()*Math.PI*2;
+    // 72% en la superficie, 28% en el interior: la esfera se ve llena
+    const d = Math.random() < .62 ? .96 + Math.random()*.06 : Math.cbrt(Math.random())*.95;
+    P[i*7]=Math.cos(a)*r*d; P[i*7+1]=y*d; P[i*7+2]=Math.sin(a)*r*d;
+    P[i*7+3]=Math.random(); P[i*7+4]=Math.random(); P[i*7+5]=Math.random(); P[i*7+6]=d;
+  }
+  if(actual >= 0) armarAnillo(S[actual]);
+  if(OK) armarOrbita();
+}
+addEventListener('resize', preparar);
+
+// Escenas de MIA: al bajar, la esfera cambia de lugar, tamaño y distancia (como en el video de referencia)
+const est = {x:.66, y:.52, s:.3, d:0}, vel = {x:0, y:0, s:0, d:0};
+let obj = {x:.66, y:.52, s:.92, d:0};
+const ESC_PC = {
+  // MIA vive a la derecha: los textos quedan a la izquierda, bajo el logo
+  centro:     {x:.66, y:.52, s:.92, d:0},
+  centroAlto: {x:.65, y:.48, s:1.0, d:0},
+  grande:     {x:.68, y:.52, s:1.25,d:0},
+  zoomIzq:    {x:.97, y:.62, s:1.9, d:0},   // se acerca y se sale por la derecha (el nombre quedó del lado anterior)
+  zoomAbajo:  {x:.76, y:1.1, s:2.3, d:0},   // gigante, asoma desde abajo
+  lejos:      {x:.62, y:.42, s:.3,  d:0},   // se aleja, queda pequeñita
+  dentro:     {x:.7,  y:.58, s:3.0, d:0},   // zoom a una parte de la esfera
+  cinta:      {x:.6,  y:.5,  s:1.1, d:1},   // se deshace en una cinta de puntos
+  anillo:     {x:.7,  y:.52, s:.6,  d:0},
+  orbita:     {x:.6,  y:.55, s:.5,  d:0},
+};
+const ESC_CEL = {
+  centro:     {x:.5,  y:.31, s:.7,  d:0},
+  centroAlto: {x:.5,  y:.29, s:.78, d:0},
+  grande:     {x:.5,  y:.32, s:.95, d:0},
+  zoomIzq:    {x:.06, y:.28, s:1.55,d:0},
+  zoomAbajo:  {x:.64, y:.04, s:1.6, d:0},   // en celular asoma desde arriba (el texto va abajo)
+  lejos:      {x:.5,  y:.3,  s:.28, d:0},
+  dentro:     {x:.5,  y:.45, s:3.4, d:0},
+  cinta:      {x:.5,  y:.5,  s:1,   d:1},
+  anillo:     {x:.5,  y:.31, s:.7,  d:0},
+  rueda:      {x:.5,  y:.31, s:.7,  d:0},
+  orbita:     {x:.5,  y:.3,  s:.5,  d:0},
+};
+// La esfera se queda en una escena durante varias pantallas (tramos de 3) y recién después viaja a la siguiente.
+const RECORRIDO = ['centro', 'zoomIzq', 'centroAlto', 'grande', 'zoomAbajo', 'centro', 'lejos', 'zoomIzq'];   // 'lejos' (pequeñita) aparece pocas veces
+const POR_TRAMO = 3;
+let escenaAvatar = null, esperaEscena = null;
+function objetivoAvatar(s){
+  const t = s.t, i = Math.max(0, actual);
+  let e;
+  if(t==='capitulo') e = 'dentro';   // todos los capítulos: acercamiento dentro de la esfera
+  else if(t==='emocion') e = 'anillo';
+  else if(t==='espacio') e = 'orbita';
+  else if(s.saludo) e = 'centro';
+  else {
+    // ¿cuántas pantallas van desde que empezó este capítulo?
+    let inicio = i; while(inicio > 0 && S[inicio].t !== 'capitulo') inicio--;
+    const pos = S[inicio].t === 'capitulo' ? i - inicio - 1 : i;
+    const tramo = Math.floor(pos / POR_TRAMO);
+    e = RECORRIDO[(tramo + s.cap) % RECORRIDO.length];
+  }
+  if(t==='espacio') paletaObj = PAL[9];
+  else if(t!=='emocion') paletaObj = PAL[s.cap];
+  if(e === escenaAvatar) return;                 // misma escena: la esfera se queda donde está
+  escenaAvatar = e;
+  clearTimeout(esperaEscena);
+  // una pausa breve y después se mueve (en los capítulos se mueve junto con el título)
+  esperaEscena = setTimeout(() => { obj = Object.assign({}, (movil ? ESC_CEL : ESC_PC)[escenaAvatar]); }, reduce || t==='capitulo' ? 0 : 650);
+}
+
+// ---- Tu espacio: MIA se divide en seis esferas, una por apartado, que flotan cada una en su órbita imaginaria ----
+const NP = APARTADOS.length;
+const grupos = Array.from({length:16 + NP*6}, () => []);   // 0-15: MIA; desde 16: las esferas (3 tonos × espalda y frente)
+let orbOn = 0, OK = null, OU = null, OV = null, OW = null, OZ = null, OT = null, planetaSel = -1;
+const rgbTxt = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+const orb = {x:0, y:0, rx:1, ry:1, pr:40};
+const PLA = Array.from({length:NP}, (_,k) => ({k, x:0, y:0, r:40, tam:1}));
+// unas más grandes (más cerca) y otras más chicas (más lejos). u, v: lugar dentro de la zona; e: tamaño
+// u, v: lugar en la pantalla (0 = izquierda/arriba, 1 = derecha/abajo); e: tamaño
+const LUGARES_PC = [
+  {u:.11, v:.47, e:1.05}, {u:.41, v:.33, e:.86}, {u:.81, v:.3, e:.9},
+  {u:.31, v:.72, e:1.02}, {u:.6, v:.6, e:.98}, {u:.86, v:.72, e:1.06},
+];
+const LUGARES_CEL = [
+  {u:.22, v:.1, e:1.0}, {u:.72, v:.06, e:.85}, {u:.5, v:.42, e:.95},
+  {u:.2, v:.72, e:.9}, {u:.8, v:.62, e:1.0}, {u:.52, v:.98, e:.88},
+];
+let LUGARES = LUGARES_PC;
+function ubicarOrbita(){
+  LUGARES = movil ? LUGARES_CEL : LUGARES_PC;
+  const c = movil ? {x0:W*.14, x1:W*.86, y0:H*.15, y1:H*.6, pr:Math.min(W,H)*.09} : {x0:0, x1:W, y0:0, y1:H, pr:Math.min(W*.06, H*.095)};
+  Object.assign(orb, c, {x:(c.x0 + c.x1)/2, y:(c.y0 + c.y1)/2, rx:(c.x1 - c.x0)/2, ry:(c.y1 - c.y0)/2});
+}
+function armarOrbita(){
+  ubicarOrbita();
+  OK = new Uint8Array(N); OU = new Float32Array(N); OV = new Float32Array(N); OW = new Float32Array(N); OZ = new Float32Array(N); OT = new Uint8Array(N);
+  const porPlaneta = Math.floor(N*.15);   // esferas con muchos puntos, como MIA (se ven más llenas)
+  for(let i=0;i<N;i++){
+    const f = i < porPlaneta*NP ? 1 + (i % NP) : i < porPlaneta*NP + 3200 ? NP + 1 : i < porPlaneta*NP + 5000 ? NP + 2 : 0;   // planetas, órbita, polvo y reserva
+    OK[i] = f;
+    if(f >= 1 && f <= NP){ const y = Math.random()*2-1, r = Math.sqrt(1-y*y), a = Math.random()*Math.PI*2, dd = Math.random() < .7 ? 1 : Math.cbrt(Math.random()); OU[i] = Math.cos(a)*r*dd; OV[i] = y*dd; OW[i] = Math.sin(a)*r*dd; }
+    else if(f === NP + 1){ OU[i] = Math.random()*Math.PI*2; OV[i] = Math.random()-.5; }
+    else if(f === NP + 2){ const a = Math.random()*Math.PI*2, rr = Math.sqrt(Math.random()); OU[i] = Math.cos(a)*rr; OV[i] = Math.sin(a)*rr; }
+    else { const y = Math.random()*2-1, r = Math.sqrt(1-y*y), a = Math.random()*Math.PI*2; OU[i] = Math.cos(a)*r; OV[i] = y; OW[i] = Math.sin(a)*r; }   // de reserva: rellenan el planeta elegido
+  }
+  armarEsferas();
+}
+const planetasCapa = $('#planetas');
+function textoOrbita(){
+  const s = S[actual], tx = escena.querySelector('.scr:not(.sale) .orb-txt');
+  if(tx && s && s.t==='espacio') tx.innerHTML = cabeza(s);
+}
+function armarEsferas(){
+  planetasCapa.innerHTML = APARTADOS.map(([n], k) => `<button type="button" class="planeta" data-planeta="${k}" aria-label="${esc(n)}"><span>${esc(n)}</span></button>`).join('');
+}
+function moverPlanetas(t){
+  ubicarOrbita();
+  PLA.forEach(pl => {
+    const sel = planetaSel === pl.k, otro = planetaSel >= 0 && !sel;
+    const L = LUGARES[pl.k], ro = 8 + (pl.k % 3)*6, vel2 = .22 + pl.k*.035;   // su órbita imaginaria: pequeña y lenta
+    let x = orb.x0 + L.u*(orb.x1 - orb.x0) + Math.cos(t*vel2 + pl.k*1.7)*ro, y = orb.y0 + L.v*(orb.y1 - orb.y0) + Math.sin(t*vel2 + pl.k*1.7)*ro*.7;
+    if(otro){   // las demás se apartan del centro para dejarle espacio a la elegida
+      x = clamp(orb.x + (x - orb.x)*1.6, W*.06, W*.95); y = clamp(orb.y + (y - orb.y)*1.6, H*.14, H*.88);
+    }
+    const hov = cursor.on && Math.hypot(cursor.x - pl.x, cursor.y - pl.y) < pl.r*1.3;
+    pl.tam = mix(pl.tam, sel ? 2.2 : otro ? .55 : hov ? 1.18 : 1, .06);
+    pl.fx = mix(pl.fx ?? x, sel ? orb.x : x, .05); pl.fy = mix(pl.fy ?? y, sel ? orb.y : y, .05);
+    pl.x = pl.fx; pl.y = pl.fy; pl.r = orb.pr * pl.tam * (sel ? 1 : LUGARES[pl.k].e);
+  });
+  const bs = planetasCapa.children;
+  for(const b of bs){
+    const pl = PLA[+b.dataset.planeta];
+    b.style.left = pl.x + 'px'; b.style.top = pl.y + 'px'; b.style.setProperty('--r', pl.r + 'px');
+    b.style.opacity = clamp((orbOn - .7)/.3, 0, 1) * (planetaSel >= 0 && planetaSel !== pl.k ? .25 : 1);
+    b.style.pointerEvents = orbOn > .9 && S[actual] && S[actual].t==='espacio' ? 'auto' : 'none';
+  }
+}
+// color de cada punto: planetas pálidos (aún sin crear) con frente y espalda; la órbita y el polvo, muy suaves
+function gOrbita(i){
+  const k = (OK[i] === 0 && planetaSel >= 0 && i % 2) ? planetaSel + 1 : OK[i];
+  if(k >= 1 && k <= NP) return 16 + (k-1)*6 + OT[i]*2 + (OZ[i] > 0 ? 1 : 0);   // cada planeta: 3 tonos de su gama
+  return k === NP + 1 ? 3 : 1;
+}
+function tOrbita(i){ const k = (OK[i] === 0 && planetaSel >= 0 && i % 2) ? planetaSel + 1 : OK[i]; return k >= 1 && k <= NP ? 1.5 : 0; }   // sin la línea de la órbita   // sin polvo dentro de la órbita
+
+
+let emoOn = 0;
+const emoTam = EMOCIONES.map(() => 1);
+const EMO_DIST = EMOCIONES.map((_, k) => (k % 2 ? 2.08 : 1.5) + Math.sin(k*1.9)*.08);   // dos anillos alternados: caben las 20 sin pisarse
+const EMO_ANG = EMOCIONES.map((_,k) => -Math.PI/2 + k/EMOCIONES.length*Math.PI*2 + Math.sin(k*2.7)*.16);
+// cada emoción es una esfera de puntos (como el avatar, pero de un solo color): puntos repartidos sobre la superficie
+const EMO_PTS = EMOCIONES.map(() => Array.from({length:240}, (_, m, arr) => {
+  const y = 1 - 2*(m + .5)/240, r = Math.sqrt(1 - y*y), a = m*2.39996 + Math.random()*.2;
+  return [Math.cos(a)*r, y, Math.sin(a)*r, Math.random()*6.28, .8 + Math.random()*.9];
+}));
+function dibujarEmociones(t, cx, cy, R0){
+  const bs = anillo.querySelectorAll('.op');
+  const elegidas = R[S[actual].id] || [];
+  const escala = clamp(R0/150, .75, 1.3);
+  EMOCIONES.forEach(([n,c], k) => {
+    const e = ease(clamp(emoOn*1.8 - k*.075, 0, 1));          // salen una tras otra
+    const b = bs[k];
+    if(e <= 0){ if(b) b.style.opacity = 0; return; }
+    const a = EMO_ANG[k] + Math.sin(t*.12 + k*1.7)*.05;
+    const tx = cx + Math.cos(a)*R0*EMO_DIST[k]*1.2 + Math.sin(t*.29 + k)*R0*.07;
+    const ty = cy + Math.sin(a)*R0*EMO_DIST[k]*.95 + Math.cos(t*.23 + k*1.3)*R0*.07;
+    const ox = cx + Math.cos(a)*R0*.8, oy = cy + Math.sin(a)*R0*.8;   // nace en el borde del avatar
+    const curva = Math.sin(e*Math.PI) * R0*.3 * (k%2 ? 1 : -1);        // viaja en curva, no en línea recta
+    const bx = mix(ox, tx, e) - Math.sin(a)*curva, by = mix(oy, ty, e) + Math.cos(a)*curva;
+    const sel = elegidas.includes(n);
+    const hov = cursor.on && Math.hypot(cursor.x-bx, cursor.y-by) < 30*escala;
+    emoTam[k] = mix(emoTam[k], (sel ? 1.45 : 1) * (hov ? 1.15 : 1), .07);
+    const rr = (3 + 13*e) * emoTam[k] * escala;
+    ctx.fillStyle = c;
+    const base = (sel ? 1 : .62) * e * emoOn;
+    const pts = EMO_PTS[k], np = Math.floor(pts.length * (.2 + .8*e));
+    const giro = t*.35 + k*.9, cg = Math.cos(giro), sg = Math.sin(giro), inc = .35, ci = Math.cos(inc), si2 = Math.sin(inc);
+    for(let m=0; m<np; m++){
+      const [x0, y0, z0, ph, sz] = pts[m];
+      // gira como el avatar; los puntos de atrás se ven más tenues y pequeños
+      const x1 = x0*cg - z0*sg, z1 = x0*sg + z0*cg, y1 = y0*ci - z1*si2, z2 = y0*si2 + z1*ci;
+      const ondula = 1 + .05*Math.sin(t*1.1 + ph);
+      const fr = (z2 + 1)/2;
+      ctx.globalAlpha = base * (.18 + .82*fr);
+      const s2 = sz * (.55 + .65*fr) * (sel ? 1.2 : 1);
+      ctx.fillRect(bx + x1*rr*ondula - s2/2, by + y1*rr*ondula - s2/2, s2, s2);
+    }
+    if(b){ b.style.left = bx + 'px'; b.style.top = by + 'px'; b.style.setProperty('--r', rr + 'px'); b.style.opacity = clamp(e*1.4 - .3, 0, 1) * emoOn; }
+  });
+  ctx.globalAlpha = 1;
+}
+
+function cuadro(ms){
+  const t = reduce ? 0 : ms/1000;
+  // resorte suave: llega a cada escena con un pequeño rebote
+  if(reduce){ for(const k in est) est[k] = obj[k]; }
+  else for(const k in est){ vel[k] = (vel[k] + (obj[k]-est[k])*.006) * .91; est[k] += vel[k]; }   // lento, todo al mismo tiempo y con un rebote suave
+  for(let i=0;i<8;i++) for(let c=0;c<3;c++) paleta[i][c] = mix(paleta[i][c], paletaObj[i][c], .04);
+  pulso *= .94;
+  if(respiro.activa){ const q = clamp((performance.now()-respiro.inicio)/respiro.dur, 0, 1); respiro.valor = mix(respiro.desde, respiro.hasta, ease(q)); }
+  else respiro.valor = mix(respiro.valor, 1, .05);
+
+  const enOrbita = !!(S[actual] && S[actual].t==='espacio');
+  if(enOrbita && !OK) armarOrbita();
+  orbOn = reduce ? (enOrbita ? 1 : 0) : mix(orbOn, enOrbita ? 1 : 0, enOrbita ? .012 : .035);
+  if(orbOn > .001) moverPlanetas(reduce ? 0 : ms/1000);
+  const R0 = Math.min(W,H) * (movil ? .3 : .27) * Math.max(.05, est.s) * respiro.valor * (1 + pulso*.04);
+  let cx = est.x*W, cy = est.y*H;
+  if(cursor.on && !reduce){ cx += (cursor.x-cx)*.03; cy += (cursor.y-cy)*.03; }
+  miaPos.x = cx; miaPos.y = cy; miaPos.r = R0;
+  // ¿El cursor está encima de MIA? Se suaviza para que el cambio sea lento y líquido
+  const encima = cursor.on && !reduce && est.d < .3 && orbOn < .05 && Math.hypot(cursor.x-cx, cursor.y-cy) < R0*1.2;
+  toque = mix(toque, encima ? 1 : 0, encima ? .035 : .025);
+  const b = +(toque*.75).toFixed(2);              // desenfoque suave de toda la esfera
+  if(Math.abs(b - blurPuesto) > .04 || (b === 0 && blurPuesto !== 0)){ blurPuesto = b; cv.style.filter = b > .05 ? `blur(${b}px)` : ''; }
+  const flu = toque * R0 * .035;                    // cuánto "fluye" la forma
+  const ay = t*.16, ax = .35 + Math.sin(t*.27)*.16;
+  const ca=Math.cos(ay), sa=Math.sin(ay), cb=Math.cos(ax), sb=Math.sin(ax);
+  const d = est.d, tam = clamp(R0/200, .8, 1.35 + 1.65*clamp((est.s-1.2)/1.4, 0, 1));
+  const enZoom = clamp((est.s - 1.6)/3, 0, .55);   // muy cerca, los puntos se vuelven más suaves
+  const col = paleta.map(c => `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`);
+  for(const g of grupos) g.length = 0;
+
+  for(let i=0;i<N;i++){
+    const j=i*7, x=P[j], y=P[j+1], z=P[j+2];
+    const n = (Math.sin(1.2*x + t*.55 + 1.3*Math.sin(1.4*y + t*.35)) + Math.sin(1.6*y - t*.45 + 1.2*Math.sin(1.3*z + t*.25)) + Math.sin(1.9*z + t*.5 + Math.sin(1.7*x - t*.3)))/3;
+    const f2 = Math.sin(4.1*x + 3.7*y - t*.9) * Math.sin(3.3*z - t*.7) * .05;
+    let r = 1 + ((.24 + .2*toque)*n + f2*(1 + toque*2)) * P[j+6];
+    // con el cursor encima, el borde se deshace: cada punto se aleja o acerca un poco, respirando
+    if(toque > .01) r *= 1 + toque*.3*(P[j+4]-.4)*(.6 + .4*Math.sin(t*.9 + P[j+5]*9));
+    const x1 = x*ca + z*sa, z1 = -x*sa + z*ca, y2 = y*cb - z1*sb, z2 = y*sb + z1*cb;
+    const p = 1/(1 - z2*.32);
+    // forma orgánica: el contorno ondula como una gota, en vez de un círculo
+    if(toque > .01){ const an = Math.atan2(y2, x1); r *= 1 + toque*(.13*Math.sin(3*an + t*.8) + .07*Math.sin(5*an - t*1.1 + 1.7)); }
+    let px = cx + x1*R0*r*p, py = cy + y2*R0*r*p;
+    if(d > .001){
+      const e = ease(clamp(d*1.5 - P[j+5]*.5, 0, 1));
+      const tx = P[j+3]*(W+80) - 40 + Math.sin(t*.4 + i)*5;
+      const ty = H*(.52 + .16*Math.sin(P[j+3]*3.4 + t*.18)) + (P[j+4]+P[j+5]-1)*H*.045 + Math.cos(t*.35 + i*.7)*3;   // una línea de puntos más definida
+      px = mix(px, tx, e); py = mix(py, ty, e);
+    }
+    let mo = 0;
+    if(orbOn > .001 && OK){
+      // MIA se divide: cada punto viaja a una esfera o se esconde
+      mo = ease(clamp(orbOn*1.6 - P[j+5]*.6, 0, 1));
+      const k = (OK[i] === 0 && planetaSel >= 0 && i % 2) ? planetaSel + 1 : OK[i];   // al elegir una esfera, los puntos de reserva la rellenan
+      let ox, oy;
+      if(k >= 1 && k <= NP){
+        const pl = PLA[k-1], ca2 = Math.cos(t*.25 + k), sa2 = Math.sin(t*.25 + k);
+        const u = OU[i]*ca2 + OW[i]*sa2, w = -OU[i]*sa2 + OW[i]*ca2;
+        ox = pl.x + u*pl.r; oy = pl.y + OV[i]*pl.r; OZ[i] = w;
+        // manchas de color que se mueven despacio sobre la superficie, como en MIA
+        const n = Math.sin(u*2.2 + t*.35 + k) + Math.sin(OV[i]*2.6 - t*.28 + k*.6) + Math.sin(w*2.0 + t*.22 + k*1.7);
+        OT[i] = n < -.55 ? 0 : n < .65 ? 1 : 2;
+      } else if(k === NP + 2){ ox = orb.x + OU[i]*orb.rx*1.25 + Math.sin(t*.3 + i)*3; oy = orb.y + OV[i]*orb.ry*1.25 + Math.cos(t*.27 + i)*3; }
+      else { const pl = PLA[i%NP]; ox = pl.x; oy = pl.y; }
+      const giro = Math.sin(mo*Math.PI) * 50 * (P[j+4] - .5);
+      px = mix(px, ox, mo) + giro; py = mix(py, oy, mo) - giro*.5;
+    }
+    // la forma fluye como líquido (deja de verse un círculo perfecto)
+    if(flu > .1){ px += flu*Math.sin(py*.011 + t*.7 + P[j+3]*1.2); py += flu*.8*Math.cos(px*.01 - t*.55 + P[j+4]*1.2); }
+    let cerca = 0;
+    if(cursor.on && !reduce){
+      // remolino suave alrededor del cursor, sin dejar un hueco duro
+      const dx=px-cursor.x, dy=py-cursor.y, dd=dx*dx+dy*dy;
+      if(dd < 22500 && dd > .01){ const q=Math.sqrt(dd); cerca=(1-q/150)**2; const f=cerca*Math.min(1, q/45); px += (dx/q*5 - dy/q*24)*f; py += (dy/q*5 + dx/q*24)*f; }
+    }
+    const sh = clamp(.16 + .6*z2 + .75*n + (P[j+6] < .9 ? .12 : 0), 0, .999);
+    const g = mo > .5 ? gOrbita(i) : (z2 < 0 && P[j+6] > .9 ? 0 : 8) + ((sh*8)|0);
+    grupos[g].push(i);
+    POS[i*3]=px; POS[i*3+1]=py; POS[i*3+2]=mo > .001 ? mix((1.05 + 1.2*(z2+1)/2)*tam, tOrbita(i), mo) : (1.05 + 1.2*(z2+1)/2)*tam*(1 - d*.3)*(1 - cerca*.35)*(1 + toque*.25);
+  }
+  ctx.clearRect(0,0,W,H);
+  for(let g=0; g<16; g++){
+    const L = grupos[g]; if(!L.length) continue;
+    // con el cursor encima, todos se aclaran; los más oscuros (casi negros) se vuelven bastante más transparentes
+    const suaviza = g < 8 ? 1 - toque*.1 : 1 - toque*(.05 + .45*(g-8)/7);
+    ctx.globalAlpha = (g < 8 ? .24 + d*.4 : .92) * (1 - d*.12) * (1 - enZoom) * suaviza;
+    ctx.fillStyle = col[g%8];
+    for(const i of L){ const s=POS[i*3+2]; ctx.fillRect(POS[i*3]-s/2, POS[i*3+1]-s/2, s, s); }
+  }
+  // las seis esferas: espalda más suave, frente más intenso
+  for(let g=16; g<16 + NP*6; g++){
+    const L = grupos[g]; if(!L.length) continue;
+    const k = Math.floor((g-16)/6), tono = ((g-16)%6) >> 1, frente = (g-16) & 1;
+    ctx.globalAlpha = (frente ? .85 : .32) * (k === planetaSel ? 1.15 : 1);
+    ctx.fillStyle = PLANETA_TONOS[k][tono];
+    for(const i of L){ const s=POS[i*3+2]; ctx.fillRect(POS[i*3]-s/2, POS[i*3+1]-s/2, s, s); }
+  }
+  // Emociones: 10 puntos se desprenden del avatar y florecen en bolitas de color
+  const sEmo = S[actual] && S[actual].t==='emocion' && !movil && !reduce;
+  const quieta = Math.abs(est.s-obj.s) < .12 && Math.abs(est.x-obj.x) < .04 && Math.abs(est.y-obj.y) < .04;   // salen cuando el avatar ya llegó a su lugar
+  emoOn = mix(emoOn, sEmo && d < .2 && (quieta || emoOn > .3) ? 1 : 0, sEmo ? .016 : .07);
+  if(emoOn > .005) dibujarEmociones(t, cx, cy, R0);
+  else if(reduce && S[actual] && S[actual].t==='emocion' && !movil){ emoOn = 1; dibujarEmociones(0, cx, cy, R0); }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(cuadro);
+}
+
+/* =========================================================
+   8. EMPEZAR
+   ========================================================= */
+preparar();
+// MIENTRAS CONSTRUIMOS: cada vez que entras, la web parte desde el inicio del relato, para ver el orden real.
+// (Más adelante: si ya terminaste el relato, MIA te saluda y te lleva directo a Tu espacio.)
+R._lejos = -1; R._ultimo = -1; regreso = false;   // parte desde el inicio, con tus respuestas ya marcadas
+ir(0, 1);
+requestAnimationFrame(cuadro);
+}
+</script>
+</body>
+</html>

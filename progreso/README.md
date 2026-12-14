@@ -28,3 +28,6 @@ Los primeros guiones y propuestas de MIA, antes de acortarlos y llevarlos a la w
 [03-mia-proyectos-y-planetas/](03-mia-proyectos-y-planetas/)
 
 La última versión organizada por proyectos (9 de diciembre de 2026): cada proyecto era un planeta en Mi órbita, con El viaje (la conversación con MIA usando Claude), Ideas y Tu mapa. Abre su `index.html`. Desde el 14 de diciembre MIA deja de organizar proyectos y pasa a acompañar cualquier proceso creativo.
+
+## 04 · MIA: relato inicial y Tu espacio
+Nuevo rumbo: relato inicial de cinco capítulos y seis apartados en Tu espacio. Textos bajo el logo, MIA a la derecha. Carpeta: `progreso/04-mia-relato-y-espacio/`.

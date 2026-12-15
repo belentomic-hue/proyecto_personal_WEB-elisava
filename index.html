@@ -22,11 +22,15 @@ a,button.link{color:var(--ink);background:none;border:0;padding:0;font:inherit;c
 button.link:disabled{color:var(--claro);cursor:default}
 :focus-visible{outline:1.5px solid var(--acento);outline-offset:3px}
 
-.cabecera{position:fixed;top:var(--arriba);left:var(--izq);display:flex;align-items:stretch;gap:clamp(12px,2.2vw,34px);z-index:3}
+.cabecera{position:fixed;top:var(--arriba);left:var(--izq);display:flex;align-items:stretch;gap:clamp(12px,2.2vw,34px);z-index:3;transition:opacity .5s ease,transform .5s ease}
+/* desde «este cuento lo escribimos entre tú y yo», el logo y el menú se esconden;
+   vuelven al poner el cursor en la esquina superior izquierda (o al tocarla, o con el teclado) */
+body.sin-cabecera .cabecera{opacity:0;transform:translateY(-10px);pointer-events:none}
+body.sin-cabecera.ver-cabecera .cabecera,body.sin-cabecera .cabecera:focus-within{opacity:1;transform:none;pointer-events:auto}
 .marca{margin:0;font:400 clamp(40px,5vw,76px)/.73 var(--titulo);letter-spacing:-.015em;transition:opacity .6s ease}
 /* la I lleva una barrita arriba que mira hacia la A (como en el Figma) */
-.marca .i{position:relative;margin-right:.04em}
-.marca .i::after{content:"";position:absolute;left:calc(100% - .045em);top:.242em;width:.18em;height:.082em;background:currentColor}
+.marca .i,.mia-hueco .i{position:relative;margin-right:.04em}
+.mia-hueco .i::after,.marca .i::after{content:"";position:absolute;left:calc(100% - .045em);top:.242em;width:.18em;height:.082em;background:currentColor}
 .mia-peque{position:fixed;left:clamp(14px,2.2vw,34px);top:50%;transform:translateY(-50%);color:var(--ink);opacity:0;pointer-events:none;transition:opacity 1s ease;z-index:3}
 .logo-peque{margin:0;font:400 26px/.73 var(--titulo);letter-spacing:-.015em}
 .hora-peque{margin:10px 0 0;font:400 13px/1 var(--titulo);color:var(--gris)}
@@ -34,18 +38,20 @@ button.link:disabled{color:var(--claro);cursor:default}
 .mia-peque .i::after{content:"";position:absolute;left:calc(100% - .045em);top:.242em;width:.18em;height:.082em;background:currentColor}
 /* Medidas comunes: todo se alinea al mismo margen izquierdo que el logo */
 :root{--izq:clamp(16px,2.2vw,34px);--arriba:clamp(20px,3.4vw,52px);--bajo-logo:calc(var(--arriba) + clamp(40px,5vw,76px)*.73 + clamp(30px,3.6vw,56px))}
-.capitulos{position:fixed;left:var(--izq);bottom:calc(clamp(14px,1.6vw,24px) + clamp(56px,5vw,72px));z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:400 clamp(12px,.92vw,13.5px)/1.25 var(--titulo);opacity:0;pointer-events:none;transition:opacity .6s ease}
+.capitulos{position:fixed;left:var(--izq);bottom:calc(clamp(14px,1.6vw,24px) + clamp(56px,5vw,72px));z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:400 clamp(12.5px,1vw,15px)/1.25 var(--titulo);opacity:0;pointer-events:none;transition:opacity .6s ease}
 .capitulos.visible{opacity:1;pointer-events:auto}
 .capitulos button{all:unset;cursor:pointer;color:#9a9a9a;transform-origin:left center;transition:transform .35s ease,color .3s;text-shadow:0 0 4px #fff,0 0 10px #fff}
 .capitulos button:hover,.capitulos button:focus-visible{color:var(--ink)}
 .capitulos button.on{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-.menu{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3px;font:400 clamp(11px,.9vw,13px)/1 var(--titulo)}
+.menu{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:3px;font:400 clamp(11.5px,.98vw,14.5px)/1 var(--titulo)}
 .menu p{margin:0}
 .menu button{all:unset;cursor:pointer;transform-origin:left center;transition:transform .35s ease}
 .menu button:not(:disabled):not(.pausa):hover{transform:scale(1.18)}
 .menu button:disabled{color:var(--claro);cursor:default}
 .menu button:focus-visible{outline:1.5px solid var(--acento)}
 .menu .pausa{text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+.mia-hueco{display:inline-block;visibility:hidden;font:400 1.28em/.73 var(--titulo);letter-spacing:-.015em;margin-right:.03em}
+.marca-viaje{pointer-events:none;transform-origin:0 0;transition:transform .95s cubic-bezier(.65,0,.25,1)}
 .menu,.abajo,.marca{text-shadow:0 0 4px #fff,0 0 10px #fff,0 0 18px #fff}
 .abajo{position:fixed;left:var(--izq);right:clamp(16px,3.4vw,50px);bottom:clamp(14px,1.6vw,24px);display:flex;justify-content:space-between;align-items:end;font-size:clamp(10.5px,.97vw,14px);z-index:3}
 .abajo p{margin:0}
@@ -57,31 +63,45 @@ button.link:disabled{color:var(--claro);cursor:default}
 #flecha:focus-visible{outline:1.5px solid var(--acento)}
 
 /* Pantallas */
-.scr{position:fixed;left:var(--izq);width:clamp(320px,31vw,470px);top:50%;transform:translateY(-50%);max-height:72vh;overflow-y:auto;z-index:2;padding:4px 2px 8px;scrollbar-width:thin}
+.scr{position:fixed;left:var(--izq);width:clamp(360px,44vw,720px);top:50%;transform:translateY(-50%);max-height:72vh;overflow-y:auto;z-index:2;padding:4px 2px 8px;scrollbar-width:thin}
 .scr.cap{overflow:visible}
+@media(min-width:761px){.scr.emo{width:clamp(320px,33vw,540px)}}
 /* Mi órbita (computador): el texto va bajo el título MIA y la órbita ocupa la pantalla */
-.scr.orbita{width:clamp(280px,24vw,360px)}
-.scr.orbita .q{font-size:clamp(22px,1.8vw,27px);line-height:1.28;margin-bottom:8px}
-.scr.orbita .sub{font-size:clamp(15.5px,1.2vw,17px);line-height:1.5;margin-bottom:12px}
+.scr.orbita{width:clamp(300px,29vw,460px)}
+.scr.orbita .q{font-size:clamp(26px,2.35vw,38px);line-height:1.22;margin-bottom:10px}
+.scr.orbita .sub{font-size:clamp(17px,1.35vw,21px);line-height:1.5;margin-bottom:14px}
 .scr.orbita .acciones{gap:16px}
-.scr.orbita .acciones .link{font-size:15px}
-.scr .w{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(.3em);transition:opacity 1s ease,filter 1s ease,transform 1s ease;transition-delay:calc(var(--i)*45ms)}
+.scr.orbita .acciones .link{font-size:17px}
+/* las palabras aparecen casi al instante: una ola corta (máximo ~0,6 s en total) */
+.scr .w{display:inline-block;opacity:0;filter:blur(3px);transform:translateY(.15em);transition:opacity .38s ease,filter .38s ease,transform .38s ease;transition-delay:calc(min(var(--i), 16) * 14ms)}
 .scr.in .w{opacity:1;filter:none;transform:none}
-.scr .aparece{opacity:0;transform:translateY(8px);transition:opacity .9s ease .35s,transform .9s ease .35s}
+.scr .aparece{opacity:0;transform:translateY(6px);transition:opacity .4s ease .12s,transform .4s ease .12s}
 .scr.in .aparece{opacity:1;transform:none}
-.scr.sale{opacity:0;filter:blur(6px);transform:translateY(calc(-50% - 24px));transition:opacity .6s,filter .6s,transform .6s}
+.scr.sale{opacity:0;filter:blur(4px);transform:translateY(calc(-50% - 16px));transition:opacity .25s,filter .25s,transform .25s}
 .scr.sale.atras{transform:translateY(calc(-50% + 24px))}
-.meta{color:var(--ink);font-size:13px;margin:0 0 8px}
-.q{font:400 clamp(24px,2.05vw,31px)/1.28 var(--voz);margin:0 0 10px;text-wrap:pretty}
-@media(min-width:761px){.scr{top:var(--bajo-logo);transform:none;max-height:calc(100vh - var(--bajo-logo) - clamp(190px,17vw,230px))}.scr.sale{transform:translateY(-24px)}.scr.sale.atras{transform:translateY(24px)}}
-.sub{font:400 clamp(16px,1.3vw,19px)/1.5 var(--f);color:#707070;margin:0 0 18px;text-wrap:pretty}
+.meta{color:var(--ink);font-size:clamp(13px,1.05vw,16px);margin:0 0 10px}
+/* Jerarquía del texto:
+   1. la frase de MIA (narración): grande, poética, corta
+   2. la pregunta: un paso más chica
+   3. la aclaración (sub): pequeña y en gris, la que asegura que se entienda
+   4. lo que MIA te responde (eco): la más chica */
+.q{font:400 clamp(26px,2.5vw,42px)/1.18 var(--voz);margin:0 0 14px;text-wrap:balance;letter-spacing:-.005em;max-width:17em}
+.scr.narra .q{font-size:clamp(32px,3.5vw,60px);line-height:1.1;margin-bottom:18px;max-width:14em}
+/* --tope: dónde empieza el texto. Normalmente bajo el logo; con la cabecera escondida, sube a la esquina donde estaba el logo,
+   y vuelve a bajar cuando la cabecera reaparece */
+:root{--tope:var(--bajo-logo)}
+body.sin-cabecera{--tope:var(--arriba)}
+body.sin-cabecera.ver-cabecera{--tope:var(--bajo-logo)}
+@media(min-width:761px){.scr{top:var(--tope);transform:none;max-height:calc(100vh - var(--tope) - clamp(190px,17vw,230px));transition:top .55s cubic-bezier(.4,0,.2,1)}.scr.sale{transform:translateY(-24px)}.scr.sale.atras{transform:translateY(24px)}}
+.sub{font:400 clamp(16px,1.3vw,21px)/1.5 var(--f);color:#6f6f6f;margin:0 0 18px;text-wrap:pretty;max-width:30em}
+.scr.narra .sub{font-size:clamp(17px,1.4vw,22px)}
 .scr .q,.scr .sub,.scr .meta,.scr .op,.cap .titulo{text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff}
 .cap .meta{margin-bottom:10px}
-.cap .titulo{font:400 clamp(32px,3.6vw,50px)/1.1 var(--voz);margin:0}
+.cap .titulo{font:400 clamp(48px,7vw,118px)/1 var(--voz);margin:0;letter-spacing:-.015em}
 
 /* Opciones: lista de texto con un punto */
 .ops{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:0}
-.op{all:unset;display:flex;align-items:center;gap:10px;min-height:27px;line-height:1.25;font-size:16.5px;color:#4a4a4a;cursor:pointer;transition:color .3s}
+.op{all:unset;display:flex;align-items:center;gap:12px;min-height:clamp(30px,2.5vw,40px);line-height:1.25;font-size:clamp(17px,1.38vw,22px);color:#454545;cursor:pointer;transition:color .3s}
 .op::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;border:1px solid var(--claro);transition:all .3s}
 .op:hover{color:var(--ink)}
 .op[aria-pressed=true],.op[aria-checked=true]{color:var(--ink)}
@@ -90,14 +110,14 @@ button.link:disabled{color:var(--claro);cursor:default}
 @keyframes marca{0%{background:transparent;opacity:1;transform:scale(1,1)}38%{background:var(--c,#6e6e6e);opacity:.8;transform:scale(1.7,.14)}100%{opacity:.55;transform:scale(1,1)}}
 .op:focus-visible{outline:1.5px solid var(--acento)}
 .op.otra[aria-expanded=true]{color:var(--ink)}
-.nueva .campo-op{font-size:15px;margin:2px 0 6px 19px;width:calc(100% - 19px);padding:4px 0}
+.nueva .campo-op{font-size:clamp(16px,1.25vw,19px);margin:2px 0 6px 19px;width:calc(100% - 19px);padding:4px 0}
 
 /* Campos de texto: solo una línea */
-.campo{display:block;width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:400 18px/1.45 var(--f);padding:6px 0;margin:0 0 16px;resize:none;outline:none;border-radius:0}
+.campo{display:block;width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:400 clamp(18px,1.5vw,23px)/1.45 var(--f);padding:6px 0;margin:0 0 16px;resize:none;outline:none;border-radius:0}
 .campo:focus{border-bottom-color:var(--acento)}
 textarea.campo{min-height:2.2em;overflow:hidden}
 textarea.grande{min-height:7em}
-.linea-si{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:18px}
+.linea-si{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font-size:clamp(18px,1.4vw,22px)}
 .linea-si .campo{flex:1 1 9em;margin:0 0 12px}
 
 /* Puntos para escalas */
@@ -116,10 +136,18 @@ textarea.grande{min-height:7em}
 .num .pt.lleno{color:#fff;background:var(--acento)}
 
 .acciones{display:flex;gap:22px;align-items:center;margin-top:6px}
-.acciones button.link{font-size:15px;text-decoration:none;transform-origin:left center;transition:transform .35s ease,color .3s}
+.acciones button.link{font-size:clamp(15px,1.2vw,18px);text-decoration:none;transform-origin:left center;transition:transform .35s ease,color .3s}
 .acciones button.link:not(:disabled):hover{transform:scale(1.12)}
+.sonidos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.3vw,18px) clamp(18px,2.4vw,40px);margin:0 0 12px}
+.son-fila{display:grid;grid-template-columns:1fr;gap:2px}
+.son-fila .son-estado{font-size:clamp(14px,1.05vw,16.5px);color:var(--gris);line-height:1.3}
+.son-fila .campo{margin:0;padding:3px 0 5px;font-size:clamp(16px,1.25vw,20px)}
+.son-fila .campo::placeholder{color:#b9b9b9}
+.son-fila input.son-estado{border-bottom-style:dashed}
+.mas-son{all:unset;cursor:pointer;font-size:clamp(15px,1.15vw,18px);color:var(--gris);margin:2px 0 4px;display:inline-block;text-decoration:none!important;transition:color .3s}
+.mas-son:hover,.mas-son:focus-visible{color:var(--ink)}
 .items{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:2px}
-.items li{display:flex;align-items:baseline;gap:10px;font-size:17px;line-height:1.35;color:var(--ink)}
+.items li{display:flex;align-items:baseline;gap:10px;font-size:clamp(17px,1.35vw,21px);line-height:1.35;color:var(--ink)}
 .items li::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:#6e6e6e;opacity:.55;transform:translateY(-2px)}
 .items li span{flex:1}
 .items .quitar{all:unset;cursor:pointer;color:var(--claro);font-size:16px;padding:0 4px;transition:color .3s}
@@ -130,11 +158,11 @@ textarea.grande{min-height:7em}
 .nota{margin-top:18px}
 .partes{margin:14px 0 22px;display:grid;gap:12px}.partes p{margin:0}.partes b{display:block;font-weight:400;color:var(--ink)}
 .cuenta{margin-left:12px;color:var(--gris);font-size:.8em}
-.ayuda{all:unset;cursor:pointer;font-size:13px;color:var(--claro);margin:2px 0 0;transition:color .3s}
+.ayuda{all:unset;cursor:pointer;font-size:clamp(13px,1.05vw,15px);color:var(--claro);margin:2px 0 0;transition:color .3s}
 .ayuda:hover,.ayuda:focus-visible,.ayuda[aria-expanded=true]{color:var(--gris)}
-.ayuda-txt{margin:2px 0 0;font-size:14px}
-.eco{color:var(--gris);font-size:15px;min-height:1.4em;margin:4px 0 12px}
-.aviso{color:var(--acento);font-size:13px;min-height:1.3em}
+.ayuda-txt{margin:2px 0 0;font-size:clamp(14px,1.15vw,17px)}
+.eco{color:var(--gris);font-size:clamp(14px,1.1vw,17px);min-height:1.4em;margin:4px 0 12px}
+.aviso{color:var(--acento);font-size:clamp(13px,1.05vw,16px);min-height:1.3em}
 /* Emociones alrededor de MIA y las esferas de Tu espacio */
 #anillo{position:fixed;inset:0;pointer-events:none;z-index:2}
 #planetas{position:fixed;inset:0;pointer-events:none;z-index:2}
@@ -142,34 +170,45 @@ textarea.grande{min-height:7em}
 .planeta span{position:absolute;left:50%;top:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-size:13.5px;color:var(--claro);transition:color .3s;text-shadow:0 0 4px #fff,0 0 10px #fff}
 .planeta:hover span,.planeta:focus-visible span{color:var(--ink)}
 .planeta:focus-visible{outline:1px solid var(--claro);outline-offset:4px}
-#anillo .op{position:absolute;pointer-events:auto;display:block;font-size:13.5px;color:#7a7a7a;white-space:nowrap;min-height:0;text-align:center;opacity:0;--r:12px;min-width:calc(var(--r)*2 + 10px);padding-top:calc(var(--r)*2 + 8px);transform:translate(-50%,calc(-1*var(--r) - 4px));text-shadow:0 0 4px #fff,0 0 10px #fff}
+#anillo .op{position:absolute;pointer-events:auto;display:block;font-size:clamp(14px,1.1vw,17px);color:#5f5f5f;transition:color .3s;white-space:nowrap;min-height:0;text-align:center;opacity:0;--r:12px;min-width:calc(var(--r)*2 + 10px);padding-top:calc(var(--r)*2.3 + 10px);transform:translate(-50%,calc(-1.15*var(--r) - 4px));text-shadow:0 0 4px #fff,0 0 10px #fff}
 #anillo .op::before{display:none}
 #anillo .op:hover,#anillo .op[aria-pressed=true]{color:var(--ink)}
-.planeta span{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);top:calc(100% + 10px)}
+.planeta span{font-size:clamp(12.5px,1vw,15px);letter-spacing:.09em;text-transform:uppercase;color:var(--ink);top:calc(100% + 10px)}
 .planeta:hover span,.planeta:focus-visible span{text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:760px){
-  .op{min-height:32px}
+  .sonidos{grid-template-columns:1fr;gap:8px}
+  .solo-movil-emo .ops{grid-template-columns:1fr 1fr;column-gap:14px}
+  .op{min-height:33px;font-size:17.5px}
+  .q{font-size:clamp(26px,7.4vw,32px)}
+  .sub{font-size:17.5px}
+  .cap .titulo{font-size:clamp(46px,14vw,64px)}
   .marca{font-size:52px}
-  .scr{left:max(5vw,16px);right:max(5vw,16px);width:auto;top:auto;bottom:48px;transform:none;max-height:56vh}
+  .scr{left:max(5vw,16px);right:max(5vw,16px);width:auto;top:auto;bottom:48px;transform:none;max-height:60vh}
   .scr.sale{transform:translateY(-24px)}.scr.sale.atras{transform:translateY(24px)}
   .scr.cap{bottom:auto;top:46%}
   #anillo{display:none}
   .abajo{font-size:11px}.abajo p{max-width:24em}
   .mia-peque{display:none}
 }
+@media(min-width:761px){
+  .ops:has(> :nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,2.4vw,40px)}
+}
 /* pantallas de computador más bajitas (notebooks): todo un poco más compacto para que se lea completo sin cortar */
 @media(min-width:761px) and (max-height:820px){
   :root{--bajo-logo:calc(var(--arriba) + clamp(40px,5vw,76px)*.73 + 24px)}
-  .scr{max-height:calc(100vh - var(--bajo-logo) - 168px)}
-  .q{font-size:clamp(23px,1.9vw,28px);margin-bottom:8px}
-  .sub{margin-bottom:12px}
-  .op{min-height:23px}
+  .scr{max-height:calc(100vh - var(--tope) - 168px)}
+  .q{font-size:clamp(26px,2.4vw,36px);margin-bottom:10px}
+  .scr.narra .q{font-size:clamp(30px,3vw,48px)}
+  .sonidos{row-gap:6px}
+  .sub{margin-bottom:12px;font-size:clamp(17px,1.35vw,20px)}
+  .op{min-height:clamp(28px,2.2vw,32px);font-size:clamp(17px,1.3vw,19px)}
+  .cap .titulo{font-size:clamp(48px,6vw,92px)}
   .ops{margin-bottom:12px}
   .capitulos{gap:1px;bottom:calc(clamp(14px,1.6vw,24px) + 52px)}
 }
 @media(prefers-reduced-motion:reduce){.op::before{animation:none!important}.scr .w,.scr .aparece,.scr.sale{transition:opacity .3s;filter:none;transform:none}}
-.retrato{font:400 clamp(20px,1.65vw,25px)/1.45 var(--voz);margin:0 0 14px;text-wrap:pretty;text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff}
+.retrato{font:400 clamp(22px,1.95vw,30px)/1.42 var(--voz);margin:0 0 14px;text-wrap:pretty;text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff}
 </style>
 </head>
 <body>
@@ -209,6 +248,8 @@ const guardar = () => { try{ localStorage.setItem('mia.respuestas.v2', JSON.stri
 let regreso = false;   // true cuando vuelves a entrar después del relato: MIA te saluda y te lleva a Tu espacio
 // Tus respuestas se guardan en este navegador y se mantienen para las siguientes visitas.
 let R = {}; try{ R = JSON.parse(localStorage.getItem('mia.respuestas.v2')) || {}; }catch(e){ R = {}; }
+const mayus = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;   // «belén» → «Belén»
+if(R.nombre) R.nombre = mayus(R.nombre);
 
 /* =========================================================
    2. CONTENIDO: capítulos, pantallas y apartados
@@ -221,59 +262,76 @@ navCaps.addEventListener('click', e => {
   if(typeof respirando !== 'undefined' && respirando) terminarRespiro(true);
   let j = S.findIndex(x => x.t==='capitulo' && x.cap === +b.dataset.cap);
   if(j < 0) j = S.findIndex(x => x.cap === +b.dataset.cap);   // el capítulo 1 empieza sin portada
-  if(j >= 0 && j !== actual){ ir(j, j < actual ? -1 : 1); bloquear(900); }
+  if(j >= 0 && j !== actual){ ir(j, j < actual ? -1 : 1); bloquear(500); }
 });
 
-const EMOCIONES = [ // 10 emociones que más aparecen al crear (colores de las familias de la rueda de emociones)
-  ['alegría','#F2C53D'],['entusiasmo','#F39A3D'],['curiosidad','#E98AB8'],['esperanza','#8EC9F0'],['frustración','#8A63D2'],
-  ['inspiración','#D59BE6'],['tristeza','#4A7FD9'],['ansiedad','#35B5C6'],['confianza','#3BAA5C'],['calma','#9CCB6B'],
-  // diez más, comunes al crear
-  ['asombro','#5CC8E0'],['nostalgia','#8E9BDB'],['ternura','#F4A6C0'],['gratitud','#F7B267'],['orgullo','#E3B23C'],
-  ['ilusión','#F6D36B'],['miedo','#3E8E6E'],['inseguridad','#7FA7A0'],['agobio','#9C6ADE'],['cansancio','#9A9AAE']];
+// Cómo llegas hoy: momentos del proceso creativo (Wallas: preparar, incubar, iluminarse, verificar; más el flujo y el bloqueo)
+// y las emociones que más aparecen al crear y aprender (curiosidad, confusión, frustración, cansancio…). Colores por familia.
+// Cómo llegas hoy: estados del proceso y emociones (lista de Belén, redactada sin género).
+// Las 10 primeras (nombres cortos) van en el anillo de adentro; las otras 11, afuera.
+const EMOCIONES = [
+  ['mente fluida','#F39A3D'],['agilidad','#F2C53D'],['en pausa','#8EC9F0'],['puliendo','#8E9BDB'],['confusión','#7FA7A0'],
+  ['bloqueo','#8A63D2'],['en alerta','#E8775E'],['ansiedad','#35B5C6'],['miedo','#3E8E6E'],['frustración','#9C6ADE'],
+  ['exploración','#5CC8E0'],['entusiasmo','#F7B267'],['modo mental','#4A7FD9'],['modo manual','#D98A5F'],['mente en mil cosas','#C58BDB'],
+  ['estancamiento','#9A9AAE'],['con mucho encima','#7E8AA8'],['contra el reloj','#E06C7A'],['perfeccionismo','#C98BB9'],
+  ['en ojos ajenos','#E98AB8'],['guerra con el ego','#B5677D']];
 const corto = (t, n) => { t = String(t || '').trim().replace(/\s+/g, ' ').replace(/[.]+$/, ''); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
 const minus = t => t ? t[0].toLowerCase() + t.slice(1) : t;
 // Los seis apartados de Tu espacio (se construyen en las próximas etapas)
 const APARTADOS = [
-  ['Empezar', 'Para cuando no arrancas, tienes la página en blanco o postergas.'],
-  ['Idear', 'Para cuando no salen ideas o te repites.'],
-  ['Sentir', 'Para cuando algo te pesa y no sabes qué es.'],
-  ['Caer y volver', 'Para cuando algo salió mal: un rechazo, una crítica, compararte, el perfeccionismo.'],
-  ['Pausar', 'Para cuando hay agobio, cansancio o un bloqueo fuerte.'],
-  ['Bitácora', 'Para cerrar el día y ver tu proceso con el tiempo.'],
+  ['Empezar', 'Para cuando no arrancas, la página en blanco pesa o lo vas dejando para después.'],
+  ['Idear', 'Para cuando las ideas no llegan o sientes que das vueltas en lo mismo.'],
+  ['Sentir', 'Para cuando algo te pesa y todavía no sabes qué es.'],
+  ['Caer y volver', 'Para cuando algo no salió: un rechazo, una crítica, compararte, querer que todo sea perfecto.'],
+  ['Pausar', 'Para cuando hay agobio, cansancio o un bloqueo fuerte, y el cuerpo pide parar.'],
+  ['Bitácora', 'Para cerrar el día y mirar tu recorrido con el tiempo.'],
 ];
 
 const S = [
   // ---------- Relato inicial · Capítulo 1: Llegar ----------
-  {t:'voz', cap:0, intro:true, q:'Hola. Qué bueno que llegaste.', sub:'Crear algo es hermoso, pero no siempre es fácil: hay días en que todo fluye, y otros en que la página en blanco pesa más de lo que debería.'},
-  {t:'voz', cap:0, intro:true, q:'Si alguna vez te ha pasado, no te pasa solo a ti.', sub:'Le ocurre a todas las personas que crean, aunque pocas lo cuenten.'},
-  {t:'voz', cap:0, intro:true, q:'Soy MIA.', sub:'No vengo a decirte cómo crear ni a medir lo que haces. Vengo a acompañarte: cuando empiezas, cuando te trabas y cuando algo no sale como esperabas.'},
-  {t:'nombre', id:'nombre', cap:1, q:'Antes de seguir, ¿cómo te gustaría que te llame?'},
-  {t:'voz', cap:1, q:a => `${a.nombre ? a.nombre + ', d' : 'D'}urante unos minutos vamos a conocernos.`, sub:'Te voy a preguntar cómo creas, qué te frena y qué te cuida, y con eso voy a preparar un espacio a tu medida. No hay respuestas correctas: puedes saltar lo que no quieras contestar y cambiarlo todo después.'},
-  {t:'emocion', id:'llegada', cap:1, max:3, q:'Para empezar, ¿cómo llegas hoy?', sub:'No tiene que ser una sola cosa. Hasta tres.', eco:() => items('llegada').length ? 'Gracias por contármelo. Ponerle nombre a lo que sientes ya es una forma de cuidarte.' : ''},
+  {t:'voz', cap:0, intro:true, q:'Hola. Qué bueno que estás aquí.', sub:'Quizás entre otras mil cosas pendientes. Está bien: a veces, para crear, primero hay que llegar.'},
+  {t:'voz', cap:0, intro:true, q:'Crear no es una línea recta.', sub:'Hay días de impulso, y días en que la misma idea pesa más de lo que debería.'},
+  {t:'voz', cap:0, intro:true, q:'Lo que pasa por dentro también es parte de la obra.', sub:'La duda, el bloqueo, las ganas de abandonar. Les pasa a todas las personas que crean, aunque casi nadie lo diga en voz alta.'},
+  {t:'voz', cap:0, intro:true, logo:true, q:'Soy MIA.', sub:'No vengo a decirte cómo crear ni a medir lo que haces.'},
+  {t:'voz', cap:0, intro:true, q:'Estoy aquí para que tengas dónde llegar.', sub:'Cuando empiezas, cuando te trabas o cuando algo no sale como esperabas.'},
+  {t:'nombre', id:'nombre', cap:1, q:'¿Cómo te gustaría que te llame?', sub:'El nombre con el que te sientas en confianza.'},
+  {t:'voz', cap:1, escondeCabecera:true, q:a => `${a.nombre ? a.nombre + ', m' : 'M'}e gustaría conocer un poco tu manera de crear.`, sub:'No para corregirte, sino para acompañarte mejor. Te voy a preguntar cómo creas, qué te frena y qué te cuida.'},
+  {t:'voz', cap:1, q:'No hay respuestas correctas, solo las tuyas.', sub:'Son unos diez minutos. Mientras más honesta sea cada respuesta, más útil será este espacio. Puedes saltar lo que no quieras.'},
+  {t:'emocion', id:'llegada', cap:1, max:5, q:'¿Cómo llegas hoy?', sub:'Nota lo que hay, sin intentar cambiarlo. Elige hasta cinco.', eco:() => items('llegada').length ? 'Ponerle nombre a lo que sientes ya le baja un poco el volumen.' : ''},
 
   // ---------- Capítulo 2: Crear ----------
   {t:'capitulo', cap:2},
-  {t:'voz', cap:2, q:'Cada persona tiene su propio clima para crear.', sub:'Una hora del día, un rincón, un sonido. No hay uno mejor que otro. Vamos a encontrar el tuyo.'},
-  {t:'varias', id:'creas', cap:2, q:'¿Qué tipo de cosas creas?', sub:'Todas las que quieras.', ops:['escribo','diseño o ilustro','pinto, dibujo o hago manualidades','hago música','foto o video','arquitectura o espacios','invento o emprendo','estudio o investigo','otra']},
-  {t:'varias', id:'momento', cap:2, q:'¿En qué momento del día se te ocurren las mejores cosas?', sub:'Todas las que quieras.', ops:['temprano','a media mañana','en la tarde','de noche','de madrugada','depende del día']},
-  {t:'varias', id:'donde', cap:2, q:'¿Dónde te gusta crear?', sub:'Todas las que quieras.', ops:['en casa, en mi rincón','en un café o un lugar con gente','afuera, en la naturaleza','en movimiento','en un taller o estudio','donde pueda','otra']},
-  {t:'varias', id:'sonido', cap:2, q:'¿Con qué sonido creas mejor?', sub:'Todas las que quieras.', ops:['en silencio','con un murmullo de fondo','con música sin letra','con música con letra','con sonidos de naturaleza','depende del día'], eco:() => items('sonido').length ? 'Un dato: un murmullo suave, como el de un café, suele ayudar más a idear que el silencio total.' : ''},
-  {t:'varias', id:'pensar', cap:2, q:'Cuando una idea está naciendo, ¿cómo la piensas mejor?', sub:'Todas las que quieras.', ops:['escribiendo','dibujando o con bocetos','hablando con alguien','caminando o moviéndome','haciendo con las manos','en silencio, en mi cabeza','otra']},
-  {t:'varias', id:'enciende', cap:2, q:'¿Qué te da ganas de crear?', sub:'Todas las que quieras.', ops:['una idea que no me suelta','ver el trabajo de otros','un plazo o un encargo','compartirlo con alguien','aprender algo nuevo','expresar lo que siento','resolver un problema','otra']},
+  {t:'voz', cap:2, q:'Cada persona tiene condiciones en las que crea mejor.', sub:'Una hora, un lugar, un ruido de fondo. Conocerlas no es un capricho: es una forma de cuidarte.'},
+  {t:'voz', cap:2, q:'Vamos a buscar las tuyas.', sub:'Sin respuestas correctas, solo las que se parezcan a ti.'},
+  {t:'varias', id:'creas', cap:2, q:'Cuéntame un poco de lo que creas.', sub:'Puede ser más de una cosa.', ops:['escribo','diseño o ilustro','pinto, dibujo o hago manualidades','hago música','foto o video','arquitectura o espacios','invento o emprendo','estudio o investigo','otra']},
+  {t:'varias', id:'momento', cap:2, q:'Hay momentos del día en que las ideas llegan solas. ¿Cuáles son los tuyos?', sub:'No los que deberías: los que de verdad te funcionan.', ops:['temprano','a media mañana','en la tarde','de noche','de madrugada','depende del día']},
+  {t:'varias', id:'donde', cap:2, q:'También hay lugares donde todo fluye mejor. ¿Dónde te pasa a ti?', sub:'El entorno influye más de lo que solemos creer.', ops:['en casa, en mi rincón','en un café o un lugar con gente','afuera, en la naturaleza','en movimiento','en un taller o estudio','donde pueda','otra']},
+  {t:'sonidos', id:'sonidos', cap:2, q:'A veces el sonido también acompaña. ¿Qué sueles escuchar?', sub:'Cada momento pide algo distinto. Anota lo tuyo, aunque sea silencio.', eco:() => sonidosLlenos().length ? 'Lo guardo. Cuando llegues a ese momento, puedo sugerírtelo.' : ''},
+  {t:'varias', id:'pensar', cap:2, q:'Cuando una idea empieza a aparecer, ¿cómo te gusta darle forma?', sub:'Hay quienes piensan con las manos y quienes piensan caminando.', ops:['escribiendo','dibujando o con bocetos','hablando con alguien','caminando o moviéndome','haciendo con las manos','en silencio, en mi cabeza','otra']},
+  {t:'varias', id:'enciende', cap:2, q:'Y eso que te despierta las ganas de crear, ¿qué suele ser?', sub:'Aunque sea algo pequeño, o poco glamoroso.', ops:['una idea que no me suelta','ver el trabajo de otros','un plazo o un encargo','compartirlo con alguien','aprender algo nuevo','expresar lo que siento','resolver un problema','otra']},
 
   // ---------- Capítulo 3: Frenos ----------
   {t:'capitulo', cap:3},
-  {t:'voz', cap:3, q:'Ahora vamos a mirar con cariño lo que a veces te frena.', sub:'Trabarse no es fallar: es parte de crear, y le pasa a todo el mundo, solo que en momentos distintos.'},
-  {t:'varias', id:'trabas', cap:3, q:'¿En qué momento te trabas más?', sub:'Todas las que quieras.', ops:['al empezar','cuando no salen ideas','a la mitad, cuando pierdo el rumbo','al terminar','al mostrarlo','cuando algo sale mal','otra']},
-  {t:'texto', id:'vozCritica', lista:true, cap:3, q:'Muchas personas tienen una voz interna que, cuando se traban, les habla con dureza. ¿Qué te dice la tuya?', sub:'Escríbela tal como suena: solo la vas a ver tú, y vamos a aprender a responderle. Por ejemplo: «no es suficientemente bueno» o «otros lo hacen mejor».'},
-  {t:'varias', id:'apaga', cap:3, q:'¿Qué te apaga las ganas?', sub:'Todas las que quieras.', ops:['las interrupciones','la presión o el apuro','compararme','el desorden','las pantallas y las redes','el cansancio','que me corrijan','estar demasiado tiempo sola o solo','otra']},
+  {t:'voz', cap:3, q:'Ahora, con cuidado, algo menos cómodo.', sub:'Lo que a veces te frena. Lo vamos a mirar con curiosidad, sin juicio.'},
+  {t:'voz', cap:3, q:'Trabarse no es fallar.', sub:'Es parte de crear, y suele decir algo sobre lo que necesitas en ese momento.'},
+  {t:'varias', id:'trabas', cap:3, q:'A todas las personas les cuesta más en alguna parte del proceso. ¿En cuál te pasa a ti?', sub:'Puedes marcar más de una.', ops:['al empezar','cuando no salen ideas','a la mitad, cuando pierdo el rumbo','al terminar','al mostrarlo','cuando algo sale mal','otra']},
+  {t:'varias', id:'cuandoTrabas', cap:3, q:'Y cuando te trabas, ¿qué sueles hacer?', sub:'Sin juzgarte: solo para entender tu patrón.', ops:['lo dejo para después','me pongo a hacer otra cosa','reviso el celular','sigo aunque me cueste','lo borro y empiezo de nuevo','me exijo todavía más','me alejo un rato','le pregunto a alguien','otra']},
+  {t:'texto', id:'vozCritica', lista:true, cap:3, q:'Cuando algo cuesta, a veces aparece una voz interna poco amable. Si la reconoces, ¿qué suele decirte?', sub:'Escríbela con sus propias palabras. Solo la vas a ver tú, y más adelante vamos a aprender a responderle. Por ejemplo: «no es suficientemente bueno» o «otros lo hacen mejor».'},
+  {t:'varias', id:'vozDeQuien', cap:3, q:'¿A quién se parece esa voz?', sub:'A veces la voz que nos exige la aprendimos de alguien. No hay que resolverlo hoy, solo mirarlo.', ops:['a alguien de mi familia','a una escuela o un profesor','al mundo del trabajo o del arte','a las redes y la comparación','a mí, desde siempre','no sabría decirlo','otra']},
+  {t:'varias', id:'miedoFallar', cap:3, q:'Si algo que creas no funciona, ¿qué es lo que más duele?', sub:'Fallar duele distinto en cada persona. Marca lo que más se parezca a ti.', ops:['sentir vergüenza frente a otros','pensar que no tengo talento','sentir que perdí el tiempo','decepcionar a alguien importante','que dejen de interesarse en mí','confirmar lo que temía de mí','no saber qué viene después','otra']},
+  {t:'varias', id:'apaga', cap:3, q:'Hay cosas que, de a poco, van apagando las ganas. ¿Reconoces alguna?', sub:'Las que te pasen, aunque parezcan pequeñas.', ops:['las interrupciones','la presión o el apuro','compararme','el desorden','las pantallas y las redes','el cansancio','que me corrijan','estar demasiado tiempo sola o solo','otra']},
+  {t:'voz', cap:3, q:'Nada de esto te define.', sub:'Son los lugares donde te duele. Y justo por eso, los lugares donde más vale tratarte con cuidado.'},
 
   // ---------- Capítulo 4: Cuidado ----------
   {t:'capitulo', cap:4},
-  {t:'respirar', cap:4, q:'Eso no siempre es fácil de mirar. Gracias por hacerlo.', sub:'Antes de seguir, respiremos juntas un momento. Inhala 4 segundos, sostén 4, exhala 4 y sostén 4. MIA marca el ritmo.'},
-  {t:'varias', id:'calma', cap:4, q:'¿Qué te devuelve la calma cuando todo se enreda?', sub:'Todas las que quieras.', ops:['respirar','caminar','escribir lo que siento','hablar con alguien','escuchar música','ordenar mi espacio','descansar','estar en la naturaleza','otra']},
-  {t:'varias', id:'acompana', cap:4, max:2, q:'Cuando te trabes, ¿cómo quieres que te acompañe?', sub:'Elige una o dos.', ops:['que me ordene','que me empuje','que me calme','que me inspire']},
-  {t:'texto', id:'diaDificil', lista:true, cap:4, q:'Escríbete una frase para los días difíciles.', sub:'Como si se la dijeras a alguien que quieres. Por ejemplo: «lo estoy haciendo, aunque sea lento».'},
+  {t:'respirar', cap:4, q:'Gracias por mirar eso con honestidad.', sub:'Antes de seguir, hagamos una pausa. Respira conmigo: 4 segundos tomando aire, 4 sosteniéndolo, 4 soltándolo y 4 en calma. Yo marco el ritmo.'},
+  {t:'voz', cap:4, q:'Ahora, lo que te sostiene.', sub:'Cuidarte no es un premio por terminar: es lo que te permite seguir.'},
+  {t:'varias', id:'escuchar', cap:4, max:3, q:'Cuando algo no sale, ¿qué te haría bien escuchar?', sub:'Aunque todavía te cueste creerlo. Elige hasta tres.', ops:['que está bien ir lento','que no tengo que demostrar nada','que equivocarme es parte del proceso','que lo que hago tiene valor','que puedo descansar sin culpa','que no estoy en esto a solas','que lo intenté, y eso cuenta','que no todo depende de mí','otra']},
+  {t:'varias', id:'calma', cap:4, q:'Cuando todo se enreda, ¿qué suele ayudarte a volver a ti?', sub:'Lo que te devuelve la calma, grande o pequeño.', ops:['respirar','caminar','escribir lo que siento','hablar con alguien','escuchar música','ordenar mi espacio','descansar','estar en la naturaleza','otra']},
+  {t:'varias', id:'senales', cap:4, q:'¿Cómo te das cuenta de que necesitas parar?', sub:'Las señales suelen llegar antes que el agotamiento. Conocerlas te ayuda a llegar a tiempo.', ops:['me cuesta dormir','me pongo irritable','pierdo el sentido de lo que hago','me desconecto de todo','el cuerpo se tensa','me comparo más','no lo noto hasta que es tarde','otra']},
+  {t:'varias', id:'acompana', cap:4, max:3, q:'Y en esos días difíciles, ¿cómo te gustaría que te acompañe?', sub:'Elige hasta tres. Puedes cambiarlo cuando quieras.', ops:['que me ordene','que me empuje','que me calme','que me escuche','que lo divida en pasos pequeños','que me recuerde lo que ya logré','que me ponga mi música','otra']},
+  {t:'texto', id:'diaDificil', lista:true, cap:4, q:'Para terminar, ¿te animas a dejarte una frase para esos días?', sub:'Lo que le dirías a alguien que quieres y que está pasando por lo mismo. Por ejemplo: «lo estoy haciendo, aunque sea lento».'},
+  {t:'texto', id:'permiso', lista:true, cap:4, q:'¿Qué permiso te gustaría darte en este proceso?', sub:'Por ejemplo: «hacerlo imperfecto», «tomarme más tiempo» o «crear solo para mí».'},
 
   // ---------- Capítulo 5: Retrato ----------
   {t:'capitulo', cap:5},
@@ -282,24 +340,56 @@ const S = [
   // ---------- Al volver: saludo, y Tu espacio ----------
   {t:'voz', cap:6, saludo:true, si:() => regreso, q:a => `Hola de nuevo${a.nombre ? ', '+a.nombre : ''}.`, sub:'Qué bueno que volviste. Tómate un momento para llegar.'},
   {t:'respiro', cap:6, saludo:true, si:() => regreso, q:'Suelta el aire lento.', sub:'Tu espacio te espera.'},
-  {t:'espacio', cap:6, q:() => regreso ? 'Este es tu espacio.' : 'Estos son tus seis lugares para crear con calma.', sub:() => regreso ? 'Seis lugares para acompañar tu proceso. Toca uno para saber de qué se trata.' : 'Vuelve cuando quieras: aquí voy a estar. Toca uno para saber de qué se trata.'},
+  {t:'espacio', cap:6, q:() => 'Este es tu espacio.', sub:() => regreso ? 'Seis lugares para los distintos momentos del proceso. Entra al que necesites hoy.' : 'Seis lugares para los distintos momentos del proceso. Toca uno para conocerlo; vuelve cuando lo necesites.'},
 ];
 
+// ---- Sonidos: seis momentos del proceso, cada uno con lo que la persona escucha (más los que quiera agregar) ----
+// (Más adelante se pueden conectar con Spotify: cada "sonido" sirve como búsqueda)
+const SONIDOS_BASE = [
+  ['Con entusiasmo', 'ej: hard techno a todo volumen'],
+  ['Para concentrarme', 'ej: lo-fi o piano, sin letra'],
+  ['Explorando ideas', 'ej: el murmullo de un café'],
+  ['Con bloqueo', 'ej: una canción que me levante'],
+  ['Con ansiedad o sobreestímulo', 'ej: nada, silencio total'],
+  ['Con cansancio', 'ej: algo suave, sonidos de lluvia'],
+];
+function sonidos(){
+  const v = Array.isArray(R.sonidos) ? R.sonidos : [];
+  return SONIDOS_BASE.map(([e], k) => ({e, s:(v[k] && v[k].s) || ''})).concat(v.slice(SONIDOS_BASE.length).map(p => ({e:(p && p.e) || '', s:(p && p.s) || '', propia:true})));
+}
+const sonidosLlenos = () => sonidos().filter(p => p.e.trim() && p.s.trim());
+function filaSonido(p, k){
+  const ph = SONIDOS_BASE[k] ? SONIDOS_BASE[k][1] : 'ej: lo que te pones';
+  const estado = p.propia
+    ? `<input class="campo son-estado" data-son="${k}" data-parte="e" aria-label="Momento" placeholder="Otro momento…" value="${esc(p.e)}">`
+    : `<span class="son-estado">${esc(p.e)}</span>`;
+  return `<div class="son-fila">${estado}<input class="campo son" data-son="${k}" data-parte="s" aria-label="Qué suena: ${esc(p.e || 'otro momento')}" placeholder="${esc(ph)}" value="${esc(p.s)}"></div>`;
+}
+
 // ---- El retrato: MIA arma con tus respuestas cómo creas (con frases fijas, funciona sin IA) ----
-const aTi = t => String(t).replace(/\bmi\b/g, 'tu').replace(/\bmis\b/g, 'tus').replace(/\bme\b/g, 'te').replace(/\bmoviéndome\b/g, 'moviéndote');
+const aTi = t => String(t).replace(/\bmi\b/g, 'tu').replace(/\bmis\b/g, 'tus').replace(/\bme\b/g, 'te').replace(/\bmoviéndome\b/g, 'moviéndote').replace(/\bsiento\b/g, 'sientes').replace(/\bpierdo\b/g, 'pierdes').replace(/\btengo\b/g, 'tienes').replace(/\bperdí\b/g, 'perdiste').replace(/\btemía\b/g, 'temías').replace(/\bmí\b/g, 'ti');
 const elegidas = (k, fuera) => items(k).filter(x => x !== 'otra' && !(fuera || []).includes(x)).map(aTi);
-const ACOMPANA = {'que me ordene':'ayudarte a ordenar', 'que me empuje':'darte un empujón suave', 'que me calme':'ayudarte a volver a la calma', 'que me inspire':'traerte algo que te inspire'};
+const ACOMPANA = {'que me ordene':'ayudarte a ordenar', 'que me empuje':'darte un empujón suave', 'que me calme':'ayudarte a volver a la calma', 'que me inspire':'traerte algo que te inspire',
+  'que me escuche':'escucharte sin apuro', 'que me haga preguntas':'hacerte preguntas que te ayuden a pensar', 'que lo divida en pasos pequeños':'dividirlo contigo en pasos pequeños',
+  'que me proponga una pausa':'proponerte una pausa', 'que me recuerde por qué empecé':'recordarte por qué empezaste', 'que me recuerde lo que ya logré':'recordarte lo que ya lograste',
+  'que me ponga mi música':'ponerte tu música'};
 function retrato(a){
-  const fr = [];
-  const cuando = elegidas('momento', ['depende del día']), donde = elegidas('donde', ['donde pueda']), son = elegidas('sonido', ['depende del día']);
-  const clima = [lista(cuando), lista(donde), lista(son)].filter(Boolean).join(', ');
-  fr.push(`${a.nombre ? a.nombre + ', c' : 'C'}reas mejor ${clima || 'a tu manera, sin un solo clima fijo'}.`);
-  const piensa = elegidas('pensar'); if(piensa.length) fr.push(`Las ideas te llegan ${lista(piensa)}.`);
+  const fr = ['Esto es lo que alcancé a entender de ti.'];
+  const cuando = elegidas('momento', ['depende del día']), donde = elegidas('donde', ['donde pueda']), son = sonidosLlenos();
+  fr.push(cuando.length || donde.length ? `${a.nombre ? a.nombre + ', t' : 'T'}u cabeza está más disponible ${lista(cuando) || 'en distintos momentos'}${donde.length ? `, y te concentras mejor ${lista(donde)}` : ''}.` : `${a.nombre ? a.nombre + ', n' : 'N'}o tienes un momento ni un lugar fijo para crear, y eso también dice algo de ti.`);
+  if(son.length) fr.push(`Y lo que escuchas cambia contigo: ${son.slice(0,3).map(p => `${minus(aTi(p.e))}, ${corto(aTi(minus(p.s)), 40)}`).join('; ')}.`);
+  const piensa = elegidas('pensar'); if(piensa.length) fr.push(`Las ideas se te ordenan ${lista(piensa)}.`);
   const tr = elegidas('trabas'), voz = items('vozCritica')[0];
-  if(tr.length || voz) fr.push(`${tr.length ? `Te trabas más ${lista(tr)}` : 'A veces te trabas'}${voz ? `, y tu voz crítica te dice «${corto(minus(voz), 70)}»; ya vamos a aprender a responderle` : ''}.`);
-  const ca = elegidas('calma'); if(ca.length) fr.push(`Te devuelve la calma ${lista(ca)}.`);
+  if(tr.length || voz) fr.push(`${tr.length ? `Te cuesta más ${lista(tr)}` : 'A veces te trabas'}${voz ? `, y en esos momentos tu voz interna te dice «${corto(minus(voz), 70)}». Vamos a aprender a responderle con más amabilidad` : ''}.`);
+  const mf = elegidas('miedoFallar'); if(mf.length) fr.push(`Cuando algo no funciona, lo que más te duele es ${lista(mf.slice(0,2))}. No es debilidad: es justo donde vale tratarte con más cuidado.`);
+  const ca = elegidas('calma'); if(ca.length) fr.push(`Lo que te ayuda a volver es ${lista(ca)}.`);
+  const es = items('escuchar').filter(x => x !== 'otra').map(x => x.replace(/^que /, ''));
+  if(es.length) fr.push(`Y lo que necesitas escuchar, te lo voy a recordar: ${es.slice(0,2).map(x => `«${corto(x, 60)}»`).join(' y ')}.`);
+  const pe = items('permiso')[0]; if(pe) fr.push(`Y te das este permiso: «${corto(minus(pe).replace(/[«».]/g, ''), 60)}».`);
   const ac = items('acompana').map(x => ACOMPANA[x]).filter(Boolean);
-  fr.push(ac.length ? `Cuando te trabes, voy a ${lista(ac)}.` : 'Cuando te trabes, aquí voy a estar.');
+  const acPropias = items('acompana').filter(x => x !== 'otra' && !ACOMPANA[x]);   // lo que escribió en «otra»
+  fr.push(ac.length ? `Cuando te trabes, voy a intentar ${lista(ac)}.` : 'Cuando te trabes, aquí voy a estar.');
+  if(acPropias.length) fr.push(`Y no olvido lo que me pediste: «${corto(lista(acPropias.map(minus)), 90)}».`);
   return fr.join(' ');
 }
 
@@ -339,7 +429,7 @@ document.querySelector('.menu').addEventListener('click', e => {
   if(respirando) terminarRespiro(true);
   // El menú sigue el orden del relato: primero Tu forma de crear (el cuestionario), después Tu espacio (los seis apartados)
   const j = b.dataset.ap === 'espacio' ? S.findIndex(s => s.t === 'espacio') : S.findIndex(s => s.t === 'nombre');
-  ir(j, j < actual ? -1 : 1); bloquear(900);
+  ir(j, j < actual ? -1 : 1); bloquear(500);
 });
 function hora(){ const d=new Date(), hh = d.toLocaleTimeString('es', {hour:'2-digit', minute:'2-digit'}); $('#hora').textContent = 'Hoy, ' + hh; $('.hora-peque').textContent = hh; }
 hora(); setInterval(hora, 30000);
@@ -351,11 +441,12 @@ const escena = $('#escena'), anillo = $('#anillo'), flecha = $('#flecha');
 function palabras(txt){ return esc(txt).split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' '); }
 function cabeza(s){
   const q = val(s.q), sub = val(s.sub);
+  if(s.logo) return `<p class="q">${palabras('Soy')} <span class="mia-hueco" aria-label="MIA">M<span class="i">I</span>A</span><span class="w" style="--i:2">.</span></p>` + (sub ? `<p class="sub">${palabras(sub)}</p>` : '');
   return (s.meta ? `<p class="meta">${esc(s.meta)}</p>` : s.cap>0 && s.cap<6 ? `<p class="meta">${esc(CAPS[s.cap])}</p>` : '') + (q ? `<p class="q">${palabras(q)}</p>` : '') + (sub ? `<p class="sub">${palabras(sub)}</p>` : '');
 }
 function pie(s){
   const atras = '';
-  if(!requiere(s)) return s.t==='texto' ? `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Seguir</button>${atras}</div>` : '';
+  if(!requiere(s)) return (s.t==='texto' || s.t==='sonidos') ? `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Seguir</button>${atras}</div>` : '';
   return `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Seguir</button>${s.sinSaltar ? '' : `<button type="button" class="link" data-acc="saltar" style="color:var(--gris)">Saltar</button>`}${atras}</div><p class="aviso" aria-live="polite"></p>`;
 }
 const ecoHTML = s => s.eco ? `<p class="eco eco-mia aparece" aria-live="polite">${esc(s.eco())}</p>` : '';
@@ -418,7 +509,7 @@ function puntos(id, i, n, val, ends, solo){
 
 function construir(s){
   const d = document.createElement('section');
-  d.className = 'scr' + (s.t==='capitulo' ? ' cap' : '') + (s.t==='espacio' && !movil ? ' orbita' : '');
+  d.className = 'scr' + ((s.t==='voz' || s.t==='respiro' || s.t==='respirar') ? ' narra' : '') + (s.t==='emocion' ? ' emo' : '') + (s.t==='capitulo' ? ' cap' : '') + (s.t==='espacio' && !movil ? ' orbita' : '');
   let h = '';
   switch(s.t){
     case 'capitulo':
@@ -432,6 +523,9 @@ function construir(s){
       h = cabeza(s) + (reduce ? `<div class="acciones aparece"><button type="button" class="link" data-acc="respirar">Respirar un minuto</button><button type="button" class="link" data-acc="seguir" style="color:var(--gris)">Ahora no</button></div>` : `<div class="acciones"></div>`); break;
     case 'nombre':
       h = cabeza(s) + `<input class="campo aparece" id="f-${s.id}" autocomplete="given-name" maxlength="40" aria-label="Tu nombre" value="${esc(R.nombre||'')}"><p class="eco" id="ecoNombre">${R.nombre?esc(`Hola, ${R.nombre}.`):''}</p>` + pie(s); break;
+    case 'sonidos':
+      h = cabeza(s) + `<div class="sonidos aparece">${sonidos().map(filaSonido).join('')}</div>`
+        + `<button type="button" class="link mas-son aparece" data-acc="masSonido">+ Agregar otro momento</button>` + ecoHTML(s) + pie(s); break;
     case 'texto':
       if(s.lista){ h = cabeza(s) + listaHTML(s) + ecoHTML(s) + pie(s); break; }
       h = cabeza(s) + (s.corto ? `<input class="campo aparece" data-id="${s.id}" aria-label="Tu respuesta" value="${esc(R[s.id]||'')}">`
@@ -448,8 +542,8 @@ function construir(s){
     case 'emocion':
       h = cabeza(s) + (s.intensidad ? `<p class="sub aparece" style="margin-bottom:6px">¿Qué tan fuerte la sientes?</p>` + opsHTML({id:s.id+'_int', ops:['suave','media','intensa']}, false) : '') + `<div class="aparece solo-movil-emo"></div>` + ecoHTML(s) + pie(s); break;
     case 'retrato':
-      h = cabeza(s) + `<p class="retrato">${palabras(retrato(R))}</p><p class="sub aparece">Si algo no suena a ti, puedes cambiar tus respuestas cuando quieras desde Tu forma de crear.</p>`
-        + `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Ver tu espacio</button></div>`; break;
+      h = cabeza(s) + `<p class="retrato">${palabras(retrato(R))}</p><p class="sub aparece">Es un primer boceto, no un diagnóstico. Si algo no se parece a ti, puedes cambiarlo cuando quieras desde Tu forma de crear.</p>`
+        + `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Entrar a tu espacio</button></div>`; break;
     case 'espacio':
       h = `<div class="orb-txt">` + cabeza(s) + `</div>`; break;
   }
@@ -466,14 +560,72 @@ function construir(s){
 let actual = -1, capMax = 0, bloqueadoHasta = 0, inicioBloqueo = 0, respirando = false;
 const visibles = () => S.map((s,i)=>i).filter(i=>visible(S[i]));
 
+// Capítulos: el título aparece en el centro de la pantalla, se queda un momento y vuelve a su lugar, fluido
+function tituloAlCentro(scr){
+  const els = [...scr.querySelectorAll('.meta, .titulo')]; if(!els.length || reduce) return;
+  // la caja que forman juntos el «Capítulo N» y el título
+  const rs = els.map(e => { const rg = document.createRange(); rg.selectNodeContents(e); return rg.getBoundingClientRect(); });   // el texto en sí, no la caja
+  const cajas = els.map(e => e.getBoundingClientRect());
+  const g = {l:Math.min(...rs.map(r => r.left)), t:Math.min(...rs.map(r => r.top)), r:Math.max(...rs.map(r => r.right)), b:Math.max(...rs.map(r => r.bottom))};
+  const dx = W/2 - (g.l + g.r)/2, dy = H/2 - (g.t + g.b)/2, esc = 1.12;
+  els.forEach((e, i) => {
+    const r = cajas[i];
+    e.style.transformOrigin = `${(g.l + g.r)/2 - r.left}px ${(g.t + g.b)/2 - r.top}px`;   // crecen desde el centro del grupo
+    e.style.transition = 'none';
+    e.style.transform = `translate(${dx}px, ${dy}px) scale(${esc})`;
+  });
+  // después de un momento en el centro, vuelven a su lugar
+  setTimeout(() => {
+    if(!scr.isConnected || scr.classList.contains('sale')) return;
+    els.forEach(e => { e.style.transition = 'transform 1.15s cubic-bezier(.65,0,.25,1)'; e.style.transform = 'none'; });
+  }, 1250);
+}
+
+// El logo viaja: en "Soy MIA." baja hasta la palabra MIA del texto; al seguir, vuelve arriba
+let logoEnTexto = false;
+function viajeLogo(desde, hasta, alTerminar){
+  const logo = $('.marca'), a = logo.getBoundingClientRect();
+  const c = logo.cloneNode(true); c.removeAttribute('aria-label'); c.setAttribute('aria-hidden', 'true'); c.classList.add('marca-viaje');
+  const ini = desde || a, fin = hasta || a;
+  c.style.cssText = `position:fixed;left:${a.left}px;top:${a.top}px;margin:0;z-index:6;transform:translate(${ini.left-a.left}px,${ini.top-a.top}px) scale(${ini.width/a.width})`;
+  document.body.appendChild(c);
+  logo.style.transition = 'none'; logo.style.opacity = 0;
+  const listo = () => { c.remove(); alTerminar && alTerminar(); };
+  if(reduce){ listo(); return; }
+  requestAnimationFrame(() => requestAnimationFrame(() => { c.style.transform = `translate(${fin.left-a.left}px,${fin.top-a.top}px) scale(${fin.width/a.width})`; }));
+  setTimeout(listo, 980);
+}
+function logoAlTexto(){
+  const hueco = escena.querySelector('.scr:not(.sale) .mia-hueco'); if(!hueco) return;
+  logoEnTexto = true;
+  viajeLogo(null, hueco.getBoundingClientRect(), () => { hueco.style.visibility = 'visible'; });
+}
+function logoArriba(desde){
+  if(!logoEnTexto) return;
+  logoEnTexto = false;
+  viajeLogo(desde, null, () => { const l = $('.marca'); l.style.opacity = 1; setTimeout(() => l.style.transition = '', 50); });
+}
+
 function ir(i, dir){
   const viejo = escena.querySelector('.scr:not(.sale)');
-  if(viejo){ viejo.classList.add('sale'); if(dir<0) viejo.classList.add('atras'); setTimeout(()=>viejo.remove(), 650); }
+  const huecoViejo = viejo && viejo.querySelector('.mia-hueco');
+  const desdeHueco = huecoViejo ? huecoViejo.getBoundingClientRect() : null;
+  if(huecoViejo) huecoViejo.style.visibility = 'hidden';
+  if(viejo){ viejo.classList.add('sale'); if(dir<0) viejo.classList.add('atras'); setTimeout(()=>viejo.remove(), 300); }
   actual = i; const s = S[i];
+  if(typeof empujar === 'function') empujar(dir);
   capMax = Math.max(capMax, s.cap);
+  const desdeAqui = S.findIndex(x => x.escondeCabecera);
+  document.body.classList.toggle('sin-cabecera', desdeAqui >= 0 && i >= desdeAqui);
+  if(!(desdeAqui >= 0 && i >= desdeAqui)) document.body.classList.remove('ver-cabecera');
   const nuevo = construir(s);
   escena.appendChild(nuevo);
   requestAnimationFrame(() => requestAnimationFrame(() => nuevo.classList.add('in')));
+  setTimeout(medirTexto, 60); setTimeout(medirTexto, 700);
+  if(s.t==='emocion') setTimeout(() => { medirTexto(); repartirEmociones(); }, 80);
+  if(s.t==='capitulo') requestAnimationFrame(() => tituloAlCentro(nuevo));
+  if(s.logo) requestAnimationFrame(() => logoEnTexto ? (() => { const hz = nuevo.querySelector('.mia-hueco'); if(hz) hz.style.visibility = 'visible'; })() : logoAlTexto());
+  else if(logoEnTexto) logoArriba(desdeHueco);
   R._ultimo = i; if(i > (R._lejos ?? -1)) R._lejos = i; guardar();   // _lejos: lo más lejos que llegaste
   document.querySelectorAll('.menu [data-ap]').forEach(b => b.classList.toggle('on', (b.dataset.ap === 'espacio') === (s.t === 'espacio' || !!s.saludo)));
   // índice de capítulos a la izquierda: solo mientras respondes el relato
@@ -503,13 +655,13 @@ function mover(dir){
   const j = siguienteIndice(dir);
   if(j<0) return;
   ir(j, dir);
-  bloquear(1100);
+  bloquear(550);   // pausa corta entre pantallas, para no saltarse dos con un solo gesto
 }
 function bloquear(ms){ inicioBloqueo = performance.now(); bloqueadoHasta = inicioBloqueo + ms; }
 function avisar(){
   const a = escena.querySelector('.scr:not(.sale) .aviso');
   if(a) a.textContent = 'Responde o toca “Saltar” para seguir.';
-  pulso = .6; bloquear(700);
+  pulso = .6; bloquear(450);
 }
 function actualizarEstado(){
   const s = S[actual]; if(!s) return;
@@ -533,7 +685,7 @@ addEventListener('wheel', e => {
   }
   e.preventDefault();
   const ahora = performance.now();
-  if(ahora < bloqueadoHasta){ bloqueadoHasta = Math.min(inicioBloqueo + 1800, Math.max(bloqueadoHasta, ahora + 160)); acumulado = 0; return; }
+  if(ahora < bloqueadoHasta){ bloqueadoHasta = Math.min(inicioBloqueo + 1100, Math.max(bloqueadoHasta, ahora + 160)); acumulado = 0; return; }
   acumulado += e.deltaY;
   if(Math.abs(acumulado) > 50){ const d = Math.sign(acumulado); acumulado = 0; mover(d); }
 }, {passive:false});
@@ -557,6 +709,10 @@ addEventListener('keydown', e => {
   if(e.key==='Escape' && respirando){ terminarRespiro(); return; }
   if(campo && e.target.dataset.lista !== undefined){ if(e.key==='Enter'){ e.preventDefault(); agregarItem(e.target); } return; }
   if(campo && e.target.dataset.nueva !== undefined){ if(e.key==='Enter'){ e.preventDefault(); agregarPropia(e.target); } return; }
+  if(campo && e.target.dataset.son !== undefined){
+    if(e.key==='Enter'){ e.preventDefault(); const cs = [...escena.querySelectorAll('.scr:not(.sale) .sonidos input')], j = cs.indexOf(e.target); if(cs[j+1]) cs[j+1].focus(); else mover(1); }
+    return;
+  }
   if(campo){ if(e.key==='Enter' && e.target.tagName==='INPUT'){ e.preventDefault(); if(S[actual].t==='nombre') guardarNombre(); mover(1); } return; }
   if(['ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); if(performance.now()>bloqueadoHasta) mover(1); }
   if(['ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); if(performance.now()>bloqueadoHasta) mover(-1); }
@@ -569,12 +725,17 @@ function guardarNombre(){
   const f = $('#f-nombre'); if(!f) return;
   const n = f.value.trim().replace(/\s+/g,' ');
   if(!n) return;
-  R.nombre = n; guardar(); pulso = 1;
+  R.nombre = mayus(n); guardar(); pulso = 1;
   const eco = $('#ecoNombre'); if(eco) eco.textContent = `Hola, ${n}. Lo voy a recordar.`;
 }
 document.addEventListener('input', e => {
   const el = e.target; const s = S[actual];
-  if(el.id==='f-nombre'){ R.nombre = el.value.trim(); }
+  if(el.dataset.son !== undefined){
+    const k = +el.dataset.son; R.sonidos = Array.isArray(R.sonidos) ? R.sonidos : [];
+    for(let j=0;j<=k;j++) R.sonidos[j] = R.sonidos[j] || {e: SONIDOS_BASE[j] ? SONIDOS_BASE[j][0] : '', s:''};
+    R.sonidos[k][el.dataset.parte] = el.value;
+  }
+  else if(el.id==='f-nombre'){ R.nombre = mayus(el.value.trim()); }
   else if(el.dataset.id){
     const id = el.dataset.id;
     if(el.dataset.parte){ R[id] = R[id] || {}; R[id][el.dataset.parte] = el.value; }
@@ -594,6 +755,15 @@ document.addEventListener('click', e => {
     if(a==='seguir'){ if(s.t==='nombre') guardarNombre(); mover(1); }
     if(a==='saltar'){ R[s.id+'_saltada'] = true; guardar(); mover(1); }
     if(a==='respirar') respirar();
+    if(a==='masSonido'){
+      const lista = escena.querySelector('.scr:not(.sale) .sonidos'); if(!lista) return;
+      const k = lista.querySelectorAll('.son-fila').length;
+      R.sonidos = Array.isArray(R.sonidos) ? R.sonidos : [];
+      for(let j=0;j<k;j++) R.sonidos[j] = R.sonidos[j] || {e: SONIDOS_BASE[j] ? SONIDOS_BASE[j][0] : '', s:''};
+      R.sonidos[k] = {e:'', s:''}; guardar();
+      lista.insertAdjacentHTML('beforeend', filaSonido({e:'', s:'', propia:true}, k));
+      lista.querySelector(`.son-estado[data-son="${k}"]`).focus();
+    }
     if(a==='volverEspacio'){ planetaSel = -1; textoOrbita(); }
     return;
   }
@@ -657,7 +827,10 @@ document.addEventListener('click', e => {
 /* Anillo de emociones alrededor de la esfera (computador) */
 function armarAnillo(s){
   anillo.innerHTML = '';
-  if(s.t!=='emocion' || movil) return;
+  if(s.t!=='emocion') return;
+  // si había respuestas con la lista antigua de emociones, se quitan
+  if(Array.isArray(R[s.id])) R[s.id] = R[s.id].filter(n => EMOCIONES.some(e => e[0]===n));
+  if(movil) return;
   const v = R[s.id] || [];
   anillo.innerHTML = EMOCIONES.map(([n,c],i) => `<button type="button" class="op" aria-pressed="${v.includes(n)}" data-para="${s.id}" data-v="${n}" data-i="${i}" style="--c:${c}">${n}</button>`).join('');
   tintarEmocion(v);
@@ -714,7 +887,7 @@ function hastaDondeIba(){
 $('#flecha').addEventListener('click', () => {
   if(respirando && pausaLibre) return;
   const l = hastaDondeIba();
-  if(l >= 0){ pendiente(); ir(l, 1); bloquear(900); } else mover(1);
+  if(l >= 0){ pendiente(); ir(l, 1); bloquear(500); } else mover(1);
 });
 
 
@@ -752,7 +925,24 @@ function dibujarCaja(cx, cy, Rb){
   ctx.restore();
 }
 const cursor = {x:-999, y:-999, on:false};
-addEventListener('pointermove', e => { cursor.x=e.clientX; cursor.y=e.clientY; cursor.on=true; }, {passive:true});
+addEventListener('pointermove', e => { cursor.x=e.clientX; cursor.y=e.clientY; cursor.on=true; mirarEsquina(e.clientX, e.clientY); }, {passive:true});
+// La cabecera escondida: aparece en la esquina superior izquierda y se va al salir de ella
+let esperaCabecera = null;
+function mirarEsquina(x, y){
+  if(!document.body.classList.contains('sin-cabecera')) return;
+  const cab = document.querySelector('.cabecera').getBoundingClientRect();
+  const enEsquina = x < Math.max(cab.right + 40, 260) && y < Math.max(cab.bottom + 30, 130);
+  if(enEsquina){ clearTimeout(esperaCabecera); if(!document.body.classList.contains('ver-cabecera')){ document.body.classList.add('ver-cabecera'); setTimeout(medirTexto, 600); } }
+  else if(document.body.classList.contains('ver-cabecera') && !esperaCabecera){
+    esperaCabecera = setTimeout(() => { document.body.classList.remove('ver-cabecera'); esperaCabecera = null; setTimeout(medirTexto, 600); }, 450);
+  }
+  if(enEsquina) esperaCabecera = null;
+}
+// en pantallas táctiles: tocar la esquina la muestra unos segundos
+addEventListener('touchstart', e => {
+  const t = e.touches[0]; if(!t || !document.body.classList.contains('sin-cabecera')) return;
+  if(t.clientX < 200 && t.clientY < 120){ document.body.classList.add('ver-cabecera'); clearTimeout(esperaCabecera); esperaCabecera = setTimeout(() => { document.body.classList.remove('ver-cabecera'); esperaCabecera = null; }, 3500); }
+}, {passive:true});
 const miaPos = {x:0, y:0, r:60};
 addEventListener('touchmove', e => { const t=e.touches[0]; if(t){ cursor.x=t.clientX; cursor.y=t.clientY; cursor.on=true; } }, {passive:true});
 document.addEventListener('pointerleave', () => cursor.on=false);
@@ -805,26 +995,50 @@ function preparar(){
   if(actual >= 0) armarAnillo(S[actual]);
   if(OK) armarOrbita();
 }
-addEventListener('resize', preparar);
+addEventListener('resize', () => {
+  const antes = movil;
+  preparar();
+  if(escenaAvatar){ const esc = (movil ? ESC_CEL : ESC_PC)[escenaAvatar]; if(esc) obj = Object.assign({}, esc); }
+  if(antes !== movil && S[actual]){ const viejo = escena.querySelector('.scr:not(.sale)'); if(viejo) viejo.remove(); ir(actual, 1); }
+  medirTexto(); emoZona = null;
+});
 
 // Escenas de MIA: al bajar, la esfera cambia de lugar, tamaño y distancia (como en el video de referencia)
-const est = {x:.66, y:.52, s:.3, d:0}, vel = {x:0, y:0, s:0, d:0};
-let obj = {x:.66, y:.52, s:.92, d:0};
+const est = movil ? {x:.5, y:.32, s:.9, d:0} : {x:.7, y:.52, s:1.35, d:0}, vel = {x:0, y:0, s:0, d:0};   // MIA parte grande, nunca chiquita
+let obj = {x:.7, y:.52, s:1.45, d:0};
+let nace = 1;
+let limiteTexto = null;   // hasta dónde llega el texto de la pantalla (para que MIA no lo toque)
+function medirTexto(){
+  const sc = escena.querySelector('.scr:not(.sale)');
+  if(!sc || movil){ limiteTexto = null; return; }
+  const rg = document.createRange(); rg.selectNodeContents(sc);
+  const r = rg.getBoundingClientRect(), r2 = sc.getBoundingClientRect();
+  limiteTexto = {right: Math.max(r.right, r2.left + 40), bottom: Math.min(r.bottom, r2.bottom)};
+}   // al entrar, sus puntos están repartidos por toda la pantalla y se juntan para formarla
 const ESC_PC = {
   // MIA vive a la derecha: los textos quedan a la izquierda, bajo el logo
-  centro:     {x:.66, y:.52, s:.92, d:0},
-  centroAlto: {x:.65, y:.48, s:1.0, d:0},
-  grande:     {x:.68, y:.52, s:1.25,d:0},
+  // MIA siempre grande: ocupa buena parte de la mitad derecha (nunca chiquita en una esquina)
+  inicio:     {x:.69, y:.5,  s:1.55,d:0},   // la bienvenida: grande y presente
+  centro:     {x:.71, y:.52, s:1.15,d:0},
+  centroAlto: {x:.71, y:.47, s:1.25,d:0},
+  grande:     {x:.73, y:.52, s:1.5, d:0},
   zoomIzq:    {x:.97, y:.62, s:1.9, d:0},   // se acerca y se sale por la derecha (el nombre quedó del lado anterior)
   zoomAbajo:  {x:.76, y:1.1, s:2.3, d:0},   // gigante, asoma desde abajo
   lejos:      {x:.62, y:.42, s:.3,  d:0},   // se aleja, queda pequeñita
   dentro:     {x:.7,  y:.58, s:3.0, d:0},   // zoom a una parte de la esfera
   cinta:      {x:.6,  y:.5,  s:1.1, d:1},   // se deshace en una cinta de puntos
-  anillo:     {x:.7,  y:.52, s:.6,  d:0},
+  anillo:     {x:.7,  y:.5,  s:.36, d:0},   // pequeña: las emociones son las protagonistas
   orbita:     {x:.6,  y:.55, s:.5,  d:0},
+  // escenas nuevas: MIA se mueve por toda la mitad derecha
+  arribaDer:  {x:.8,  y:.32, s:1.45,d:0},   // grande, sube y se corta un poco por arriba
+  asomaArriba:{x:.74, y:-.1, s:1.95,d:0},   // gigante, asoma desde arriba
+  bajaDer:    {x:.79, y:.8,  s:1.5, d:0},   // grande, baja y se corta un poco por abajo
+  cerca:      {x:.77, y:.5,  s:1.75,d:0},   // muy cerca, llena la derecha
+  horizonte:  {x:.7,  y:1.42,s:3.4, d:0},   // como un planeta en el horizonte
 };
 const ESC_CEL = {
   centro:     {x:.5,  y:.31, s:.7,  d:0},
+  inicio:     {x:.5,  y:.32, s:.95, d:0},
   centroAlto: {x:.5,  y:.29, s:.78, d:0},
   grande:     {x:.5,  y:.32, s:.95, d:0},
   zoomIzq:    {x:.06, y:.28, s:1.55,d:0},
@@ -835,24 +1049,44 @@ const ESC_CEL = {
   anillo:     {x:.5,  y:.31, s:.7,  d:0},
   rueda:      {x:.5,  y:.31, s:.7,  d:0},
   orbita:     {x:.5,  y:.3,  s:.5,  d:0},
+  arribaDer:  {x:.62, y:.24, s:.95, d:0},
+  asomaArriba:{x:.5,  y:-.1, s:1.5, d:0},
+  bajaDer:    {x:.38, y:.3,  s:.9,  d:0},
+  cerca:      {x:.5,  y:.29, s:1.08,d:0},
+  horizonte:  {x:.5,  y:-.42,s:2.7, d:0},
 };
-// La esfera se queda en una escena durante varias pantallas (tramos de 3) y recién después viaja a la siguiente.
-const RECORRIDO = ['centro', 'zoomIzq', 'centroAlto', 'grande', 'zoomAbajo', 'centro', 'lejos', 'zoomIzq'];   // 'lejos' (pequeñita) aparece pocas veces
-const POR_TRAMO = 3;
+// MIA cambia de escena con un ritmo que varía: a veces en 1 pantalla, a veces se queda 2 o 3 (1-3-2-3-1-2…).
+const RECORRIDO = ['centro', 'zoomIzq', 'arribaDer', 'grande', 'asomaArriba', 'bajaDer', 'cerca', 'zoomAbajo', 'centroAlto', 'horizonte', 'grande', 'zoomIzq', 'arribaDer', 'cerca'];   // sin 'lejos': MIA ya no se achica
+const RITMO = [1, 3, 2, 3, 1, 2, 1, 3, 2];   // cuántas pantallas dura cada escena
+// en qué tramo va una pantalla, según el ritmo (cada capítulo empieza en un punto distinto del ritmo)
+function tramoDe(pos, cap){
+  let k = 0, suma = RITMO[(cap*2) % RITMO.length];
+  while(pos >= suma){ k++; suma += RITMO[(cap*2 + k) % RITMO.length]; }
+  return k;
+}
+// Cada paso que das, MIA reacciona: un empujón suave hacia donde vas y un giro extra
+let giroVel = 0, giroAc = 0;
+function empujar(dir){
+  if(reduce) return;
+  vel.y += -.004*dir + (Math.random()-.5)*.003;
+  vel.x += (Math.random()-.5)*.004;
+  vel.s += .012;
+  giroVel += .045*(dir || 1);
+}
 let escenaAvatar = null, esperaEscena = null;
 function objetivoAvatar(s){
   const t = s.t, i = Math.max(0, actual);
   let e;
   if(t==='capitulo') e = 'dentro';   // todos los capítulos: acercamiento dentro de la esfera
   else if(t==='emocion') e = 'anillo';
+  else if(t==='retrato') e = 'grande';   // el retrato: MIA grande, acompañándote
   else if(t==='espacio') e = 'orbita';
   else if(s.saludo) e = 'centro';
+  else if(s.intro) e = ['inicio', 'cerca', 'grande', 'inicio', 'asomaArriba'][Math.max(0, actual) % 5];   // la bienvenida: siempre grande, cambiando en cada pantalla
   else {
-    // ¿cuántas pantallas van desde que empezó este capítulo?
-    let inicio = i; while(inicio > 0 && S[inicio].t !== 'capitulo') inicio--;
-    const pos = S[inicio].t === 'capitulo' ? i - inicio - 1 : i;
-    const tramo = Math.floor(pos / POR_TRAMO);
-    e = RECORRIDO[(tramo + s.cap) % RECORRIDO.length];
+    // ¿cuántas pantallas "normales" van desde el inicio? (sin contar capítulos ni emociones) → así MIA recorre todas sus escenas
+    let pos = 0; for(let k=0; k<i; k++){ const tk = S[k].t; if(tk!=='capitulo' && tk!=='emocion' && tk!=='espacio' && !S[k].saludo) pos++; }
+    e = RECORRIDO[tramoDe(pos, 0) % RECORRIDO.length];
   }
   if(t==='espacio') paletaObj = PAL[9];
   else if(t!=='emocion') paletaObj = PAL[s.cap];
@@ -860,12 +1094,12 @@ function objetivoAvatar(s){
   escenaAvatar = e;
   clearTimeout(esperaEscena);
   // una pausa breve y después se mueve (en los capítulos se mueve junto con el título)
-  esperaEscena = setTimeout(() => { obj = Object.assign({}, (movil ? ESC_CEL : ESC_PC)[escenaAvatar]); }, reduce || t==='capitulo' ? 0 : 650);
+  esperaEscena = setTimeout(() => { obj = Object.assign({}, (movil ? ESC_CEL : ESC_PC)[escenaAvatar]); }, reduce || t==='capitulo' ? 0 : 220);
 }
 
 // ---- Tu espacio: MIA se divide en seis esferas, una por apartado, que flotan cada una en su órbita imaginaria ----
 const NP = APARTADOS.length;
-const grupos = Array.from({length:16 + NP*6}, () => []);   // 0-15: MIA; desde 16: las esferas (3 tonos × espalda y frente)
+const grupos = Array.from({length:16 + NP*6 + EMOCIONES.length*2}, () => []);   // 0-15: MIA; desde 16: las esferas (3 tonos × espalda y frente)
 let orbOn = 0, OK = null, OU = null, OV = null, OW = null, OZ = null, OT = null, planetaSel = -1;
 const rgbTxt = c => `rgb(${c[0]},${c[1]},${c[2]})`;
 const orb = {x:0, y:0, rx:1, ry:1, pr:40};
@@ -940,49 +1174,93 @@ function tOrbita(i){ const k = (OK[i] === 0 && planetaSel >= 0 && i % 2) ? plane
 
 
 let emoOn = 0;
+const NE = EMOCIONES.length;
 const emoTam = EMOCIONES.map(() => 1);
-const EMO_DIST = EMOCIONES.map((_, k) => (k % 2 ? 2.08 : 1.5) + Math.sin(k*1.9)*.08);   // dos anillos alternados: caben las 20 sin pisarse
-const EMO_ANG = EMOCIONES.map((_,k) => -Math.PI/2 + k/EMOCIONES.length*Math.PI*2 + Math.sin(k*2.7)*.16);
-// cada emoción es una esfera de puntos (como el avatar, pero de un solo color): puntos repartidos sobre la superficie
-const EMO_PTS = EMOCIONES.map(() => Array.from({length:240}, (_, m, arr) => {
-  const y = 1 - 2*(m + .5)/240, r = Math.sqrt(1 - y*y), a = m*2.39996 + Math.random()*.2;
-  return [Math.cos(a)*r, y, Math.sin(a)*r, Math.random()*6.28, .8 + Math.random()*.9];
-}));
-function dibujarEmociones(t, cx, cy, R0){
-  const bs = anillo.querySelectorAll('.op');
-  const elegidas = R[S[actual].id] || [];
-  const escala = clamp(R0/150, .75, 1.3);
-  EMOCIONES.forEach(([n,c], k) => {
-    const e = ease(clamp(emoOn*1.8 - k*.075, 0, 1));          // salen una tras otra
-    const b = bs[k];
-    if(e <= 0){ if(b) b.style.opacity = 0; return; }
-    const a = EMO_ANG[k] + Math.sin(t*.12 + k*1.7)*.05;
-    const tx = cx + Math.cos(a)*R0*EMO_DIST[k]*1.2 + Math.sin(t*.29 + k)*R0*.07;
-    const ty = cy + Math.sin(a)*R0*EMO_DIST[k]*.95 + Math.cos(t*.23 + k*1.3)*R0*.07;
-    const ox = cx + Math.cos(a)*R0*.8, oy = cy + Math.sin(a)*R0*.8;   // nace en el borde del avatar
-    const curva = Math.sin(e*Math.PI) * R0*.3 * (k%2 ? 1 : -1);        // viaja en curva, no en línea recta
-    const bx = mix(ox, tx, e) - Math.sin(a)*curva, by = mix(oy, ty, e) + Math.cos(a)*curva;
-    const sel = elegidas.includes(n);
-    const hov = cursor.on && Math.hypot(cursor.x-bx, cursor.y-by) < 30*escala;
-    emoTam[k] = mix(emoTam[k], (sel ? 1.45 : 1) * (hov ? 1.15 : 1), .07);
-    const rr = (3 + 13*e) * emoTam[k] * escala;
-    ctx.fillStyle = c;
-    const base = (sel ? 1 : .62) * e * emoOn;
-    const pts = EMO_PTS[k], np = Math.floor(pts.length * (.2 + .8*e));
-    const giro = t*.35 + k*.9, cg = Math.cos(giro), sg = Math.sin(giro), inc = .35, ci = Math.cos(inc), si2 = Math.sin(inc);
-    for(let m=0; m<np; m++){
-      const [x0, y0, z0, ph, sz] = pts[m];
-      // gira como el avatar; los puntos de atrás se ven más tenues y pequeños
-      const x1 = x0*cg - z0*sg, z1 = x0*sg + z0*cg, y1 = y0*ci - z1*si2, z2 = y0*si2 + z1*ci;
-      const ondula = 1 + .05*Math.sin(t*1.1 + ph);
-      const fr = (z2 + 1)/2;
-      ctx.globalAlpha = base * (.18 + .82*fr);
-      const s2 = sz * (.55 + .65*fr) * (sel ? 1.2 : 1);
-      ctx.fillRect(bx + x1*rr*ondula - s2/2, by + y1*rr*ondula - s2/2, s2, s2);
+// cada mini MIA: dónde está (x, y), su tamaño (r), su profundidad (z: lejos 0,55 → cerca 1,25) y su lugar de reposo (ax, ay)
+const EMO_POS = EMOCIONES.map((_, k) => ({x:0, y:0, r:0, sel:false, e:0, z:.55 + .7*((k*7) % NE)/(NE-1), ax:.5, ay:.5,
+  f1:.05 + Math.random()*.05, f2:.04 + Math.random()*.05, p1:Math.random()*6.28, p2:Math.random()*6.28, listo:false}));
+let EMO_ORDEN = EMO_POS.map((_,k) => k).sort((a,b) => EMO_POS[a].z - EMO_POS[b].z);   // se dibujan de atrás hacia adelante
+let emoZona = null, emoBase = 40;
+// Las mini MIA se reparten quietas por toda la pantalla blanca, esquivando lo que tiene texto
+function obstaculos(){
+  const ob = [], add = (r, m) => { if(r && r.width > 0 && r.height > 0) ob.push({l:r.left - m, t:r.top - m, r:r.right + m, b:r.bottom + m}); };
+  const sc = escena.querySelector('.scr:not(.sale)');
+  if(sc){ const r = sc.getBoundingClientRect(); add({left:r.left, top:r.top, right:r.right, bottom:r.bottom + 50, width:r.width, height:r.height + 50}, 36); }   // + espacio para la respuesta de MIA, que aparece después
+  if(navCaps.classList.contains('visible')) add(navCaps.getBoundingClientRect(), 24);
+  add(document.querySelector('.abajo').getBoundingClientRect(), 14);
+  const cab = document.querySelector('.cabecera').getBoundingClientRect();
+  ob.push({l:0, t:0, r:cab.right + 30, b:cab.bottom + 16});   // la esquina del logo (aparece al pasar el cursor)
+  return ob;
+}
+const cajaEmo = (p, k, bs) => { const w = Math.max(p.r*2, bs[k] ? bs[k].offsetWidth : 90); return {l:p.x - w/2, r:p.x + w/2, t:p.y - p.r*1.15 - 4, b:p.y + p.r*1.15 + 36}; };
+function separarEmociones(bs, ob, fuerza){
+  // 1. entre ellas: si dos cajas (círculo + nombre) se cruzan, se separan por el lado más corto
+  for(let a=0; a<NE; a++) for(let b=a+1; b<NE; b++){
+    const A = EMO_POS[a], B = EMO_POS[b], ca = cajaEmo(A, a, bs), cb = cajaEmo(B, b, bs);
+    const ox = Math.min(ca.r, cb.r) - Math.max(ca.l, cb.l) + 16, oy = Math.min(ca.b, cb.b) - Math.max(ca.t, cb.t) + 10;
+    if(ox > 0 && oy > 0){
+      if(ox < oy){ const m = ox*fuerza*Math.sign(B.x - A.x || 1); A.x -= m; B.x += m; }
+      else { const m = oy*fuerza*Math.sign(B.y - A.y || 1); A.y -= m; B.y += m; }
     }
-    if(b){ b.style.left = bx + 'px'; b.style.top = by + 'px'; b.style.setProperty('--r', rr + 'px'); b.style.opacity = clamp(e*1.4 - .3, 0, 1) * emoOn; }
+  }
+  // 2. fuera de los textos y dentro de la pantalla
+  EMO_POS.forEach((p, k) => {
+    ob.forEach(o => {
+      const c = cajaEmo(p, k, bs);
+      const ox = Math.min(c.r, o.r) - Math.max(c.l, o.l), oy = Math.min(c.b, o.b) - Math.max(c.t, o.t);
+      if(ox > 0 && oy > 0){ if(ox < oy) p.x += (p.x < (o.l + o.r)/2 ? -ox : ox); else p.y += (p.y < (o.t + o.b)/2 ? -oy : oy); }
+    });
+    const c = cajaEmo(p, k, bs), w = c.r - c.l;
+    p.x = clamp(p.x, 24 + w/2, W - 24 - w/2); p.y = clamp(p.y, 24 + p.r, H - 40 - p.r - 30);
   });
-  ctx.globalAlpha = 1;
+}
+function repartirEmociones(){
+  const bs = anillo.querySelectorAll('.op'), ob = obstaculos();
+  // tamaño según el espacio libre que queda
+  const libre = W*H - ob.reduce((s, o) => s + Math.max(0, Math.min(o.r, W) - Math.max(o.l, 0)) * Math.max(0, Math.min(o.b, H) - Math.max(o.t, 0)), 0);
+  emoBase = Math.min(Math.min(W, H)*.05, 54, Math.sqrt(libre/NE)*.27);
+  EMO_POS.forEach((p, k) => { p.r = emoBase * p.z * emoTam[k]; });
+  // de varios candidatos al azar, cada una se queda con el lugar libre más alejado de las demás
+  const puestas = [];
+  const orden = EMO_POS.map((_, k) => k).sort((a, b) => EMO_POS[b].z - EMO_POS[a].z);
+  orden.forEach(k => {
+    const p = EMO_POS[k]; let mejor = null, dMejor = -1;
+    for(let c=0; c<80; c++){
+      p.x = 30 + Math.random()*(W - 60); p.y = 30 + Math.random()*(H - 100);
+      const cj = cajaEmo(p, k, bs);
+      if(ob.some(o => cj.r > o.l && cj.l < o.r && cj.b > o.t && cj.t < o.b)) continue;   // encima de un texto: no
+      if(cj.l < 10 || cj.r > W - 10 || cj.t < 10 || cj.b > H - 30) continue;
+      const d = puestas.length ? Math.min(...puestas.map(q => Math.hypot(q.x - p.x, (q.y - p.y)*1.3))) : 1e9;
+      if(d > dMejor){ dMejor = d; mejor = [p.x, p.y]; }
+    }
+    if(!mejor) mejor = [W*.75, H*.5];
+    p.x = mejor[0]; p.y = mejor[1]; puestas.push(p);
+  });
+  for(let n=0; n<160; n++) separarEmociones(bs, ob, .3);   // se acomodan hasta que ninguna se pise
+  emoZona = {ob};
+}
+function ubicarEmociones(t, cx, cy){
+  if(!emoZona) repartirEmociones();
+  const bs = anillo.querySelectorAll('.op');
+  const elegidas = (S[actual] && R[S[actual].id]) || [];
+  EMOCIONES.forEach(([n], k) => {
+    const p = EMO_POS[k];
+    const e = ease(clamp(emoOn*1.5 - k*(.5/NE), 0, 1));          // se desprenden de MIA una tras otra
+    const sel = elegidas.includes(n);
+    const hov = cursor.on && Math.hypot(cursor.x - p.x, cursor.y - p.y) < p.r*1.3;
+    emoTam[k] = mix(emoTam[k], (sel ? 1.25 : 1) * (hov ? 1.08 : 1), .08);
+    p.r = emoBase * p.z * emoTam[k];   // quietas: solo crecen un poco al elegirlas o pasar el cursor
+    p.sel = sel; p.e = e;
+  });
+  separarEmociones(bs, emoZona.ob, .2);   // si una crece al elegirla, las vecinas le hacen un poco de espacio
+  EMO_POS.forEach((p, k) => {
+    const b = bs[k];
+    if(b){
+      b.style.left = p.x + 'px'; b.style.top = p.y + 'px'; b.style.setProperty('--r', p.r + 'px');
+      b.style.opacity = clamp(p.e*1.4 - .3, 0, 1) * (.72 + .28*clamp((p.z - .55)/.7, 0, 1));
+      b.style.zIndex = Math.round(p.z*10);
+    }
+  });
 }
 
 function cuadro(ms){
@@ -992,6 +1270,7 @@ function cuadro(ms){
   else for(const k in est){ vel[k] = (vel[k] + (obj[k]-est[k])*.006) * .91; est[k] += vel[k]; }   // lento, todo al mismo tiempo y con un rebote suave
   for(let i=0;i<8;i++) for(let c=0;c<3;c++) paleta[i][c] = mix(paleta[i][c], paletaObj[i][c], .04);
   pulso *= .94;
+  nace = reduce ? 0 : Math.max(0, nace - .0065);   // ~2,5 segundos en juntarse
   if(respiro.activa){ const q = clamp((performance.now()-respiro.inicio)/respiro.dur, 0, 1); respiro.valor = mix(respiro.desde, respiro.hasta, ease(q)); }
   else respiro.valor = mix(respiro.valor, 1, .05);
 
@@ -1001,6 +1280,19 @@ function cuadro(ms){
   if(orbOn > .001) moverPlanetas(reduce ? 0 : ms/1000);
   const R0 = Math.min(W,H) * (movil ? .3 : .27) * Math.max(.05, est.s) * respiro.valor * (1 + pulso*.04);
   let cx = est.x*W, cy = est.y*H;
+  if(!reduce){   // flota: nunca está del todo quieta
+    const amp = Math.min(W,H) * (movil ? .012 : .018);
+    cx += Math.sin(t*.41) * amp + Math.sin(t*.13) * amp*.6;
+    cy += Math.cos(t*.33) * amp*.8;
+  }
+  // si la esfera quedaría encima del texto, se corre a la derecha (con un margen de aire)
+  if(!movil && limiteTexto && orbOn < .05 && emoOn < .05 && est.d < .2 && est.s < 2.6){   // en el acercamiento de los capítulos, MIA llena el fondo a propósito
+    const borde = R0*(1.1 + toque*.4);   // con el cursor encima MIA se deshace un poco: se deja más aire
+    const minX = limiteTexto.right + 40 + borde;
+    if(cy - borde < limiteTexto.bottom + 20 && cx < minX) cx = minX;
+  }
+  giroVel *= .965; giroAc += giroVel;
+  const rapidez = Math.hypot(vel.x*W, vel.y*H) + Math.abs(vel.s)*R0;
   if(cursor.on && !reduce){ cx += (cursor.x-cx)*.03; cy += (cursor.y-cy)*.03; }
   miaPos.x = cx; miaPos.y = cy; miaPos.r = R0;
   // ¿El cursor está encima de MIA? Se suaviza para que el cambio sea lento y líquido
@@ -1008,13 +1300,19 @@ function cuadro(ms){
   toque = mix(toque, encima ? 1 : 0, encima ? .035 : .025);
   const b = +(toque*.75).toFixed(2);              // desenfoque suave de toda la esfera
   if(Math.abs(b - blurPuesto) > .04 || (b === 0 && blurPuesto !== 0)){ blurPuesto = b; cv.style.filter = b > .05 ? `blur(${b}px)` : ''; }
-  const flu = toque * R0 * .035;                    // cuánto "fluye" la forma
-  const ay = t*.16, ax = .35 + Math.sin(t*.27)*.16;
+  const flu = toque * R0 * .035 + Math.min(rapidez*.9, R0*.07);   // al viajar rápido, los puntos se estiran un poco                    // cuánto "fluye" la forma
+  const ay = t*.16 + giroAc, ax = .35 + Math.sin(t*.27)*.16 + giroVel*.8;
   const ca=Math.cos(ay), sa=Math.sin(ay), cb=Math.cos(ax), sb=Math.sin(ax);
   const d = est.d, tam = clamp(R0/200, .8, 1.35 + 1.65*clamp((est.s-1.2)/1.4, 0, 1));
   const enZoom = clamp((est.s - 1.6)/3, 0, .55);   // muy cerca, los puntos se vuelven más suaves
   const col = paleta.map(c => `rgb(${c[0]|0},${c[1]|0},${c[2]|0})`);
   for(const g of grupos) g.length = 0;
+  // Emociones: MIA se disuelve en mini versiones de sí misma, una por emoción; al seguir, vuelve a armarse
+  const sEmo = S[actual] && S[actual].t==='emocion' && !movil;
+  const quieta = Math.abs(est.s-obj.s) < .12 && Math.abs(est.x-obj.x) < .04 && Math.abs(est.y-obj.y) < .04;
+  emoOn = reduce ? (sEmo ? 1 : 0) : mix(emoOn, sEmo && d < .2 && (quieta || emoOn > .3) ? 1 : 0, sEmo ? .022 : .03);
+  if(emoOn > .002) ubicarEmociones(t, cx, cy);
+  const G_EMO = 16 + NP*6;
 
   for(let i=0;i<N;i++){
     const j=i*7, x=P[j], y=P[j+1], z=P[j+2];
@@ -1052,6 +1350,19 @@ function cuadro(ms){
       const giro = Math.sin(mo*Math.PI) * 50 * (P[j+4] - .5);
       px = mix(px, ox, mo) + giro; py = mix(py, oy, mo) - giro*.5;
     }
+    if(nace > .001){   // nace: cada punto llega desde un lugar distinto de la pantalla, unos antes que otros
+      const e = ease(clamp(nace*1.6 - P[j+5]*.6, 0, 1));
+      px = mix(px, P[j+3]*W*1.1 - W*.05, e); py = mix(py, P[j+4]*H*1.1 - H*.05, e);
+    }
+    let me = 0, ke = -1, oculto = false;
+    if(emoOn > .002){
+      ke = i % NE; const em = EMO_POS[ke];
+      me = ease(clamp(em.e*1.5 - P[j+5]*.5, 0, 1));
+      oculto = ((i / NE) | 0) % 2 !== 0;                     // la mitad de los puntos arma las mini MIA
+      const ox = em.x + x1*em.r*r, oy = em.y + y2*em.r*r;
+      const curva = Math.sin(me*Math.PI) * 40 * (P[j+4] - .5);   // viajan en curva, no en línea recta
+      px = mix(px, ox, me) + curva; py = mix(py, oy, me) - curva*.6;
+    }
     // la forma fluye como líquido (deja de verse un círculo perfecto)
     if(flu > .1){ px += flu*Math.sin(py*.011 + t*.7 + P[j+3]*1.2); py += flu*.8*Math.cos(px*.01 - t*.55 + P[j+4]*1.2); }
     let cerca = 0;
@@ -1061,9 +1372,9 @@ function cuadro(ms){
       if(dd < 22500 && dd > .01){ const q=Math.sqrt(dd); cerca=(1-q/150)**2; const f=cerca*Math.min(1, q/45); px += (dx/q*5 - dy/q*24)*f; py += (dy/q*5 + dx/q*24)*f; }
     }
     const sh = clamp(.16 + .6*z2 + .75*n + (P[j+6] < .9 ? .12 : 0), 0, .999);
-    const g = mo > .5 ? gOrbita(i) : (z2 < 0 && P[j+6] > .9 ? 0 : 8) + ((sh*8)|0);
+    const g = me > .5 ? G_EMO + ke*2 + (z2 > 0 ? 1 : 0) : mo > .5 ? gOrbita(i) : (z2 < 0 && P[j+6] > .9 ? 0 : 8) + ((sh*8)|0);
     grupos[g].push(i);
-    POS[i*3]=px; POS[i*3+1]=py; POS[i*3+2]=mo > .001 ? mix((1.05 + 1.2*(z2+1)/2)*tam, tOrbita(i), mo) : (1.05 + 1.2*(z2+1)/2)*tam*(1 - d*.3)*(1 - cerca*.35)*(1 + toque*.25);
+    POS[i*3]=px; POS[i*3+1]=py; POS[i*3+2]=me > .001 ? mix((1.05 + 1.2*(z2+1)/2)*tam, oculto ? 0 : (1 + .9*(z2+1)/2) * (.75 + .35*EMO_POS[ke].z) * (EMO_POS[ke].sel ? 1.2 : 1), me) : mo > .001 ? mix((1.05 + 1.2*(z2+1)/2)*tam, tOrbita(i), mo) : (1.05 + 1.2*(z2+1)/2)*tam*(1 - d*.3)*(1 - cerca*.35)*(1 + toque*.25);
   }
   ctx.clearRect(0,0,W,H);
   for(let g=0; g<16; g++){
@@ -1082,12 +1393,14 @@ function cuadro(ms){
     ctx.fillStyle = PLANETA_TONOS[k][tono];
     for(const i of L){ const s=POS[i*3+2]; ctx.fillRect(POS[i*3]-s/2, POS[i*3+1]-s/2, s, s); }
   }
-  // Emociones: 10 puntos se desprenden del avatar y florecen en bolitas de color
-  const sEmo = S[actual] && S[actual].t==='emocion' && !movil && !reduce;
-  const quieta = Math.abs(est.s-obj.s) < .12 && Math.abs(est.x-obj.x) < .04 && Math.abs(est.y-obj.y) < .04;   // salen cuando el avatar ya llegó a su lugar
-  emoOn = mix(emoOn, sEmo && d < .2 && (quieta || emoOn > .3) ? 1 : 0, sEmo ? .016 : .07);
-  if(emoOn > .005) dibujarEmociones(t, cx, cy, R0);
-  else if(reduce && S[actual] && S[actual].t==='emocion' && !movil){ emoOn = 1; dibujarEmociones(0, cx, cy, R0); }
+  // las mini MIA de las emociones: espalda suave, frente intenso; las elegidas, más fuertes
+  for(const k of EMO_ORDEN) for(let fr=0; fr<2; fr++){   // de la más lejana a la más cercana
+    const L = grupos[G_EMO + k*2 + fr]; if(!L.length) continue;
+    const prof = clamp((EMO_POS[k].z - .55)/.7, 0, 1);   // las lejanas, más tenues
+    ctx.globalAlpha = (fr ? .9 : .35) * (EMO_POS[k].sel ? 1 : .55 + .3*prof);
+    ctx.fillStyle = EMOCIONES[k][1];
+    for(const i of L){ const s=POS[i*3+2]; if(s > .05) ctx.fillRect(POS[i*3]-s/2, POS[i*3+1]-s/2, s, s); }
+  }
   ctx.globalAlpha = 1;
   requestAnimationFrame(cuadro);
 }

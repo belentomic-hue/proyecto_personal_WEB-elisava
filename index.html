@@ -26,7 +26,7 @@ button.link:disabled{color:var(--claro);cursor:default}
 /* desde «este cuento lo escribimos entre tú y yo», el logo y el menú se esconden;
    vuelven al poner el cursor en la esquina superior izquierda (o al tocarla, o con el teclado) */
 body.sin-cabecera .cabecera{opacity:0;transform:translateY(-10px);pointer-events:none}
-body.sin-cabecera.ver-cabecera .cabecera,body.sin-cabecera .cabecera:focus-within{opacity:1;transform:none;pointer-events:auto}
+body.sin-cabecera.ver-cabecera .cabecera,body.sin-cabecera .cabecera:has(:focus-visible){opacity:1;transform:none;pointer-events:auto}
 .marca{margin:0;font:400 clamp(40px,5vw,76px)/.73 var(--titulo);letter-spacing:-.015em;transition:opacity .6s ease}
 /* la I lleva una barrita arriba que mira hacia la A (como en el Figma) */
 .marca .i,.mia-hueco .i{position:relative;margin-right:.04em}
@@ -50,27 +50,73 @@ body.sin-cabecera.ver-cabecera .cabecera,body.sin-cabecera .cabecera:focus-withi
 .camino .paso.on::before{background:var(--ink);border-color:var(--ink)}
 /* la entrada del apartado: sus actividades */
 .acts{display:flex;flex-direction:column;margin:6px 0 20px;max-width:34em}
-.act{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:22px 1fr;column-gap:10px;padding:11px 0;opacity:0;transform:translateY(8px);animation:actEntra .7s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:calc(var(--i)*90ms + 250ms)}
+.act{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px 1fr;column-gap:10px;padding:11px 0;opacity:0;transform:translateY(8px);animation:actEntra .7s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:calc(var(--i)*90ms + 250ms)}
 .act > span:not(.act-p){grid-column:2}
-.act-p{grid-row:1 / span 4;width:12px;height:12px;margin-top:.62em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0,var(--c) 75%);transition:transform .45s cubic-bezier(.3,.7,.3,1),box-shadow .45s}
-.act:hover .act-p,.act:focus-visible .act-p{transform:scale(1.6)}
-.act.sug .act-p{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.act-p{grid-row:1 / span 4;width:30px;height:30px;margin:.1em 0 0 -6px}
 .act-n{font:400 clamp(19px,1.6vw,25px)/1.25 var(--voz);color:var(--ink);transition:letter-spacing .45s}
 .act:hover .act-n,.act:focus-visible .act-n{letter-spacing:.01em}
 .act-d{font:400 clamp(15px,1.15vw,18px)/1.4 var(--f);color:#6f6f6f}
 .act-t{color:var(--gris);font-family:var(--titulo);font-size:.82em;margin-left:6px}
 .act-s{font:400 clamp(14px,1.05vw,16px)/1.4 var(--f);color:var(--ink);margin-top:3px}
 .act-h{font:400 12px/1.4 var(--titulo);color:var(--gris);margin-top:2px}
-.act.hecha .act-p{background:var(--c)}
 .act:focus-visible{outline:1px solid var(--claro);outline-offset:4px}
 @keyframes actEntra{to{opacity:1;transform:none}}
+/* elegir la respiración */
+.elige .act{padding:12px 0}
+.elige .act.on .act-n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.elige .act:not(.on) .act-n{color:#555}
+.cuanto{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin:4px 0 20px}
+.cuanto .pista{font:400 clamp(12.5px,1vw,14px)/1 var(--titulo);color:var(--gris);margin-right:4px}
+.min-op{all:unset;cursor:pointer;font:400 clamp(16px,1.25vw,19px)/1.3 var(--f);color:#8a8a8a;padding:4px 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.min-op:hover,.min-op:focus-visible{color:var(--ink)}
+.min-op.on{color:var(--ink);border-bottom-color:var(--ink)}
+.campo.grande{min-height:7.5em;resize:vertical}
+@media (min-width:761px){.scr.hub{max-height:calc(100vh - var(--tope) - 110px)}}
+.scr.compacta.narra .q{font-size:clamp(28px,2.6vw,42px)}
+.scr.compacta .sub{font-size:clamp(15px,1.15vw,18px);margin-bottom:10px}
+.scr.compacta .act{padding:6px 0}
+.scr.compacta .act-s{font-size:14px}
+.scr.muy-compacta .act-d{display:none}
+.nota-reposo{color:var(--gris);margin-top:-6px}
+.pensamiento{position:fixed;z-index:4;pointer-events:none;font:400 clamp(16px,1.25vw,20px)/1.3 var(--f);color:var(--ink);white-space:nowrap}
+.pensamiento span{display:inline-block;will-change:transform,opacity}
+/* el mapa de Dejar flotar */
+.scr.estrecha{width:clamp(280px,26vw,380px)}
+.mapa-flotar{position:fixed;z-index:3;transition:opacity .6s ease}
+.mapa-flotar.sale{opacity:0}
+.mapa-flotar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mapa-flotar .trazo{fill:none;stroke:#dcdcdc;stroke-width:.8}
+.mapa-flotar .orbita{fill:none;stroke:#bdbdbd;stroke-width:1}
+.mapa-flotar .orbita.o0{stroke:#9a9a9a}
+.mapa-flotar .centro{fill:var(--ink)}
+.mapa-flotar .centro-a{fill:none;stroke:var(--ink);stroke-width:.8}
+.mapa-flotar.nace .trazo,.mapa-flotar.nace .orbita{stroke-dasharray:1;stroke-dashoffset:1;animation:traza 1.6s cubic-bezier(.4,0,.2,1) .9s forwards}
+.mapa-flotar.nace .orbita.o1{animation-delay:1.05s}.mapa-flotar.nace .orbita.o2{animation-delay:1.2s}
+.mapa-flotar.nace .motita,.mapa-flotar.nace .centro,.mapa-flotar.nace .centro-a,.mapa-flotar.nace .et{opacity:0;animation:aparece .8s ease forwards;animation-delay:calc(var(--d,900ms) + 700ms)}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+.mapa-flotar .et{position:absolute;left:50%;transform:translateX(-50%);font:400 11.5px/1 var(--titulo);color:var(--gris);letter-spacing:.04em;white-space:nowrap}
+.nota{all:unset;box-sizing:border-box;position:absolute;display:flex;align-items:center;gap:8px;transform:translate(-6px,-50%);cursor:grab;touch-action:none;white-space:nowrap;transition:left .55s cubic-bezier(.3,.7,.3,1),top .55s cubic-bezier(.3,.7,.3,1),opacity .6s ease}
+.nota.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 6px),-50%)}
+.nota i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px #fff}
+.nota.o0 i{width:12px;height:12px;background:var(--ink)}
+.nota.o2 i{width:7px;height:7px}
+.nota span{font:400 clamp(13px,.95vw,15px)/1.2 var(--f);color:#444;background:rgba(255,255,255,.82);padding:2px 4px;border-radius:3px}
+.nota.o0 span{color:var(--ink)}
+.nota.arrastra{transition:none;cursor:grabbing;z-index:2}
+.nota.arrastra i{transform:scale(1.4)}
+.nota:focus-visible span{outline:1px solid var(--claro)}
+@media (prefers-reduced-motion:reduce){.mapa-flotar.nace *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}.nota{transition:none}}
+.practica .meta-p{font:400 clamp(12.5px,1vw,14px)/1 var(--titulo);color:var(--gris);margin:0 0 10px}
+@media (min-width:760px){.scr.practicando{width:clamp(280px,24vw,360px)}}
 @media (max-height:820px),(max-width:759px){.acts{margin:2px 0 12px}.act{padding:6px 0}.act-n{font-size:clamp(17px,1.45vw,21px)}.act-d,.act-s{font-size:14px;line-height:1.3}}
 /* la práctica guiada */
 .scr.practicando > .q,.scr.practicando > .sub{display:none}
 .practica{animation:actEntra .9s ease forwards;opacity:0;transform:translateY(8px)}
 .guia{display:inline-block;transition:opacity .28s ease,filter .28s ease,transform .28s ease}
 .guia.cambia{opacity:0;filter:blur(5px);transform:translateY(5px)}
-.practica .cuenta{display:inline-block;min-width:1.2em}
+.practica .guia{display:block;min-height:calc(3 * 1.12em)}
+.practica .cuenta,.q .cuenta{display:block;margin:12px 0 0;min-height:1.1em;font-size:.62em;line-height:1.1;color:var(--gris)}
 .progreso{height:1px;background:var(--linea);width:min(100%,22em);margin:26px 0 9px;overflow:hidden}
 .progreso i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s linear}
 .restan{display:flex;justify-content:space-between;width:min(100%,22em);font:400 clamp(12.5px,1vw,14px)/1 var(--titulo);color:var(--gris);margin:0 0 20px}
@@ -82,7 +128,6 @@ body.sin-cabecera.ver-cabecera .cabecera,body.sin-cabecera .cabecera:focus-withi
 .sirvio .ops{display:flex;flex-wrap:wrap;gap:0 26px}
 .link.fuerte{font-size:1.12em}
 .flota-t{display:none}
-.pensamiento{position:fixed;z-index:4;pointer-events:none;font:400 clamp(18px,1.5vw,23px)/1.3 var(--f);color:var(--ink);white-space:nowrap;animation:flotaIda 7s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes flotaIda{0%{opacity:1;transform:translate(0,0);filter:blur(0);letter-spacing:0}100%{opacity:0;transform:translate(var(--dx),-260px);filter:blur(5px);letter-spacing:.25em}}
 @media (prefers-reduced-motion:reduce){.pensamiento{animation:flotaSuave 2.5s ease forwards}@keyframes flotaSuave{to{opacity:0}}.act,.practica{animation:none;opacity:1;transform:none}}
 .capitulos button{all:unset;cursor:pointer;color:#9a9a9a;transform-origin:left center;transition:transform .35s ease,color .3s;text-shadow:0 0 4px #fff,0 0 10px #fff}
@@ -137,7 +182,7 @@ body.sin-cabecera.ver-cabecera .cabecera,body.sin-cabecera .cabecera:focus-withi
    y vuelve a bajar cuando la cabecera reaparece */
 :root{--tope:var(--bajo-logo)}
 body.sin-cabecera{--tope:var(--arriba)}
-body.sin-cabecera.ver-cabecera{--tope:var(--bajo-logo)}
+body.sin-cabecera.ver-cabecera,body.sin-cabecera:has(.cabecera :focus-visible){--tope:var(--bajo-logo)}
 @media(min-width:761px){.scr{top:var(--tope);transform:none;max-height:calc(100vh - var(--tope) - clamp(190px,17vw,230px));transition:top .55s cubic-bezier(.4,0,.2,1)}.scr.sale{transform:translateY(-24px)}.scr.sale.atras{transform:translateY(24px)}}
 .sub{font:400 clamp(16px,1.3vw,21px)/1.5 var(--f);color:#6f6f6f;margin:0 0 18px;text-wrap:pretty;max-width:30em}
 .scr.narra .sub{font-size:clamp(17px,1.4vw,22px)}
@@ -418,8 +463,7 @@ const AP_LISTOS = new Set([4]);             // los que ya están construidos (po
 let apAbierto = -1, actAbierta = null, apHechas = new Set(), esperando = false;
 const resultado = {};                       // cómo terminó cada actividad en esta visita
 const ACTS = {4: [
-  {id:'suspiro',  n:'Suspiro cíclico',      art:'el suspiro cíclico',      para:'Baja la tensión rápido.',               dura:'1 a 5 min'},
-  {id:'cuadrada', n:'Respiración cuadrada', art:'la respiración cuadrada', para:'Ordena una cabeza acelerada.',          dura:'1 o 3 min'},
+  {id:'respirar', n:'Respirar',             art:'respirar',                para:'Respiración cuadrada o suspiro cíclico.', dura:'1 a 5 min'},
   {id:'flotar',   n:'Dejar flotar',         art:'dejar flotar',            para:'Suelta lo que te da vueltas.',          dura:'3 a 10 min'},
   {id:'verde',    n:'Algo verde',           art:'algo verde',              para:'Descansa la atención mirando lejos.',   dura:'el rato que quieras'},
   {id:'reposar',  n:'Dejarlo reposar',      art:'dejarlo reposar',         para:'Deja que la idea llegue sola.',         dura:'el rato que quieras'},
@@ -429,33 +473,43 @@ const INTENSAS = ['ansiedad','con mucho encima','en alerta','miedo','contra el r
 function sugeridaPausar(){
   const c = items('calma'), l = items('llegada'), sen = items('senales'), d = items('donde');
   const fuerte = l.find(x => INTENSAS.includes(x));
-  if(fuerte) return ['suspiro', `Llegaste con ${fuerte}, y esto es lo más rápido para bajar ese volumen.`];
-  if(sen.includes('el cuerpo se tensa')) return ['suspiro', 'Me contaste que tu cuerpo se tensa cuando necesitas parar.'];
-  if(c.includes('respirar')) return ['suspiro', 'Me contaste que respirar te devuelve la calma.'];
+  if(fuerte) return ['respirar', `Llegaste con ${fuerte}, y esto es lo más rápido para bajar ese volumen.`];
+  if(sen.includes('el cuerpo se tensa')) return ['respirar', 'Me contaste que tu cuerpo se tensa cuando necesitas parar.'];
+  if(c.includes('respirar')) return ['respirar', 'Me contaste que respirar te devuelve la calma.'];
   if(c.includes('caminar') || c.includes('estar en la naturaleza') || d.includes('afuera, en la naturaleza')) return ['verde', 'Me contaste que afuera, o caminando, vuelves a ti.'];
   if(c.includes('escribir lo que siento')) return ['flotar', 'Me contaste que escribir lo que sientes te ayuda.'];
   if(c.includes('descansar') || c.includes('ordenar mi espacio')) return ['reposar', 'Me contaste que ordenar o descansar te devuelve la calma.'];
-  return ['suspiro', 'Es la forma más rápida de bajar la tensión.'];
+  return ['respirar', 'Es la forma más rápida de bajar la tensión.'];
 }
 const AP_SUGERIDA = {4: sugeridaPausar};
+// dentro de Respirar: cuál de las dos sugiere MIA
+function sugeridaRespiracion(){
+  const l = items('llegada'), sen = items('senales'), fuerte = l.find(x => INTENSAS.includes(x));
+  if(fuerte) return ['ciclico', `Llegaste con ${fuerte}: el suspiro cíclico baja la tensión más rápido.`];
+  if(sen.includes('el cuerpo se tensa')) return ['ciclico', 'Me contaste que tu cuerpo se tensa: el suspiro cíclico lo suelta rápido.'];
+  if(yaRespiroRelato(R)) return ['cuadrada', 'Es la misma que hiciste en el relato.'];
+  return ['cuadrada', 'Un ritmo parejo ordena una cabeza acelerada.'];
+}
+const RESPIRACIONES = {
+  cuadrada: {n:'Respiración cuadrada', art:'la respiración cuadrada', d:'4 segundos tomas aire, 4 sostienes, 4 sueltas y 4 sostienes. Ordena una cabeza acelerada.', cierre:'Un ritmo parejo deja la cabeza un poco más ordenada.'},
+  ciclico:  {n:'Suspiro cíclico', art:'el suspiro cíclico', d:'Dos inhalaciones por la nariz, sostienes 2 segundos y sueltas largo por la boca. Baja la tensión rápido.', cierre:'Tu respiración ya va más lenta que cuando llegaste.'},
+};
 const sonidoPara = (...ms) => { const p = sonidosLlenos().find(x => ms.includes(x.e)); return p ? p.s.trim() : ''; };
 const ACT = (k, id) => ({ap:k, act:id, cap:6, si:() => apAbierto === k && actAbierta === id});
 const svId = s => `sv_${AP_ID[s.ap]}_${s.act}`;
 const yaRespiroRelato = a => (a._lejos ?? -1) >= S.findIndex(x => x.t==='respirar');
 S.push(
-  {t:'apEntrada', ap:4, cap:6, si:() => apAbierto === 4 && !actAbierta, esc:'grande', meta:'Pausar', q:'Parar también es avanzar.', sub:'Cuando dejas algo en pausa, la mente sigue trabajando por su cuenta. Elige una pausa; al terminarla vuelves aquí.'},
+  {t:'apEntrada', ap:4, cap:6, si:() => apAbierto === 4 && !actAbierta, esc:'grande', meta:'Pausar', q:'Parar también es avanzar.', sub:'La mente sigue trabajando aunque pares. Elige una pausa; al terminarla, vuelves aquí.'},
 
-  {t:'voz', ...ACT(4,'suspiro'), primera:true, paso:'Cómo funciona', esc:'centro', meta:'Pausar · Suspiro cíclico', q:'Dos veces adentro, una larga afuera.', sub:'Tomas aire por la nariz, sumas un poco más arriba y lo sueltas lento por la boca. Es de las formas más rápidas de bajar la tensión.', seguir:'Empezar'},
-  {t:'respirar', ...ACT(4,'suspiro'), paso:'Respirar', esc:'respirar', patron:'ciclico', mins:[1,3,5], meta:'Pausar · Suspiro cíclico', q:'¿Cuánto rato quieres respirar?', sub:'Yo marco el ritmo y los segundos. Puedes pausar cuando quieras.'},
-  {t:'listo', ...ACT(4,'suspiro'), paso:'Listo', esc:'grande', meta:'Pausar · Suspiro cíclico', cierre:'Tu respiración ya va más lenta que cuando llegaste.'},
+  {t:'elegirResp', ...ACT(4,'respirar'), primera:true, paso:'Elegir', esc:'centro', meta:'Pausar · Respirar', q:'¿Cómo quieres respirar?', sub:'Elige una forma y cuánto rato. Yo marco el ritmo y los segundos.'},
+  {t:'respirar', ...ACT(4,'respirar'), paso:'Respirar', esc:'respirarAmplio', amplio:true, meta:'Pausar · Respirar', q:'', sub:''},
+  {t:'escribir', ...ACT(4,'respirar'), paso:'Escribir', esc:'cerca', meta:'Pausar · Respirar', campo:'pausar_nota', q:'¿Cómo te sientes ahora?', sub:'Escribe lo que sientes o lo que se te venga a la cabeza, sin límite. Queda guardado en tu Bitácora.'},
+  {t:'listo', ...ACT(4,'respirar'), paso:'Listo', esc:'grande', meta:'Pausar · Respirar', cierre:() => RESPIRACIONES[R.pausar_tipo || 'cuadrada'].cierre},
 
-  {t:'voz', ...ACT(4,'cuadrada'), primera:true, paso:'Cómo funciona', esc:'centro', meta:'Pausar · Respiración cuadrada', q:'Cuatro tiempos iguales.', sub:a => '4 segundos tomando aire, 4 sosteniéndolo, 4 soltándolo y 4 en calma. ' + (yaRespiroRelato(a) ? 'Es la misma del relato: un ritmo parejo ordena una cabeza acelerada.' : 'Un ritmo parejo ordena una cabeza acelerada.'), seguir:'Empezar'},
-  {t:'respirar', ...ACT(4,'cuadrada'), paso:'Respirar', esc:'respirar', patron:'cuadrada', mins:[1,3], meta:'Pausar · Respiración cuadrada', q:'¿Cuánto rato quieres respirar?', sub:'Yo marco el ritmo y los segundos. Puedes pausar cuando quieras.'},
-  {t:'listo', ...ACT(4,'cuadrada'), paso:'Listo', esc:'grande', meta:'Pausar · Respiración cuadrada', cierre:'Un ritmo parejo deja la cabeza un poco más ordenada.'},
-
-  {t:'voz', ...ACT(4,'flotar'), primera:true, paso:'Cómo funciona', esc:'centro', meta:'Pausar · Dejar flotar', q:'Mirar los pensamientos sin agarrarlos.', sub:a => 'Respiras lento y escribes lo que te da vueltas, una cosa a la vez. Cada una se va flotando. No hay que resolver nada.' + (sonidoPara('Con ansiedad o sobreestímulo','Para concentrarme') ? ` Si te ayuda, ponte lo tuyo: «${sonidoPara('Con ansiedad o sobreestímulo','Para concentrarme')}».` : ''), seguir:'Empezar'},
-  {t:'flotar', ...ACT(4,'flotar'), paso:'Meditar', esc:'respirar', meta:'Pausar · Dejar flotar', q:'¿Cuánto rato quieres quedarte?', sub:'Yo respiro lento contigo y llevo el tiempo. Lo que escribas no se guarda.'},
-  {t:'listo', ...ACT(4,'flotar'), paso:'Listo', esc:'grande', meta:'Pausar · Dejar flotar', cierre:'Lo que soltaste no se guarda: solo te quedas con el espacio que dejó.'},
+  {t:'flotarElegir', ...ACT(4,'flotar'), primera:true, paso:'Elegir', esc:'centro', meta:'Pausar · Dejar flotar', q:'Soltar lo que te da vueltas.', sub:a => 'Escribe ideas, pensamientos, miedos o creencias, una cosa a la vez, y MIA los recibe. Al final te muestro un mapa con todo lo que soltaste.' + (sonidoPara('Con ansiedad o sobreestímulo','Para concentrarme') ? ` Si te ayuda, ponte lo tuyo: «${sonidoPara('Con ansiedad o sobreestímulo','Para concentrarme')}».` : '')},
+  {t:'flotar', ...ACT(4,'flotar'), paso:'Soltar', esc:'respirar', amplioF:true, meta:'Pausar · Dejar flotar', q:'', sub:''},
+  {t:'mapa', ...ACT(4,'flotar'), paso:'Tu mapa', esc:'respirar', meta:'Pausar · Dejar flotar', q:'Lo que soltaste.', sub:'Afuera queda lo inmediato, lo que puedes resolver pronto. Adentro, lo que merece más atención, cuidado o tiempo. Arrastra cada nota a la órbita que le corresponde.'},
+  {t:'listo', ...ACT(4,'flotar'), paso:'Listo', esc:'grande', meta:'Pausar · Dejar flotar', cierre:'Tu mapa queda guardado para tu Bitácora.'},
 
   {t:'espera', ...ACT(4,'verde'), primera:true, paso:'Salir un rato', esc:'centroAlto', modo:'verde', meta:'Pausar · Algo verde', q:'Mira algo vivo, lejos de la pantalla.', sub:a => (items('donde').includes('afuera, en la naturaleza') ? 'Me contaste que afuera creas mejor: si puedes, sal un rato. ' : '') + 'Una planta, un árbol, el cielo por la ventana. Unos minutos así descansan la atención.', boton:'Me voy un rato', esperaQ:'Te espero.', esperaSub:'Mira lejos, sin pantallas. Vuelve cuando quieras.'},
   {t:'listo', ...ACT(4,'verde'), paso:'Listo', esc:'grande', meta:'Pausar · Algo verde', qListo:'Qué bueno que volviste.', cierre:'Mirar lejos le da descanso a la atención.'},
@@ -583,6 +637,8 @@ function completo(s){
    ========================================================= */
 document.querySelector('.menu').addEventListener('click', e => {
   const b = e.target.closest('[data-ap]'); if(!b) return;
+  if(e.detail > 0) b.blur();   // con el mouse: la cabecera se vuelve a esconder
+  document.body.classList.remove('ver-cabecera');
   if(respirando) terminarRespiro(true);
   // El menú sigue el orden del relato: primero Tu forma de crear (el cuestionario), después Tu espacio (los seis apartados)
   const j = b.dataset.ap === 'espacio' ? S.findIndex(s => s.t === 'espacio') : S.findIndex(s => s.t === 'nombre');
@@ -666,7 +722,7 @@ function puntos(id, i, n, val, ends, solo){
 
 function construir(s){
   const d = document.createElement('section');
-  d.className = 'scr' + (['voz','respiro','respirar','apEntrada','espera','flotar','listo'].includes(s.t) ? ' narra' : '') + (s.t==='emocion' ? ' emo' : '') + (s.t==='capitulo' ? ' cap' : '') + (s.t==='espacio' && !movil ? ' orbita' : '');
+  d.className = 'scr' + (['voz','respiro','respirar','apEntrada','espera','flotar','listo','elegirResp','escribir','flotarElegir','mapa'].includes(s.t) ? ' narra' : '') + (s.t==='mapa' ? ' estrecha' : '') + (s.t==='apEntrada' ? ' hub' : '') + (s.t==='emocion' ? ' emo' : '') + (s.t==='capitulo' ? ' cap' : '') + (s.t==='espacio' && !movil ? ' orbita' : '');
   let h = '';
   switch(s.t){
     case 'capitulo':
@@ -677,6 +733,7 @@ function construir(s){
         + ecoHTML(s) + pie(s); break;
     case 'respirar':
       // en los apartados: eliges cuánto rato y empieza al tocarlo
+      if(s.amplio){ h = `<p class="meta">${esc(s.meta)}</p><div class="acciones"></div>`; break; }
       if(s.mins){ h = cabeza(s) + `<div class="acciones aparece">${s.mins.map(m => `<button type="button" class="link" data-acc="respirar" data-min="${m}">${m} minuto${m>1?'s':''}</button>`).join('')}</div>`; break; }
       // la guía de respiración empieza sola; con movimiento reducido se ofrece con un botón
       h = cabeza(s) + (reduce ? `<div class="acciones aparece"><button type="button" class="link" data-acc="respirar">Respirar un minuto</button><button type="button" class="link" data-acc="seguir" style="color:var(--gris)">Ahora no</button></div>` : `<div class="acciones"></div>`); break;
@@ -712,12 +769,39 @@ function construir(s){
       const [sug, razon] = AP_SUGERIDA[s.ap](), c = rgbTxt(PAL[AP_PAL[s.ap]][5]);
       const reposo = s.ap===4 && (R.pausar_reposar||'').trim() && !(R.pausar_idea||'').trim();
       h = cabeza(s) + `<div class="acts">` + ACTS[s.ap].map((a, n) => `<button type="button" class="act${a.id===sug ? ' sug' : ''}${apHechas.has(a.id) ? ' hecha' : ''}" data-acc="entrarAct" data-act="${a.id}" style="--i:${n};--c:${c}">`
-          + `<span class="act-p" aria-hidden="true"></span><span class="act-n">${esc(a.n)}</span><span class="act-d">${esc(a.para)} <span class="act-t">${esc(a.dura)}</span></span>`
+          + `<canvas class="act-p" aria-hidden="true"></canvas><span class="act-n">${esc(a.n)}</span><span class="act-d">${esc(a.para)} <span class="act-t">${esc(a.dura)}</span></span>`
           + (a.id===sug ? `<span class="act-s">Te sugiero empezar aquí. ${esc(razon)}</span>` : '') + (apHechas.has(a.id) ? `<span class="act-h">hecha hoy</span>` : '') + `</button>`).join('') + `</div>`
-        + (reposo ? `<p class="sub aparece">La última vez dejaste reposando «${esc(corto(R.pausar_reposar, 90))}». Puedes retomarla en Dejarlo reposar.</p>` : '')
+        + (reposo ? `<p class="pista aparece nota-reposo">La última vez dejaste reposando «${esc(corto(R.pausar_reposar, 60))}».</p>` : '')
         + `<div class="acciones aparece"><button type="button" class="link" data-acc="salirAp" style="color:var(--gris)">Hasta aquí por hoy</button></div>`;
       break; }
+    case 'elegirResp': {
+      const [sug, razon] = sugeridaRespiracion(), c = rgbTxt(PAL[AP_PAL[s.ap]][5]);
+      if(!RESPIRACIONES[R.pausar_tipo]) R.pausar_tipo = sug;
+      if(![1,3,5].includes(R.pausar_min)) R.pausar_min = 1;
+      h = cabeza(s) + `<div class="acts elige" role="radiogroup" aria-label="Forma de respirar">` + Object.entries(RESPIRACIONES).map(([id, r], n) =>
+          `<button type="button" role="radio" aria-checked="${R.pausar_tipo===id}" class="act${R.pausar_tipo===id ? ' on' : ''}${id===sug ? ' sug' : ''}" data-acc="tipoResp" data-tipo="${id}" style="--i:${n};--c:${c}">`
+          + `<canvas class="act-p" aria-hidden="true"></canvas><span class="act-n">${esc(r.n)}</span><span class="act-d">${esc(r.d)}</span>`
+          + (id===sug ? `<span class="act-s">Te sugiero esta. ${esc(razon)}</span>` : '') + `</button>`).join('') + `</div>`
+        + `<div class="cuanto aparece" role="radiogroup" aria-label="Cuánto rato"><span class="pista">Cuánto rato</span>${[1,3,5].map(m => `<button type="button" role="radio" aria-checked="${R.pausar_min===m}" class="min-op${R.pausar_min===m ? ' on' : ''}" data-acc="minResp" data-min="${m}">${m} minuto${m>1?'s':''}</button>`).join('')}</div>`
+        + `<div class="acciones aparece"><button type="button" class="link fuerte" data-acc="seguir">Empezar</button></div>`;
+      break; }
+    case 'respirar_ap':
+      break;
+    case 'escribir':
+      h = cabeza(s) + `<textarea class="campo grande aparece" data-id="${s.campo}" rows="4" aria-label="Lo que sientes" placeholder="escribe aquí">${esc(R[s.campo]||'')}</textarea>`
+        + `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Seguir</button><button type="button" class="link" data-acc="seguir" style="color:var(--gris)">Saltar</button></div>`;
+      break;
+    case 'flotarElegir':
+      if(![3,5,10].includes(R.flotar_min)) R.flotar_min = 3;
+      h = cabeza(s) + `<div class="cuanto aparece" role="radiogroup" aria-label="Cuánto rato"><span class="pista">Cuánto rato</span>${[3,5,10].map(m => `<button type="button" role="radio" aria-checked="${R.flotar_min===m}" class="min-op${R.flotar_min===m ? ' on' : ''}" data-acc="minFlotar" data-min="${m}">${m} minutos</button>`).join('')}</div>`
+        + `<div class="acciones aparece"><button type="button" class="link fuerte" data-acc="seguir">Empezar</button></div>`;
+      break;
+    case 'mapa':
+      h = cabeza(s) + (flotarNotas.length ? '' : `<p class="sub aparece">Esta vez no escribiste nada. Te quedaste un rato con lo que había, y eso también es soltar.</p>`)
+        + `<div class="acciones aparece"><button type="button" class="link fuerte" data-acc="seguir">Seguir</button></div>`;
+      break;
     case 'flotar':
+      if(s.amplioF){ h = `<p class="meta">${esc(s.meta)}</p><div class="acciones"></div>`; break; }
       h = cabeza(s) + `<div class="acciones aparece">${[3,5,10].map(m => `<button type="button" class="link" data-acc="flotar" data-min="${m}">${m} minutos</button>`).join('')}</div>`; break;
     case 'espera':
       h = cabeza(s) + (s.campo ? `<textarea class="campo aparece" data-id="${s.campo}" rows="1" aria-label="Tu pregunta" placeholder="escribe tu pregunta">${esc(R[s.campo]||'')}</textarea>` : '')
@@ -825,12 +909,15 @@ function ir(i, dir){
   objetivoAvatar(s);
   const f = nuevo.querySelector('input,textarea');
   if(f && !movil) setTimeout(() => f.focus({preventScroll:true}), 500);
-  planetaSel = -1; apagado = 0; esperando = false;
+  planetaSel = -1; apagado = 0; apagadoVel = .03; agita = 0; esperando = false; quitarMapa();
   marcarCamino(s);
   if(s.t === 'espacio') armarOrbita();
   // el logo grande solo aparece cuando aporta: al llegar, en Tu espacio y al volver
   document.body.classList.toggle('en-encuesta', !s.intro && !s.saludo && s.t !== 'espacio');
-  if(s.t==='respirar' && !s.mins && !reduce) setTimeout(() => { if(actual===i && !respirando) respirar(); }, 1200);
+  if(s.t==='flotar' && s.amplioF) setTimeout(() => { if(actual===i && !respirando) flotar(R.flotar_min || 3); }, 700);
+  if(s.t==='mapa') setTimeout(() => { if(actual===i) armarMapa(); }, 350);
+  if(s.t==='respirar' && s.amplio) setTimeout(() => { if(actual===i && !respirando) practicaRespirar(R.pausar_min || 1); }, 700);
+  else if(s.t==='respirar' && !s.mins && !reduce) setTimeout(() => { if(actual===i && !respirando) respirar(); }, 1200);
 }
 function siguienteIndice(dir){
   let j = actual + dir;
@@ -865,6 +952,7 @@ function mover(dir){
     if(respirando || esperando) return;                                   // durante la práctica, el scroll no la interrumpe
     if(dir < 0 && sa.t === 'listo'){ listoAct(); return; }
     if(dir < 0 && sa.primera){ volverHub(); return; }
+    if(dir < 0 && (sa.t === 'escribir' || sa.t === 'mapa' || sa.amplio || sa.amplioF)) return;   // no se vuelve a una práctica que ya terminó
     if(dir > 0 && ['respirar','flotar','espera','listo'].includes(sa.t)) return;   // la práctica empieza con su botón; el final se cierra con Listo
   }
   if(dir>0 && S[actual] && S[actual].t==='retrato' && siguienteParte()){ bloquear(500); return; }
@@ -927,6 +1015,7 @@ addEventListener('touchend', e => {
 addEventListener('keydown', e => {
   const campo = !!(e.target.matches && e.target.matches('input,textarea'));
   if(e.key==='Escape' && respirando){ if(S[actual].ap !== undefined) cortarPractica(); else terminarRespiro(); return; }
+  if(e.target.closest && e.target.closest('.mapa-flotar')) return;
   if(campo && e.target.dataset.flota !== undefined){ if(e.key==='Enter'){ e.preventDefault(); soltarPensamiento(e.target); } return; }
   if(campo && e.target.dataset.lista !== undefined){ if(e.key==='Enter'){ e.preventDefault(); agregarItem(e.target); } return; }
   if(campo && e.target.dataset.nueva !== undefined){ if(e.key==='Enter'){ e.preventDefault(); agregarPropia(e.target); } return; }
@@ -976,6 +1065,9 @@ document.addEventListener('click', e => {
     if(a==='seguir'){ if(s.t==='nombre') guardarNombre(); mover(1); }
     if(a==='saltar'){ R[s.id+'_saltada'] = true; guardar(); mover(1); }
     if(a==='respirar'){ if(s.ap !== undefined) practicaRespirar(+acc.dataset.min || 1); else respirar(); }
+    if(a==='tipoResp'){ R.pausar_tipo = acc.dataset.tipo; guardar(); marcarEleccion(acc); demoRespiro(R.pausar_tipo); }
+    if(a==='minFlotar'){ R.flotar_min = +acc.dataset.min; guardar(); marcarEleccion(acc); }
+    if(a==='minResp'){ R.pausar_min = +acc.dataset.min; guardar(); marcarEleccion(acc); }
     if(a==='entrarAp') entrarAp(+acc.dataset.k);
     if(a==='entrarAct') entrarAct(acc.dataset.act);
     if(a==='salirAp'){ const j = S.findIndex(x => x.t==='espacio'); ir(j, -1); bloquear(600); }
@@ -1079,7 +1171,7 @@ let turnoResp = 0;
 // los patrones: [lo que dice MIA, tamaño de MIA al final de la fase, segundos]
 const PATRONES = {
   cuadrada: [['Toma aire por la nariz',1.34,4],['Sostén el aire',1.34,4],['Suelta el aire por la boca',.74,4],['Quédate así, sin aire',.74,4]],   // MIA crece, se queda, se achica, se queda
-  ciclico:  [['Toma aire por la nariz',1.2,2],['Un poco más de aire',1.36,1],['Suéltalo todo, lento, por la boca',.74,6]],                     // suspiro cíclico: dos inhalaciones y una exhalación larga
+  ciclico:  [['Toma aire por la nariz',1.2,2],['Un poco más de aire',1.36,1],['Sostén el aire',1.36,2],['Suéltalo todo, lento, por la boca',.74,6]],                     // suspiro cíclico: dos inhalaciones y una exhalación larga
 };
 // La respiración del relato: empieza sola, 4 vueltas de respiración cuadrada (≈ 1 minuto)
 async function respirar(){
@@ -1115,8 +1207,38 @@ function terminarRespiro(silencio){
    LOS APARTADOS: entrar, cada actividad por separado, y volver
    ========================================================= */
 const camino = document.querySelector('.camino');
+// las actividades se marcan con mini MIA de puntos que giran despacio (la sugerida respira)
+let paletaAct = null, miniLoop = 0;
+function pintarMinis(){
+  const cs = [...escena.querySelectorAll('.scr:not(.sale) canvas.act-p')];
+  if(!cs.length){ miniLoop = 0; return; }
+  const dpr = Math.min(2, devicePixelRatio || 1), t = performance.now()/1000;
+  const pal = paletaAct || PAL[4];
+  cs.forEach((c, i) => {
+    const sz = c.clientWidth || 30;
+    if(c.width !== Math.round(sz*dpr)){ c.width = Math.round(sz*dpr); c.height = Math.round(sz*dpr); c._p = esferaPuntos(170 + i*7); }
+    const x = c.getContext('2d'), b = c.closest('.act'), on = b && (b.classList.contains('on') || b.classList.contains('hecha'));
+    const hov = b && b.matches(':hover,:focus-visible'), sug = b && b.classList.contains('sug');
+    c._h = mix(c._h || 0, hov ? 1 : 0, .15);
+    const rad = sz*dpr*(.34 + (on ? .05 : 0) + c._h*.07 + (sug ? Math.sin(t*1.6)*.025 : 0));
+    x.clearRect(0, 0, c.width, c.height);
+    const ang = t*.5 + i, ca = Math.cos(ang), sa = Math.sin(ang);
+    for(let k = 0; k < c._p.length; k++){
+      const [px, py, pz] = c._p[k], X = px*ca + pz*sa, Z = -px*sa + pz*ca;
+      const d = (Z + 1)/2, col = pal[2 + Math.floor(k/c._p.length*(pal.length - 2))] || pal[pal.length - 1];
+      x.globalAlpha = (on ? .5 : .32) + d*.6;
+      x.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`;
+      const r = (on ? 1.35 : 1.15)*dpr*(.65 + d*.55);
+      x.fillRect(c.width/2 + X*rad - r/2, c.height/2 + py*rad - r/2, r, r);
+    }
+  });
+  miniLoop = requestAnimationFrame(pintarMinis);
+}
+function esferaPuntos(n){ const p = [], g = Math.PI*(3 - Math.sqrt(5)); for(let k = 0; k < n; k++){ const y = 1 - (k/(n - 1))*2, r = Math.sqrt(1 - y*y), a = k*g; p.push([Math.cos(a)*r, y, Math.sin(a)*r]); } return p; }
+function arrancarMinis(){ if(!miniLoop) miniLoop = requestAnimationFrame(pintarMinis); }
 // a la izquierda, dentro de una actividad: el apartado, la actividad y sus pasos
 function marcarCamino(s){
+  if(s.ap !== undefined){ paletaAct = PAL[AP_PAL[s.ap]]; setTimeout(arrancarMinis, 80); setTimeout(ajustarAlto, 120); }
   const en = s.ap !== undefined && !!s.act && !movil;
   camino.classList.toggle('visible', en);
   if(!en) return;
@@ -1125,6 +1247,13 @@ function marcarCamino(s){
     + pasos.map(x => `<span class="paso${x === s ? ' on' : ''}${pasos.indexOf(x) < pasos.indexOf(s) ? ' hecho' : ''}">${esc(x.paso)}</span>`).join('');
 }
 camino.addEventListener('click', e => { if(e.target.closest('[data-hub]')) volverHub(); });
+// si el texto de una pantalla de apartado no cabe, se compacta para que entre sin bajar
+function ajustarAlto(){
+  const sc = escena.querySelector('.scr:not(.sale)'); if(!sc || movil) return;
+  if(sc.scrollHeight > sc.clientHeight + 2) sc.classList.add('compacta');
+  if(sc.scrollHeight > sc.clientHeight + 2) sc.classList.add('muy-compacta');
+  setTimeout(medirTexto, 60);
+}
 function entrarAp(k){
   apAbierto = k; actAbierta = null; apHechas = new Set(); planetaSel = -1;
   const j = S.findIndex(x => x.ap === k && x.t === 'apEntrada');
@@ -1132,7 +1261,7 @@ function entrarAp(k){
 }
 function entrarAct(id){
   if(respirando) terminarRespiro(true);
-  actAbierta = id; resultado[id] = null;
+  actAbierta = id; resultado[id] = null; if(id === 'respirar') delete R.pausar_nota; if(id === 'flotar') flotarNotas = [];
   const fin = S.find(x => x.ap === apAbierto && x.act === id && x.t === 'listo'); if(fin) delete R[svId(fin)];
   const j = S.findIndex(x => x.ap === apAbierto && x.act === id && x.primera);
   if(j >= 0){ ir(j, 1); bloquear(600); }
@@ -1148,7 +1277,8 @@ function listoAct(){
   const s = S[actual];
   if(s && s.t === 'listo'){
     const r = resultado[s.act] || {};
-    R.registro = (Array.isArray(R.registro) ? R.registro : []).concat({f:new Date().toISOString(), ap:AP_ID[s.ap], act:s.act, sirvio:R[svId(s)] || '', cortada:!!r.cortado});
+    const extra = s.act === 'respirar' ? {tipo:R.pausar_tipo, min:R.pausar_min, nota:(R.pausar_nota || '').trim()} : s.act === 'flotar' ? {min:R.flotar_min, mapa:(R.flotar_mapa || []).map(n => ({t:n.t, orbita:['adentro','al medio','afuera'][n.o]}))} : {};
+    R.registro = (Array.isArray(R.registro) ? R.registro : []).concat({f:new Date().toISOString(), ap:AP_ID[s.ap], act:s.act, sirvio:R[svId(s)] || '', cortada:!!r.cortado, ...extra});
     if(!r.cortado) apHechas.add(s.act);
     guardar();
   }
@@ -1171,6 +1301,22 @@ function cambiarGuia(el, txt){   // el texto cambia con un fundido suave
   if(reduce){ el.textContent = txt; return; }
   el.classList.add('cambia');
   setTimeout(() => { el.textContent = txt; el.classList.remove('cambia'); }, 280);
+}
+// en Respirar, MIA exagera el movimiento: se expande hasta ocupar gran parte de la pantalla y se recoge al soltar
+const PATRONES_AMPLIO = {
+  cuadrada: [['Toma aire por la nariz',1.75,4],['Sostén el aire',1.75,4],['Suelta el aire por la boca',.5,4],['Quédate así, sin aire',.5,4]],
+  ciclico:  [['Toma aire por la nariz',1.4,2],['Un poco más de aire',1.75,1],['Sostén el aire',1.75,2],['Suéltalo todo, lento, por la boca',.5,6]],
+};
+function marcarEleccion(b){
+  b.closest('[role=radiogroup]').querySelectorAll('[role=radio]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); });
+}
+let demoT = 0;
+function demoRespiro(tipo){   // al elegir, MIA muestra una vez cómo se mueve esa respiración
+  const mio = ++demoT, f = PATRONES_AMPLIO[tipo];
+  const pasos = tipo === 'ciclico' ? [[1.25,700],[1.4,400],[1.4,500],[1,1300]] : [[1.3,900],[1.3,500],[1,900]];
+  let t = 0;
+  pasos.forEach(([v, ms]) => { setTimeout(() => { if(mio === demoT && !respirando) respiroA(v, ms); }, t); t += ms; });
+  setTimeout(() => { if(mio === demoT && !respirando) respiro.activa = false; }, t + 50);
 }
 function respiroA(tam, ms){ respiro.desde = respiro.valor; respiro.hasta = tam; respiro.inicio = performance.now(); respiro.dur = ms; respiro.activa = true; }
 function zonaPractica(scr, extra){
@@ -1216,7 +1362,9 @@ async function practicaRespirar(min){
   const mio = ++turnoResp; respirando = true; practica.pausada = false; actualizarEstado();
   const scr = escena.querySelector('.scr:not(.sale)'), s = S[actual];
   const z = zonaPractica(scr), g = z.querySelector('.guia'), cu = z.querySelector('.cuenta');
-  const fases = PATRONES[s.patron], vuelta = fases.reduce((t, f) => t + f[2], 0);
+  const tipo = s.amplio ? (R.pausar_tipo || 'cuadrada') : s.patron;
+  const fases = s.amplio ? PATRONES_AMPLIO[tipo] : PATRONES[tipo], vuelta = fases.reduce((t, f) => t + f[2], 0);
+  if(s.amplio) z.insertAdjacentHTML('afterbegin', `<p class="meta-p">${esc(RESPIRACIONES[tipo].n)}</p>`);
   const vueltas = Math.max(1, Math.round(min*60/vuelta)), total = vueltas*vuelta;
   progreso(z, 0, total, `${vueltas} vueltas`, mmss(total));
   if(!await llegar(g, cu, mio, 'Acomódate y suelta los hombros.')) return;
@@ -1231,40 +1379,163 @@ async function practicaRespirar(min){
   }
   progreso(z, total, total, '', '');
   if(!await cerrar(g, cu, mio, 'Vuelve a respirar a tu ritmo.')) return;
-  resultado[s.act] = {txt:`Respiraste ${min} minuto${min > 1 ? 's' : ''}.`};
+  resultado[s.act] = {txt:`Respiraste ${min} minuto${min > 1 ? 's' : ''}${s.amplio ? ' con ' + RESPIRACIONES[tipo].art : ''}.`};
   finPractica();
 }
 // Dejar flotar: una meditación con tiempo; lo que escribes se va flotando y no se guarda
-let flotadas = 0;
-const GUIAS_FLOTAR = ['Respira lento. Nota lo que aparece.', 'No tienes que resolverlo. Solo míralo pasar.', 'Si te distraes, vuelve a la respiración. Eso también es meditar.', 'Lo que escribes no se guarda. Se va.', 'Afloja los hombros y la mandíbula.', 'Cada pensamiento es como una nube: llega y se va.'];
+// Dejar flotar: escribes y MIA lo absorbe; al final se desarma en un mapa de órbitas con lo que soltaste
+let flotarNotas = [];
+const GUIAS_FLOTAR = ['Respira lento. Nota lo que aparece.', 'No tienes que resolverlo. Solo déjalo salir.', 'Si te distraes, vuelve a la respiración. Eso también es meditar.', 'Un pensamiento a la vez. MIA lo guarda por ti.', 'Afloja los hombros y la mandíbula.', 'Lo que pesa también se puede soltar.'];
 async function flotar(min){
   const mio = ++turnoResp; respirando = true; practica.pausada = false; actualizarEstado();
   const scr = escena.querySelector('.scr:not(.sale)'), s = S[actual];
-  const z = zonaPractica(scr, `<input class="campo" data-flota="1" maxlength="90" aria-label="Escribe lo que te da vueltas y presiona Enter" placeholder="escribe lo que da vueltas y presiona Enter">`);
+  const z = zonaPractica(scr, `<input class="campo" data-flota="1" maxlength="90" aria-label="Escribe lo que te da vueltas y presiona Enter" placeholder="escribe y presiona Enter">`);
   const g = z.querySelector('.guia'), cu = z.querySelector('.cuenta'), inp = z.querySelector('input');
-  const total = min*60; flotadas = 0;
+  const total = min*60;
   progreso(z, 0, total, '', mmss(total));
   if(!await llegar(g, cu, mio, 'Acomódate. Si quieres, baja un poco la mirada.')) return;
   if(!movil) inp.focus({preventScroll:true});
   for(let hecho = 0; hecho < total; hecho++){
     if(hecho % 5 === 0) respiroA((hecho/5) % 2 ? .86 : 1.22, 5000);   // 5 segundos adentro, 5 afuera
     if(hecho % 30 === 0) cambiarGuia(g, GUIAS_FLOTAR[(hecho/30) % GUIAS_FLOTAR.length]);
-    progreso(z, hecho, total, flotadas ? `dejaste ir ${flotadas}` : '', `quedan ${mmss(total - hecho)}`);
+    progreso(z, hecho, total, flotarNotas.length ? `soltaste ${flotarNotas.length}` : '', `quedan ${mmss(total - hecho)}`);
     if(!await esperarP(1000, mio)) return;
   }
   progreso(z, total, total, '', '');
   if(!await cerrar(g, cu, mio, 'Vuelve despacio. Mueve un poco las manos.')) return;
-  resultado[s.act] = {txt: flotadas ? `Dejaste ir ${flotadas} ${flotadas === 1 ? 'cosa' : 'cosas'}.` : 'Te quedaste un rato con lo que había. Eso ya es soltar.'};
+  resultado[s.act] = {txt: flotarNotas.length ? `Soltaste ${flotarNotas.length} ${flotarNotas.length === 1 ? 'cosa' : 'cosas'}.` : 'Te quedaste un rato con lo que había. Eso ya es soltar.'};
   finPractica();
 }
+// lo que escribes se vuelve puntos que viajan al centro de MIA, como si lo absorbiera
 function soltarPensamiento(inp){
   const txt = inp.value.trim(); if(!txt) return;
-  const r = inp.getBoundingClientRect(), p = document.createElement('span');
-  p.className = 'pensamiento'; p.textContent = txt; p.setAttribute('aria-hidden', 'true');
-  p.style.left = r.left + 'px'; p.style.top = (r.top - 6) + 'px'; p.style.setProperty('--dx', (200 + Math.random()*220) + 'px');
-  document.body.appendChild(p); setTimeout(() => p.remove(), 7300);
-  inp.value = ''; flotadas++; pulso = .6;
+  flotarNotas.push(txt); inp.value = '';
+  const r = inp.getBoundingClientRect(), cont = document.createElement('span');
+  cont.className = 'pensamiento'; cont.setAttribute('aria-hidden', 'true');
+  cont.style.left = (r.left + 2) + 'px'; cont.style.top = (r.top + 4) + 'px';
+  cont.innerHTML = [...txt].map(ch => `<span>${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`).join('');
+  document.body.appendChild(cont);
+  const pal = paletaAct || PAL[AP_PAL[4]], letras = [...cont.children];
+  if(reduce){ cont.animate([{opacity:1}, {opacity:0}], {duration:900, fill:'forwards'}); setTimeout(() => cont.remove(), 950); pulso = .6; return; }
+  letras.forEach((el, k) => {
+    const b = el.getBoundingClientRect(), dx = miaPos.x - (b.left + b.width/2), dy = miaPos.y - (b.top + b.height/2);
+    const c = pal[(k*3) % pal.length], col = `rgb(${c[0]},${c[1]},${c[2]})`;
+    const cx = dx*.45 + (Math.random() - .5)*120, cy = dy*.45 + (Math.random() - .5)*120 - 40;
+    el.animate([
+      {transform:'translate(0,0) scale(1)', opacity:1, color:'var(--ink)', filter:'blur(0)'},
+      {transform:`translate(${cx}px,${cy}px) scale(.55)`, opacity:.9, color:col, filter:'blur(.4px)', offset:.45},
+      {transform:`translate(${dx}px,${dy}px) scale(.12)`, opacity:0, color:col, filter:'blur(1.5px)'}
+    ], {duration:1300 + Math.random()*500, delay:k*18, easing:'cubic-bezier(.45,0,.6,1)', fill:'forwards'});
+  });
+  setTimeout(() => { pulso = .9; }, 1200);
+  setTimeout(() => cont.remove(), 2400 + letras.length*18);
 }
+
+/* ---- El mapa de Dejar flotar: órbitas como el referente; afuera lo inmediato, adentro lo que merece más atención ---- */
+const ORBITAS = [.34, .63, .92];   // radio de cada órbita (adentro, al medio, afuera), en proporción al mapa
+let mapaEl = null;
+function quitarMapa(){
+  if(!mapaEl) return;
+  const m = mapaEl; mapaEl = null;
+  m.classList.add('sale'); setTimeout(() => m.remove(), 600);
+}
+function geometriaMapa(){
+  const W = innerWidth, H = innerHeight;
+  if(movil){ const D = Math.min(W*.92, H*.5); return {cx:W/2, cy:H - D/2 - 70, D}; }
+  const izq = limiteTexto ? limiteTexto.right + 60 : W*.4;
+  const D = Math.min(H*.84, (W - izq - 40));
+  return {cx:izq + (W - izq - 40)/2, cy:H/2, D};
+}
+function armarMapa(){
+  quitarMapa();
+  if(!flotarNotas.length) return;
+  // MIA se agita y se desarma: lo que absorbió vuelve a salir, ordenado en órbitas
+  agita = 1; setTimeout(() => { agita = 0; respiroA(2.4, 1300); apagadoVel = .07; apagado = 1; }, 900);
+  // la primera vez, todas las notas parten al medio, repartidas en la órbita
+  const viejas = Array.isArray(R.flotar_mapa) ? R.flotar_mapa : [];
+  R.flotar_mapa = flotarNotas.map((t, k) => viejas.find(v => v.t === t && v.nuevo === sesionMapa) || {t, o:1, a:-Math.PI/2 + k*2*Math.PI/flotarNotas.length, nuevo:sesionMapa});
+  guardar();
+  const m = document.createElement('div'); m.className = 'mapa-flotar'; m.setAttribute('role', 'group'); m.setAttribute('aria-label', 'Mapa de lo que soltaste');
+  document.body.appendChild(m); mapaEl = m;
+  dibujarMapa(true);
+}
+const sesionMapa = Date.now();
+function dibujarMapa(entrada){
+  const m = mapaEl; if(!m) return;
+  const {cx, cy, D} = geometriaMapa(), R2 = D/2;
+  const pal = (PAL[AP_PAL[4]] || []).map(c => `rgb(${c[0]},${c[1]},${c[2]})`);
+  m.style.left = (cx - R2) + 'px'; m.style.top = (cy - R2) + 'px'; m.style.width = D + 'px'; m.style.height = D + 'px';
+  // la estructura: órbitas, meridianos y paralelos finos, con puntos sueltos sobre las líneas
+  let svg = `<svg viewBox="${-R2} ${-R2} ${D} ${D}" aria-hidden="true">`;
+  for(const f of [.42, .78]) svg += `<ellipse class="trazo" pathLength="1" cx="0" cy="0" rx="${R2*ORBITAS[2]*f}" ry="${R2*ORBITAS[2]}"/>`;
+  for(const f of [.32, .62]) svg += `<ellipse class="trazo" pathLength="1" cx="0" cy="0" rx="${R2*ORBITAS[2]}" ry="${R2*ORBITAS[2]*f}"/>`;
+  svg += `<line class="trazo" pathLength="1" x1="0" y1="${-R2*ORBITAS[2]}" x2="0" y2="${R2*ORBITAS[2]}"/><line class="trazo" pathLength="1" x1="${-R2*ORBITAS[2]}" y1="0" x2="${R2*ORBITAS[2]}" y2="0"/>`;
+  ORBITAS.forEach((o, k) => { svg += `<circle class="orbita o${k}" pathLength="1" cx="0" cy="0" r="${R2*o}"/>`; });
+  let semilla = 7; const azar = () => (semilla = (semilla*9301 + 49297) % 233280) / 233280;
+  for(let k = 0; k < 46; k++){
+    const o = ORBITAS[Math.floor(azar()*3)], a = azar()*Math.PI*2, rr = R2*o;
+    svg += `<circle class="motita" cx="${(Math.cos(a)*rr).toFixed(1)}" cy="${(Math.sin(a)*rr).toFixed(1)}" r="${(1 + azar()*2.4).toFixed(1)}" fill="${pal[k % pal.length] || '#999'}" style="--d:${(400 + k*22)}ms"/>`;
+  }
+  svg += `<circle class="centro" cx="0" cy="0" r="5"/><circle class="centro-a" cx="0" cy="0" r="12"/></svg>`;
+  svg += `<span class="et et-a" style="top:${R2 - R2*ORBITAS[0] - 22}px">más atención</span><span class="et et-c" style="top:${R2 - R2*ORBITAS[2] - 22}px">inmediato</span>`;
+  m.innerHTML = svg;
+  if(entrada) m.classList.add('nace');
+  R.flotar_mapa.forEach((n, k) => {
+    const el = document.createElement('button'); el.type = 'button'; el.className = 'nota o' + n.o;
+    el.innerHTML = `<i></i><span>${esc(corto(n.t, 34))}</span>`; el.title = n.t;
+    el.setAttribute('aria-label', `${n.t}. Está ${['adentro','al medio','afuera'][n.o]}. Usa las flechas para cambiarla de órbita.`);
+    el.style.setProperty('--c', pal[(n.o*2 + 3) % pal.length] || '#777');
+    m.appendChild(el);
+    ponerNota(el, n, R2, entrada ? k : -1);
+    moverNota(el, n, R2);
+  });
+}
+function ponerNota(el, n, R2, orden){
+  const rr = R2*ORBITAS[n.o], x = R2 + Math.cos(n.a)*rr, y = R2 + Math.sin(n.a)*rr;
+  el.classList.toggle('izq', Math.cos(n.a) < -.25);
+  el.className = el.className.replace(/\bo\d\b/, 'o' + n.o);
+  if(orden >= 0){   // nacen en el centro y salen a su órbita
+    el.style.left = R2 + 'px'; el.style.top = R2 + 'px'; el.style.opacity = 0;
+    setTimeout(() => { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.opacity = 1; }, 1500 + orden*140);
+  } else { el.style.left = x + 'px'; el.style.top = y + 'px'; }
+}
+// arrastrar una nota: al soltarla, cae en la órbita más cercana
+// las notas no se tapan: si la etiqueta choca con otra, la nota se corre un poco por su órbita
+function cajaNota(m, R2){
+  const rr = R2*ORBITAS[m.o], x = Math.cos(m.a)*rr, y = Math.sin(m.a)*rr, w = 30 + Math.min(34, m.t.length)*7.4;
+  return Math.cos(m.a) < -.25 ? {l:x - w, r:x + 6, t:y - 11, b:y + 11} : {l:x - 6, r:x + w, t:y - 11, b:y + 11};
+}
+function separarNota(n, R2){
+  R2 = R2 || (mapaEl ? mapaEl.clientWidth/2 : 300);
+  const choca = () => R.flotar_mapa.some(m => { if(m === n) return false; const a = cajaNota(n, R2), b = cajaNota(m, R2); return a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t; });
+  const a0 = n.a;
+  for(let k = 1; k <= 40 && choca(); k++) n.a = a0 + (k % 2 ? 1 : -1)*Math.ceil(k/2)*.09;   // prueba a un lado y al otro, cada vez un poco más lejos
+}
+function moverNota(el, n, R2){
+  el.addEventListener('pointerdown', e => {
+    e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('arrastra');
+    const caja = mapaEl.getBoundingClientRect();
+    const mov = ev => { el.style.left = (ev.clientX - caja.left) + 'px'; el.style.top = (ev.clientY - caja.top) + 'px'; };
+    const fin = ev => {
+      el.removeEventListener('pointermove', mov); el.removeEventListener('pointerup', fin); el.removeEventListener('pointercancel', fin);
+      el.classList.remove('arrastra');
+      const dx = ev.clientX - caja.left - R2, dy = ev.clientY - caja.top - R2, d = Math.hypot(dx, dy)/R2;
+      n.o = ORBITAS.reduce((best, o, k) => Math.abs(o - d) < Math.abs(ORBITAS[best] - d) ? k : best, 0);
+      n.a = Math.atan2(dy, dx); separarNota(n, R2); guardar(); pulso = .4;
+      ponerNota(el, n, R2, -1);
+      el.setAttribute('aria-label', `${n.t}. Está ${['adentro','al medio','afuera'][n.o]}. Usa las flechas para cambiarla de órbita.`);
+    };
+    el.addEventListener('pointermove', mov); el.addEventListener('pointerup', fin); el.addEventListener('pointercancel', fin);
+  });
+  el.addEventListener('keydown', e => {   // con teclado: flechas arriba y abajo cambian de órbita
+    if(e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault(); e.stopPropagation();
+    n.o = clamp(n.o + (e.key === 'ArrowUp' ? 1 : -1), 0, 2); separarNota(n, R2); guardar(); ponerNota(el, n, R2, -1);
+    el.setAttribute('aria-label', `${n.t}. Está ${['adentro','al medio','afuera'][n.o]}.`);
+  });
+}
+addEventListener('resize', () => { if(mapaEl) setTimeout(() => dibujarMapa(false), 200); });
+
 // Algo verde y Dejarlo reposar: MIA se aleja y se apaga un poco mientras no estás
 function meVoy(){
   const s = S[actual], scr = escena.querySelector('.scr:not(.sale)'); if(!scr) return;
@@ -1307,7 +1578,7 @@ let W=0, H=0, N=0, P=null, POS=null, movil = innerWidth < 760, pulso = 0;
 let toque = 0, blurPuesto = 0;   // toque: 0 = cursor lejos, 1 = cursor encima del avatar
 const respiro = {activa:false, pausa:false, desde:1, hasta:1, inicio:0, dur:1, valor:1, fase:0, calma:0};
 const caja = {activa:false, alfa:0, lado:0, inicio:0};
-let apagado = 0, apagadoV = 0;   // MIA se apaga un poco cuando te vas a hacer una pausa afuera
+let apagado = 0, apagadoV = 0, apagadoVel = .03, agita = 0, agitaV = 0;   // MIA se apaga un poco cuando te vas a hacer una pausa afuera
 // El cuadrado de la respiración: cada lado es un tiempo de 4 segundos y un punto lo recorre
 function dibujarCaja(cx, cy, Rb){
   const L = Rb*3.7, h = L/2, gap = Math.max(10, L*.04), x0 = cx-h, y0 = cy-h, x1 = cx+h, y1 = cy+h;
@@ -1429,6 +1700,7 @@ const ESC_PC = {
   // MIA siempre grande: ocupa buena parte de la mitad derecha (nunca chiquita en una esquina)
   inicio:     {x:.69, y:.5,  s:1.55,d:0},   // la bienvenida: grande y presente
   respirar:   {x:.68, y:.5,  s:1.0, d:0},   // la pausa: centrada, con espacio para crecer al inhalar
+  respirarAmplio: {x:.64, y:.5, s:1.0, d:0},   // Respirar en Pausar: MIA se expande hasta llenar la derecha
   centro:     {x:.71, y:.52, s:1.15,d:0},
   centroAlto: {x:.71, y:.47, s:1.25,d:0},
   grande:     {x:.73, y:.52, s:1.5, d:0},
@@ -1450,6 +1722,7 @@ const ESC_CEL = {
   centro:     {x:.5,  y:.31, s:.7,  d:0},
   inicio:     {x:.5,  y:.32, s:.95, d:0},
   respirar:   {x:.5,  y:.3,  s:.72, d:0},
+  respirarAmplio: {x:.5, y:.36, s:.62, d:0},
   centroAlto: {x:.5,  y:.29, s:.78, d:0},
   grande:     {x:.5,  y:.32, s:.95, d:0},
   zoomIzq:    {x:.06, y:.28, s:1.55,d:0},
@@ -1491,6 +1764,7 @@ function objetivoAvatar(s){
   if(t==='capitulo') e = 'dentro';   // todos los capítulos: acercamiento dentro de la esfera
   else if(t==='emocion') e = 'anillo';
   else if(t==='respirar') e = 'respirar';   // la pausa: MIA al centro, para respirar con ella
+  if(s.amplio) e = 'respirarAmplio';
   else if(t==='flotar') e = 'respirar';   // la meditación: MIA al centro
   else if(s.ap !== undefined) e = s.esc || 'grande';
   else if(t==='retrato') e = 'grande';   // el retrato: MIA grande, acompañándote
@@ -1690,7 +1964,7 @@ function cuadro(ms){
   else respiro.valor = mix(respiro.valor, 1, .05);
   // mientras respiras, MIA se aquieta: casi no flota ni gira, para que el ritmo se vea claro
   respiro.calma = mix(respiro.calma, respiro.activa ? 1 : 0, .03);
-  apagadoV = mix(apagadoV, apagado, .02);
+  apagadoV = mix(apagadoV, apagado, apagadoVel); agitaV = mix(agitaV, agita, .12);
 
   const enOrbita = !!(S[actual] && S[actual].t==='espacio');
   if(enOrbita && !OK) armarOrbita();
@@ -1712,6 +1986,7 @@ function cuadro(ms){
   giroVel *= .965; giroAc += giroVel - respiro.calma*.0011;   // al respirar, gira más lento
   const rapidez = Math.hypot(vel.x*W, vel.y*H) + Math.abs(vel.s)*R0;
   if(cursor.on && !reduce){ cx += (cursor.x-cx)*.03; cy += (cursor.y-cy)*.03; }
+  if(agitaV > .01){ cx += (Math.random() - .5)*agitaV*18; cy += (Math.random() - .5)*agitaV*18; }   // MIA se agita antes de desarmarse
   miaPos.x = cx; miaPos.y = cy; miaPos.r = R0;
   // ¿El cursor está encima de MIA? Se suaviza para que el cambio sea lento y líquido
   const encima = cursor.on && !reduce && est.d < .3 && orbOn < .05 && Math.hypot(cursor.x-cx, cursor.y-cy) < R0*1.2;

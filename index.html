@@ -40,6 +40,51 @@ body.sin-cabecera.ver-cabecera .cabecera,body.sin-cabecera .cabecera:focus-withi
 :root{--izq:clamp(16px,2.2vw,34px);--arriba:clamp(20px,3.4vw,52px);--bajo-logo:calc(var(--arriba) + clamp(40px,5vw,76px)*.73 + clamp(30px,3.6vw,56px))}
 .capitulos{position:fixed;left:var(--izq);bottom:calc(clamp(14px,1.6vw,24px) + clamp(56px,5vw,72px));z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font:400 clamp(12.5px,1vw,15px)/1.25 var(--titulo);opacity:0;pointer-events:none;transition:opacity .6s ease}
 .capitulos.visible{opacity:1;pointer-events:auto}
+/* dentro de una actividad: el apartado (para volver), la actividad y sus pasos */
+.camino span{display:block;color:#9a9a9a;text-shadow:0 0 4px #fff,0 0 10px #fff}
+.camino .camino-act{color:var(--ink);margin:8px 0 3px}
+.camino .paso{position:relative;padding-left:14px;transition:color .4s}
+.camino .paso::before{content:'';position:absolute;left:1px;top:.5em;width:5px;height:5px;border-radius:50%;border:1px solid #bdbdbd;box-sizing:border-box;transition:background .4s,border-color .4s}
+.camino .paso.hecho::before{background:#bdbdbd}
+.camino .paso.on{color:var(--ink)}
+.camino .paso.on::before{background:var(--ink);border-color:var(--ink)}
+/* la entrada del apartado: sus actividades */
+.acts{display:flex;flex-direction:column;margin:6px 0 20px;max-width:34em}
+.act{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:22px 1fr;column-gap:10px;padding:11px 0;opacity:0;transform:translateY(8px);animation:actEntra .7s cubic-bezier(.3,.7,.3,1) forwards;animation-delay:calc(var(--i)*90ms + 250ms)}
+.act > span:not(.act-p){grid-column:2}
+.act-p{grid-row:1 / span 4;width:12px;height:12px;margin-top:.62em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0,var(--c) 75%);transition:transform .45s cubic-bezier(.3,.7,.3,1),box-shadow .45s}
+.act:hover .act-p,.act:focus-visible .act-p{transform:scale(1.6)}
+.act.sug .act-p{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.act-n{font:400 clamp(19px,1.6vw,25px)/1.25 var(--voz);color:var(--ink);transition:letter-spacing .45s}
+.act:hover .act-n,.act:focus-visible .act-n{letter-spacing:.01em}
+.act-d{font:400 clamp(15px,1.15vw,18px)/1.4 var(--f);color:#6f6f6f}
+.act-t{color:var(--gris);font-family:var(--titulo);font-size:.82em;margin-left:6px}
+.act-s{font:400 clamp(14px,1.05vw,16px)/1.4 var(--f);color:var(--ink);margin-top:3px}
+.act-h{font:400 12px/1.4 var(--titulo);color:var(--gris);margin-top:2px}
+.act.hecha .act-p{background:var(--c)}
+.act:focus-visible{outline:1px solid var(--claro);outline-offset:4px}
+@keyframes actEntra{to{opacity:1;transform:none}}
+@media (max-height:820px),(max-width:759px){.acts{margin:2px 0 12px}.act{padding:6px 0}.act-n{font-size:clamp(17px,1.45vw,21px)}.act-d,.act-s{font-size:14px;line-height:1.3}}
+/* la práctica guiada */
+.scr.practicando > .q,.scr.practicando > .sub{display:none}
+.practica{animation:actEntra .9s ease forwards;opacity:0;transform:translateY(8px)}
+.guia{display:inline-block;transition:opacity .28s ease,filter .28s ease,transform .28s ease}
+.guia.cambia{opacity:0;filter:blur(5px);transform:translateY(5px)}
+.practica .cuenta{display:inline-block;min-width:1.2em}
+.progreso{height:1px;background:var(--linea);width:min(100%,22em);margin:26px 0 9px;overflow:hidden}
+.progreso i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s linear}
+.restan{display:flex;justify-content:space-between;width:min(100%,22em);font:400 clamp(12.5px,1vw,14px)/1 var(--titulo);color:var(--gris);margin:0 0 20px}
+.practica.en-pausa .guia-q,.practica.en-pausa .progreso{opacity:.35;transition:opacity .5s}
+.practica .campo{margin-top:18px}
+/* el final de cada actividad */
+.sirvio{margin:22px 0 6px}
+.sirvio .pista{font:400 clamp(12.5px,1vw,14px)/1 var(--titulo);color:var(--gris);margin:0 0 6px}
+.sirvio .ops{display:flex;flex-wrap:wrap;gap:0 26px}
+.link.fuerte{font-size:1.12em}
+.flota-t{display:none}
+.pensamiento{position:fixed;z-index:4;pointer-events:none;font:400 clamp(18px,1.5vw,23px)/1.3 var(--f);color:var(--ink);white-space:nowrap;animation:flotaIda 7s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes flotaIda{0%{opacity:1;transform:translate(0,0);filter:blur(0);letter-spacing:0}100%{opacity:0;transform:translate(var(--dx),-260px);filter:blur(5px);letter-spacing:.25em}}
+@media (prefers-reduced-motion:reduce){.pensamiento{animation:flotaSuave 2.5s ease forwards}@keyframes flotaSuave{to{opacity:0}}.act,.practica{animation:none;opacity:1;transform:none}}
 .capitulos button{all:unset;cursor:pointer;color:#9a9a9a;transform-origin:left center;transition:transform .35s ease,color .3s;text-shadow:0 0 4px #fff,0 0 10px #fff}
 .capitulos button:hover,.capitulos button:focus-visible{color:var(--ink)}
 .capitulos button.on{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
@@ -63,7 +108,8 @@ body.sin-cabecera.ver-cabecera .cabecera,body.sin-cabecera .cabecera:focus-withi
 #flecha:focus-visible{outline:1.5px solid var(--acento)}
 
 /* Pantallas */
-.scr{position:fixed;left:var(--izq);width:clamp(360px,44vw,720px);top:50%;transform:translateY(-50%);max-height:72vh;overflow-y:auto;z-index:2;padding:4px 2px 8px;scrollbar-width:thin}
+.scr{position:fixed;left:var(--izq);width:clamp(360px,44vw,720px);top:50%;transform:translateY(-50%);max-height:72vh;overflow-y:auto;z-index:2;padding:4px 2px 8px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
 .scr.cap{overflow:visible}
 @media(min-width:761px){.scr.emo{width:clamp(320px,33vw,540px)}}
 /* Mi órbita (computador): el texto va bajo el título MIA y la órbita ocupa la pantalla */
@@ -208,7 +254,18 @@ textarea.grande{min-height:7em}
   .capitulos{gap:1px;bottom:calc(clamp(14px,1.6vw,24px) + 52px)}
 }
 @media(prefers-reduced-motion:reduce){.op::before{animation:none!important}.scr .w,.scr .aparece,.scr.sale{transition:opacity .3s;filter:none;transform:none}}
-.retrato{font:400 clamp(22px,1.95vw,30px)/1.42 var(--voz);margin:0 0 14px;text-wrap:pretty;text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff}
+.retrato{font:400 clamp(21px,1.75vw,28px)/1.4 var(--voz);margin:0 0 18px;text-wrap:pretty;text-shadow:0 0 3px #fff,0 0 10px #fff,0 0 18px #fff;color:var(--ink);transition:color .8s ease,opacity .7s ease,transform .7s ease}
+/* la lectura aparece por partes: la nueva entra suave y lo ya leído pasa a gris */
+.lectura .retrato.oculta,.lectura .retrato.ida,.lectura-fin.oculta{display:none}
+.lectura .retrato.se-va{opacity:0;transform:translateY(-12px);transition:opacity .6s ease,transform .6s ease}
+.lectura .retrato:not(:first-child){animation:entraParte .8s ease both}
+.lectura .retrato.leida{color:#a3a3a3}
+.lectura-fin{animation:entraParte .8s ease both}
+.sub.hace{color:var(--ink)}
+@keyframes entraParte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sigue{font-size:clamp(13px,1vw,15px);color:var(--gris);margin:6px 0 0;animation:latido 2.4s ease-in-out infinite}
+@keyframes latido{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lectura .retrato,.lectura-fin,.sigue{animation:none}}
 </style>
 </head>
 <body>
@@ -226,6 +283,7 @@ textarea.grande{min-height:7em}
 <div id="anillo"></div>
 <div id="planetas" aria-label="Los apartados de tu espacio"></div>
 <nav class="capitulos" aria-label="Capítulos del relato"></nav>
+<nav class="capitulos camino" aria-label="Dónde estás en el apartado"></nav>
 <div class="mia-peque"><p class="logo-peque" aria-hidden="true">M<span class="i">I</span>A</p><p class="hora-peque"></p></div>
 <main id="escena" aria-live="polite"></main>
 <div class="abajo">
@@ -278,13 +336,13 @@ const EMOCIONES = [
 const corto = (t, n) => { t = String(t || '').trim().replace(/\s+/g, ' ').replace(/[.]+$/, ''); return t.length <= n ? t : t.slice(0, n).replace(/\s+\S*$/, '') + '…'; };
 const minus = t => t ? t[0].toLowerCase() + t.slice(1) : t;
 // Los seis apartados de Tu espacio (se construyen en las próximas etapas)
-const APARTADOS = [
-  ['Empezar', 'Para cuando no arrancas, la página en blanco pesa o lo vas dejando para después.'],
-  ['Idear', 'Para cuando las ideas no llegan o sientes que das vueltas en lo mismo.'],
-  ['Sentir', 'Para cuando algo te pesa y todavía no sabes qué es.'],
-  ['Caer y volver', 'Para cuando algo no salió: un rechazo, una crítica, compararte, querer que todo sea perfecto.'],
-  ['Pausar', 'Para cuando hay agobio, cansancio o un bloqueo fuerte, y el cuerpo pide parar.'],
-  ['Bitácora', 'Para cerrar el día y mirar tu recorrido con el tiempo.'],
+const APARTADOS = [   // [nombre, para cuándo es, qué hace]
+  ['Empezar', 'Para cuando cuesta arrancar o lo vas dejando para después.', 'Te propone entradas pequeñas, de pocos minutos, para cruzar el umbral sin presión.'],
+  ['Idear', 'Para cuando las ideas no llegan o das vueltas en lo mismo.', 'Ejercicios para abrir posibilidades y un tablero para ordenarlas.'],
+  ['Sentir', 'Para cuando algo te pesa y no sabes bien qué es.', 'Te ayuda a ponerle nombre a lo que sientes y a ver cómo se cruza con lo que creas.'],
+  ['Caer y volver', 'Para cuando algo no sale: un rechazo, una crítica, la comparación.', 'Te acompaña a mirar el tropiezo con más amabilidad y a volver al proceso.'],
+  ['Pausar', 'Para cuando hay agobio, cansancio o un bloqueo fuerte.', 'Respiraciones y pausas guiadas para volver al cuerpo antes de seguir.'],
+  ['Bitácora', 'Para cerrar el día.', 'Guarda tu proceso y te muestra, con el tiempo, qué se repite.'],
 ];
 
 const S = [
@@ -337,11 +395,74 @@ const S = [
   {t:'capitulo', cap:5},
   {t:'retrato', cap:5, fin:true, meta:'Tu forma de crear'},
 
+  // ---------- Antes de Tu espacio: MIA cuenta lo que viene (solo la primera vez) ----------
+  {t:'voz', cap:6, si:() => !regreso, q:'Con esto, ya puedo acompañarte mejor.', sub:'No para que crees más, sino para que crear te cueste un poco menos.'},
+  {t:'voz', cap:6, si:() => !regreso, q:'Ahora me voy a dividir en seis.', sub:'Cada parte cuida un momento distinto del proceso: empezar, idear, sentir, caer, pausar y mirar hacia atrás.'},
+  {t:'voz', cap:6, si:() => !regreso, q:'No hay un orden ni una tarea.', sub:'Entra a la que necesites ese día. A veces será una; otras, ninguna, y también está bien.'},
+
   // ---------- Al volver: saludo, y Tu espacio ----------
   {t:'voz', cap:6, saludo:true, si:() => regreso, q:a => `Hola de nuevo${a.nombre ? ', '+a.nombre : ''}.`, sub:'Qué bueno que volviste. Tómate un momento para llegar.'},
   {t:'respiro', cap:6, saludo:true, si:() => regreso, q:'Suelta el aire lento.', sub:'Tu espacio te espera.'},
-  {t:'espacio', cap:6, q:() => 'Este es tu espacio.', sub:() => regreso ? 'Seis lugares para los distintos momentos del proceso. Entra al que necesites hoy.' : 'Seis lugares para los distintos momentos del proceso. Toca uno para conocerlo; vuelve cuando lo necesites.'},
+  {t:'espacio', cap:6, q:() => 'Este es tu espacio.', sub:() => regreso ? 'Seis lugares para los distintos momentos del proceso. Entra al que necesites hoy.' : 'Toca uno para conocerlo. Vuelve cuando lo necesites.'},
 ];
+
+// =========================================================
+// LOS APARTADOS
+// Cada apartado tiene una entrada: MIA explica y muestra sus actividades, en un orden fijo.
+// Cada actividad es un recorrido propio y corto (cómo funciona → la práctica → listo).
+// Al terminar una actividad se vuelve a la entrada: nunca se pasa sola a la siguiente.
+// =========================================================
+const AP_PAL = [1, 2, 3, 5, 4, 7];          // la paleta de MIA dentro de cada apartado
+const AP_ID = ['empezar', 'idear', 'sentir', 'caer', 'pausar', 'bitacora'];
+const AP_LISTOS = new Set([4]);             // los que ya están construidos (por ahora, Pausar)
+let apAbierto = -1, actAbierta = null, apHechas = new Set(), esperando = false;
+const resultado = {};                       // cómo terminó cada actividad en esta visita
+const ACTS = {4: [
+  {id:'suspiro',  n:'Suspiro cíclico',      art:'el suspiro cíclico',      para:'Baja la tensión rápido.',               dura:'1 a 5 min'},
+  {id:'cuadrada', n:'Respiración cuadrada', art:'la respiración cuadrada', para:'Ordena una cabeza acelerada.',          dura:'1 o 3 min'},
+  {id:'flotar',   n:'Dejar flotar',         art:'dejar flotar',            para:'Suelta lo que te da vueltas.',          dura:'3 a 10 min'},
+  {id:'verde',    n:'Algo verde',           art:'algo verde',              para:'Descansa la atención mirando lejos.',   dura:'el rato que quieras'},
+  {id:'reposar',  n:'Dejarlo reposar',      art:'dejarlo reposar',         para:'Deja que la idea llegue sola.',         dura:'el rato que quieras'},
+]};
+const INTENSAS = ['ansiedad','con mucho encima','en alerta','miedo','contra el reloj','mente en mil cosas'];
+// qué actividad sugiere MIA primero, según el relato inicial (el orden de las actividades no cambia)
+function sugeridaPausar(){
+  const c = items('calma'), l = items('llegada'), sen = items('senales'), d = items('donde');
+  const fuerte = l.find(x => INTENSAS.includes(x));
+  if(fuerte) return ['suspiro', `Llegaste con ${fuerte}, y esto es lo más rápido para bajar ese volumen.`];
+  if(sen.includes('el cuerpo se tensa')) return ['suspiro', 'Me contaste que tu cuerpo se tensa cuando necesitas parar.'];
+  if(c.includes('respirar')) return ['suspiro', 'Me contaste que respirar te devuelve la calma.'];
+  if(c.includes('caminar') || c.includes('estar en la naturaleza') || d.includes('afuera, en la naturaleza')) return ['verde', 'Me contaste que afuera, o caminando, vuelves a ti.'];
+  if(c.includes('escribir lo que siento')) return ['flotar', 'Me contaste que escribir lo que sientes te ayuda.'];
+  if(c.includes('descansar') || c.includes('ordenar mi espacio')) return ['reposar', 'Me contaste que ordenar o descansar te devuelve la calma.'];
+  return ['suspiro', 'Es la forma más rápida de bajar la tensión.'];
+}
+const AP_SUGERIDA = {4: sugeridaPausar};
+const sonidoPara = (...ms) => { const p = sonidosLlenos().find(x => ms.includes(x.e)); return p ? p.s.trim() : ''; };
+const ACT = (k, id) => ({ap:k, act:id, cap:6, si:() => apAbierto === k && actAbierta === id});
+const svId = s => `sv_${AP_ID[s.ap]}_${s.act}`;
+const yaRespiroRelato = a => (a._lejos ?? -1) >= S.findIndex(x => x.t==='respirar');
+S.push(
+  {t:'apEntrada', ap:4, cap:6, si:() => apAbierto === 4 && !actAbierta, esc:'grande', meta:'Pausar', q:'Parar también es avanzar.', sub:'Cuando dejas algo en pausa, la mente sigue trabajando por su cuenta. Elige una pausa; al terminarla vuelves aquí.'},
+
+  {t:'voz', ...ACT(4,'suspiro'), primera:true, paso:'Cómo funciona', esc:'centro', meta:'Pausar · Suspiro cíclico', q:'Dos veces adentro, una larga afuera.', sub:'Tomas aire por la nariz, sumas un poco más arriba y lo sueltas lento por la boca. Es de las formas más rápidas de bajar la tensión.', seguir:'Empezar'},
+  {t:'respirar', ...ACT(4,'suspiro'), paso:'Respirar', esc:'respirar', patron:'ciclico', mins:[1,3,5], meta:'Pausar · Suspiro cíclico', q:'¿Cuánto rato quieres respirar?', sub:'Yo marco el ritmo y los segundos. Puedes pausar cuando quieras.'},
+  {t:'listo', ...ACT(4,'suspiro'), paso:'Listo', esc:'grande', meta:'Pausar · Suspiro cíclico', cierre:'Tu respiración ya va más lenta que cuando llegaste.'},
+
+  {t:'voz', ...ACT(4,'cuadrada'), primera:true, paso:'Cómo funciona', esc:'centro', meta:'Pausar · Respiración cuadrada', q:'Cuatro tiempos iguales.', sub:a => '4 segundos tomando aire, 4 sosteniéndolo, 4 soltándolo y 4 en calma. ' + (yaRespiroRelato(a) ? 'Es la misma del relato: un ritmo parejo ordena una cabeza acelerada.' : 'Un ritmo parejo ordena una cabeza acelerada.'), seguir:'Empezar'},
+  {t:'respirar', ...ACT(4,'cuadrada'), paso:'Respirar', esc:'respirar', patron:'cuadrada', mins:[1,3], meta:'Pausar · Respiración cuadrada', q:'¿Cuánto rato quieres respirar?', sub:'Yo marco el ritmo y los segundos. Puedes pausar cuando quieras.'},
+  {t:'listo', ...ACT(4,'cuadrada'), paso:'Listo', esc:'grande', meta:'Pausar · Respiración cuadrada', cierre:'Un ritmo parejo deja la cabeza un poco más ordenada.'},
+
+  {t:'voz', ...ACT(4,'flotar'), primera:true, paso:'Cómo funciona', esc:'centro', meta:'Pausar · Dejar flotar', q:'Mirar los pensamientos sin agarrarlos.', sub:a => 'Respiras lento y escribes lo que te da vueltas, una cosa a la vez. Cada una se va flotando. No hay que resolver nada.' + (sonidoPara('Con ansiedad o sobreestímulo','Para concentrarme') ? ` Si te ayuda, ponte lo tuyo: «${sonidoPara('Con ansiedad o sobreestímulo','Para concentrarme')}».` : ''), seguir:'Empezar'},
+  {t:'flotar', ...ACT(4,'flotar'), paso:'Meditar', esc:'respirar', meta:'Pausar · Dejar flotar', q:'¿Cuánto rato quieres quedarte?', sub:'Yo respiro lento contigo y llevo el tiempo. Lo que escribas no se guarda.'},
+  {t:'listo', ...ACT(4,'flotar'), paso:'Listo', esc:'grande', meta:'Pausar · Dejar flotar', cierre:'Lo que soltaste no se guarda: solo te quedas con el espacio que dejó.'},
+
+  {t:'espera', ...ACT(4,'verde'), primera:true, paso:'Salir un rato', esc:'centroAlto', modo:'verde', meta:'Pausar · Algo verde', q:'Mira algo vivo, lejos de la pantalla.', sub:a => (items('donde').includes('afuera, en la naturaleza') ? 'Me contaste que afuera creas mejor: si puedes, sal un rato. ' : '') + 'Una planta, un árbol, el cielo por la ventana. Unos minutos así descansan la atención.', boton:'Me voy un rato', esperaQ:'Te espero.', esperaSub:'Mira lejos, sin pantallas. Vuelve cuando quieras.'},
+  {t:'listo', ...ACT(4,'verde'), paso:'Listo', esc:'grande', meta:'Pausar · Algo verde', qListo:'Qué bueno que volviste.', cierre:'Mirar lejos le da descanso a la atención.'},
+
+  {t:'espera', ...ACT(4,'reposar'), primera:true, paso:'Tu pregunta', esc:'centroAlto', modo:'reposar', meta:'Pausar · Dejarlo reposar', q:'A veces la idea llega cuando dejas de buscarla.', sub:'Escribe la pregunta que no te deja avanzar. Después haz algo simple con las manos, como ordenar, lavar o regar, y vuelve.', campo:'pausar_reposar', boton:'Me voy a hacer algo simple', esperaQ:'Te espero.', esperaSub:'Deja la pregunta de fondo, sin buscarle respuesta.'},
+  {t:'listo', ...ACT(4,'reposar'), paso:'Lo que apareció', esc:'grande', meta:'Pausar · Dejarlo reposar', pregunta:'pausar_reposar', campoVuelta:'pausar_idea', cierre:'¿Apareció algo? Anótalo, aunque sea pequeño. Si no, también está bien: a veces llega más tarde.'},
+);
 
 // ---- Sonidos: seis momentos del proceso, cada uno con lo que la persona escucha (más los que quiera agregar) ----
 // (Más adelante se pueden conectar con Spotify: cada "sonido" sirve como búsqueda)
@@ -373,24 +494,60 @@ const ACOMPANA = {'que me ordene':'ayudarte a ordenar', 'que me empuje':'darte u
   'que me escuche':'escucharte sin apuro', 'que me haga preguntas':'hacerte preguntas que te ayuden a pensar', 'que lo divida en pasos pequeños':'dividirlo contigo en pasos pequeños',
   'que me proponga una pausa':'proponerte una pausa', 'que me recuerde por qué empecé':'recordarte por qué empezaste', 'que me recuerde lo que ya logré':'recordarte lo que ya lograste',
   'que me ponga mi música':'ponerte tu música'};
+// El retrato: una lectura del proceso creativo en partes cortas. No repite las respuestas: las interpreta.
+const MOTOR = {'una idea que no me suelta':'una idea que insiste hasta que le haces caso', 'ver el trabajo de otros':'el diálogo con lo que hacen otras personas',
+  'un plazo o un encargo':'tener un marco y un límite claro', 'compartirlo con alguien':'saber que alguien lo va a recibir', 'aprender algo nuevo':'la curiosidad',
+  'expresar lo que siento':'la necesidad de decir algo propio', 'resolver un problema':'un problema que pide solución'};
+const MOTOR_ADENTRO = ['una idea que no me suelta','aprender algo nuevo','expresar lo que siento'];
+const UMBRAL = {'al empezar':'el umbral, justo antes de empezar', 'cuando no salen ideas':'la sequía, cuando las ideas no llegan', 'a la mitad, cuando pierdo el rumbo':'el medio, cuando se pierde el rumbo',
+  'al terminar':'el cierre', 'al mostrarlo':'el momento de mostrarlo', 'cuando algo sale mal':'el tropiezo, cuando algo sale mal'};
 function retrato(a){
-  const fr = ['Esto es lo que alcancé a entender de ti.'];
-  const cuando = elegidas('momento', ['depende del día']), donde = elegidas('donde', ['donde pueda']), son = sonidosLlenos();
-  fr.push(cuando.length || donde.length ? `${a.nombre ? a.nombre + ', t' : 'T'}u cabeza está más disponible ${lista(cuando) || 'en distintos momentos'}${donde.length ? `, y te concentras mejor ${lista(donde)}` : ''}.` : `${a.nombre ? a.nombre + ', n' : 'N'}o tienes un momento ni un lugar fijo para crear, y eso también dice algo de ti.`);
-  if(son.length) fr.push(`Y lo que escuchas cambia contigo: ${son.slice(0,3).map(p => `${minus(aTi(p.e))}, ${corto(aTi(minus(p.s)), 40)}`).join('; ')}.`);
-  const piensa = elegidas('pensar'); if(piensa.length) fr.push(`Las ideas se te ordenan ${lista(piensa)}.`);
-  const tr = elegidas('trabas'), voz = items('vozCritica')[0];
-  if(tr.length || voz) fr.push(`${tr.length ? `Te cuesta más ${lista(tr)}` : 'A veces te trabas'}${voz ? `, y en esos momentos tu voz interna te dice «${corto(minus(voz), 70)}». Vamos a aprender a responderle con más amabilidad` : ''}.`);
-  const mf = elegidas('miedoFallar'); if(mf.length) fr.push(`Cuando algo no funciona, lo que más te duele es ${lista(mf.slice(0,2))}. No es debilidad: es justo donde vale tratarte con más cuidado.`);
-  const ca = elegidas('calma'); if(ca.length) fr.push(`Lo que te ayuda a volver es ${lista(ca)}.`);
-  const es = items('escuchar').filter(x => x !== 'otra').map(x => x.replace(/^que /, ''));
-  if(es.length) fr.push(`Y lo que necesitas escuchar, te lo voy a recordar: ${es.slice(0,2).map(x => `«${corto(x, 60)}»`).join(' y ')}.`);
-  const pe = items('permiso')[0]; if(pe) fr.push(`Y te das este permiso: «${corto(minus(pe).replace(/[«».]/g, ''), 60)}».`);
-  const ac = items('acompana').map(x => ACOMPANA[x]).filter(Boolean);
-  const acPropias = items('acompana').filter(x => x !== 'otra' && !ACOMPANA[x]);   // lo que escribió en «otra»
-  fr.push(ac.length ? `Cuando te trabes, voy a intentar ${lista(ac)}.` : 'Cuando te trabes, aquí voy a estar.');
-  if(acPropias.length) fr.push(`Y no olvido lo que me pediste: «${corto(lista(acPropias.map(minus)), 90)}».`);
-  return fr.join(' ');
+  const P = [], N = a.nombre ? a.nombre + ', ' : '';
+  const tiene = (k, ...xs) => xs.some(x => items(k).includes(x));
+  // 1. Qué te pone en marcha
+  const en = items('enciende').filter(x => MOTOR[x]);
+  if(en.length){
+    const adentro = en.filter(x => MOTOR_ADENTRO.includes(x)).length, afuera = en.length - adentro;
+    const cola = adentro && afuera ? 'Tienes un motor doble: algo propio que quiere salir y algo de afuera que le da forma.'
+      : adentro ? 'Tu motor es interno: cuando se apaga, no suele faltar talento, sino conexión con lo que te importa.'
+      : 'Tu motor también está afuera: los límites y las personas te dan forma, y aislarte demasiado puede apagarte.';
+    P.push(`${N}lo que te pone en marcha es ${MOTOR[en[0]]}. ${cola}`);
+  } else P.push(`${N}cada proceso creativo tiene su propia forma de encenderse. El tuyo lo vamos a ir descubriendo con el tiempo.`);
+  // 2. Tu ritmo y tu entorno
+  const mo = items('momento').filter(x => x !== 'depende del día');
+  const quieto = tiene('donde','en casa, en mi rincón','en un taller o estudio'), gente = tiene('donde','en un café o un lugar con gente'), mueve = tiene('donde','afuera, en la naturaleza','en movimiento');
+  let ritmo = mo.length === 1 ? `Tu cabeza tiene una ventana clara, ${aTi(mo[0])}: protegerla te sirve más que alargar el día.`
+    : mo.length > 1 ? 'Tu creatividad no tiene horario fijo: se abre en distintas ventanas del día, y te sirve más reconocerlas que obligarte a una rutina.'
+    : 'Tu energía cambia de un día a otro, y está bien: escucharla funciona mejor que pelear con ella.';
+  const lugar = (quieto && gente) || (gente && mueve) || (quieto && mueve) ? 'Cambiar de escenario también te hace pensar.'
+    : gente ? 'La gente alrededor no te distrae: te sostiene.' : mueve ? 'Moverte y cambiar de aire es parte de tu forma de pensar.' : quieto ? 'Necesitas un lugar propio para entrar en lo tuyo.' : '';
+  const sonido = sonidosLlenos().length > 1;
+  const entorno = lugar === 'Cambiar de escenario también te hace pensar.' && sonido ? 'Cambiar de escenario y de sonido también te hace pensar.'
+    : [lugar, sonido ? 'Y usas el sonido como un interruptor, según lo que necesitas sentir.' : ''].filter(Boolean).join(' ');
+  P.push([ritmo, entorno].filter(Boolean).join(' '));
+  // 3. Cómo piensas una idea
+  const afuera = items('pensar').filter(x => !['en silencio, en mi cabeza','otra'].includes(x)).length, adentroP = tiene('pensar','en silencio, en mi cabeza');
+  if(afuera || adentroP) P.push(afuera && adentroP ? 'Piensas en dos tiempos: primero adentro, en silencio, y después necesitas sacarlo afuera para entenderlo. Las dos partes son el mismo proceso.'
+    : afuera ? 'Piensas hacia afuera: una idea se te aclara cuando sale de la cabeza, al papel, a la voz o a las manos. Si te atascas, no le des más vueltas adentro: muévela.'
+    : 'Piensas hacia adentro: tus ideas necesitan silencio y tiempo para madurar antes de mostrarse.');
+  // 4. Dónde se traba tu proceso
+  const tr = items('trabas').filter(x => UMBRAL[x]), voz = items('vozCritica')[0];
+  const mirada = tiene('apaga','compararme','que me corrijan'), fuga = tiene('apaga','las interrupciones','las pantallas y las redes','el desorden'), cuerpo = tiene('apaga','la presión o el apuro','el cansancio');
+  if(tr.length || voz){
+    let t1 = tr.length === 1 ? `Tu punto más frágil es ${UMBRAL[tr[0]]}.` + (tr[0]==='al empezar' ? ' Por eso te sirven las entradas pequeñas, casi ridículas de tan simples.' : '')
+      : tr.length > 1 ? `Te trabas en más de un tramo, sobre todo en ${UMBRAL[tr[0]]}. Eso suele hablar más de exigencia que de falta de ideas.` : '';
+    const t2 = voz ? `Y esa voz que te dice «${corto(minus(voz).replace(/[«».]/g, ''), 60)}» no es la verdad: suele aparecer justo donde algo te importa.`
+      : mirada ? 'La mirada de afuera te pesa más de lo que parece.' : fuga ? 'Tu atención es valiosa, y se escapa fácil.' : cuerpo ? 'Y cuando el cuerpo se cansa, la cabeza se cierra.' : '';
+    P.push([t1, t2].filter(Boolean).join(' '));
+  }
+  // 5. Cómo vuelves a ti, y cómo te voy a acompañar
+  const porCuerpo = tiene('calma','respirar','caminar','descansar','estar en la naturaleza'), porPalabra = tiene('calma','escribir lo que siento','hablar con alguien'), porOrden = tiene('calma','ordenar mi espacio');
+  const vuelta = porCuerpo && porPalabra ? 'Vuelves a ti por dos caminos: el cuerpo y las palabras.' : porCuerpo ? 'Vuelves a ti a través del cuerpo: antes de buscar la solución, te sirve moverte o respirar.'
+    : porPalabra ? 'Vuelves a ti poniendo en palabras lo que pasa.' : porOrden ? 'Ordenar afuera te ayuda a ordenar adentro.' : '';
+  const ac = items('acompana').map(x => ACOMPANA[x]).filter(Boolean), propias = items('acompana').filter(x => x !== 'otra' && !ACOMPANA[x]);
+  const promesa = ac.length ? `Cuando te trabes, voy a intentar ${lista(ac.slice(0,3))}.` : 'Cuando te trabes, aquí voy a estar.';
+  P.push([vuelta, promesa, propias.length ? `Y no olvido lo que me pediste: «${corto(minus(propias[0]), 50)}».` : ''].filter(Boolean).join(' '));
+  return P.map(p => p.charAt(0).toUpperCase() + p.slice(1));
 }
 
 function lista(arr){ arr = arr || []; if(arr.length < 2) return arr.join(''); return arr.slice(0,-1).join(', ') + ' y ' + arr[arr.length-1]; }
@@ -401,7 +558,7 @@ const requiere = s => ['texto','nombre','uno','varias','eje','emocion'].includes
 function calcularLejos(){
   let l = Math.max(R._lejos ?? -1, R._ultimo ?? -1);
   S.forEach((s, i) => {
-    if(s.pl) return;   // lo de los planetas no cuenta para el cuestionario
+    if(s.pl || s.ap !== undefined) return;   // los apartados no cuentan para el relato
     const v = s.id ? R[s.id] : undefined;
     const tiene = s.id && (R[s.id+'_saltada'] || (v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && !v.length)));
     if(tiene) l = Math.max(l, Math.min(i + 1, S.length - 1));
@@ -509,7 +666,7 @@ function puntos(id, i, n, val, ends, solo){
 
 function construir(s){
   const d = document.createElement('section');
-  d.className = 'scr' + ((s.t==='voz' || s.t==='respiro' || s.t==='respirar') ? ' narra' : '') + (s.t==='emocion' ? ' emo' : '') + (s.t==='capitulo' ? ' cap' : '') + (s.t==='espacio' && !movil ? ' orbita' : '');
+  d.className = 'scr' + (['voz','respiro','respirar','apEntrada','espera','flotar','listo'].includes(s.t) ? ' narra' : '') + (s.t==='emocion' ? ' emo' : '') + (s.t==='capitulo' ? ' cap' : '') + (s.t==='espacio' && !movil ? ' orbita' : '');
   let h = '';
   switch(s.t){
     case 'capitulo':
@@ -519,6 +676,8 @@ function construir(s){
         + (s.seguir ? `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">${esc(s.seguir)}</button></div>` : '')
         + ecoHTML(s) + pie(s); break;
     case 'respirar':
+      // en los apartados: eliges cuánto rato y empieza al tocarlo
+      if(s.mins){ h = cabeza(s) + `<div class="acciones aparece">${s.mins.map(m => `<button type="button" class="link" data-acc="respirar" data-min="${m}">${m} minuto${m>1?'s':''}</button>`).join('')}</div>`; break; }
       // la guía de respiración empieza sola; con movimiento reducido se ofrece con un botón
       h = cabeza(s) + (reduce ? `<div class="acciones aparece"><button type="button" class="link" data-acc="respirar">Respirar un minuto</button><button type="button" class="link" data-acc="seguir" style="color:var(--gris)">Ahora no</button></div>` : `<div class="acciones"></div>`); break;
     case 'nombre':
@@ -542,10 +701,38 @@ function construir(s){
     case 'emocion':
       h = cabeza(s) + (s.intensidad ? `<p class="sub aparece" style="margin-bottom:6px">¿Qué tan fuerte la sientes?</p>` + opsHTML({id:s.id+'_int', ops:['suave','media','intensa']}, false) : '') + `<div class="aparece solo-movil-emo"></div>` + ecoHTML(s) + pie(s); break;
     case 'retrato':
-      h = cabeza(s) + `<p class="retrato">${palabras(retrato(R))}</p><p class="sub aparece">Es un primer boceto, no un diagnóstico. Si algo no se parece a ti, puedes cambiarlo cuando quieras desde Tu forma de crear.</p>`
-        + `<div class="acciones aparece"><button type="button" class="link" data-acc="seguir">Entrar a tu espacio</button></div>`; break;
+      h = cabeza(s) + `<div class="lectura">` + retrato(R).map((p, k) => `<p class="retrato${k ? ' oculta' : ''}">${k ? esc(p) : palabras(p)}</p>`).join('') + `</div>`
+        + `<p class="sigue">Baja para seguir leyendo</p>`
+        + `<div class="lectura-fin oculta"><p class="sub">Es un primer boceto, no un diagnóstico. Si algo no se parece a ti, puedes cambiarlo cuando quieras desde Tu forma de crear.</p>`
+        + `<div class="acciones"><button type="button" class="link" data-acc="seguir">Entrar a tu espacio</button></div></div>`; break;
     case 'espacio':
       h = `<div class="orb-txt">` + cabeza(s) + `</div>`; break;
+    case 'apEntrada': {
+      // la entrada del apartado: sus actividades, en orden, con la sugerida marcada
+      const [sug, razon] = AP_SUGERIDA[s.ap](), c = rgbTxt(PAL[AP_PAL[s.ap]][5]);
+      const reposo = s.ap===4 && (R.pausar_reposar||'').trim() && !(R.pausar_idea||'').trim();
+      h = cabeza(s) + `<div class="acts">` + ACTS[s.ap].map((a, n) => `<button type="button" class="act${a.id===sug ? ' sug' : ''}${apHechas.has(a.id) ? ' hecha' : ''}" data-acc="entrarAct" data-act="${a.id}" style="--i:${n};--c:${c}">`
+          + `<span class="act-p" aria-hidden="true"></span><span class="act-n">${esc(a.n)}</span><span class="act-d">${esc(a.para)} <span class="act-t">${esc(a.dura)}</span></span>`
+          + (a.id===sug ? `<span class="act-s">Te sugiero empezar aquí. ${esc(razon)}</span>` : '') + (apHechas.has(a.id) ? `<span class="act-h">hecha hoy</span>` : '') + `</button>`).join('') + `</div>`
+        + (reposo ? `<p class="sub aparece">La última vez dejaste reposando «${esc(corto(R.pausar_reposar, 90))}». Puedes retomarla en Dejarlo reposar.</p>` : '')
+        + `<div class="acciones aparece"><button type="button" class="link" data-acc="salirAp" style="color:var(--gris)">Hasta aquí por hoy</button></div>`;
+      break; }
+    case 'flotar':
+      h = cabeza(s) + `<div class="acciones aparece">${[3,5,10].map(m => `<button type="button" class="link" data-acc="flotar" data-min="${m}">${m} minutos</button>`).join('')}</div>`; break;
+    case 'espera':
+      h = cabeza(s) + (s.campo ? `<textarea class="campo aparece" data-id="${s.campo}" rows="1" aria-label="Tu pregunta" placeholder="escribe tu pregunta">${esc(R[s.campo]||'')}</textarea>` : '')
+        + `<div class="acciones aparece"><button type="button" class="link" data-acc="meVoy">${esc(s.boton)}</button></div>`; break;
+    case 'listo': {
+      // el final de cada actividad: qué pasó, ¿te sirvió? y Listo (vuelve a la entrada del apartado)
+      const r = resultado[s.act] || {};
+      const sub = r.cortado ? 'Lo que alcanzaste a hacer también cuenta.' : [r.txt, val(s.cierre)].filter(Boolean).join(' ');
+      h = `<p class="meta">${esc(s.meta)}</p>`
+        + (s.pregunta && (R[s.pregunta]||'').trim()
+          ? `<p class="q">${palabras('«' + corto(R[s.pregunta], 140) + '»')}</p><p class="sub">${palabras(sub)}</p><textarea class="campo aparece" data-id="${s.campoVuelta}" rows="1" aria-label="Lo que apareció" placeholder="lo que apareció">${esc(R[s.campoVuelta]||'')}</textarea>`
+          : `<p class="q">${palabras(r.cortado ? 'Lo dejamos aquí.' : (s.qListo || 'Listo.'))}</p><p class="sub">${palabras(sub)}</p>`)
+        + `<div class="sirvio aparece"><p class="pista">¿Te sirvió?</p>${opsHTML({id:svId(s), ops:['sí, mucho','un poco','no esta vez']}, false)}</div>`
+        + `<div class="acciones aparece"><button type="button" class="link fuerte" data-acc="listo">Listo</button><button type="button" class="link" data-acc="repetir" style="color:var(--gris)">Repetir</button></div>`;
+      break; }
   }
   d.innerHTML = h;
   // En celular, las emociones se muestran como lista
@@ -626,7 +813,9 @@ function ir(i, dir){
   if(s.t==='capitulo') requestAnimationFrame(() => tituloAlCentro(nuevo));
   if(s.logo) requestAnimationFrame(() => logoEnTexto ? (() => { const hz = nuevo.querySelector('.mia-hueco'); if(hz) hz.style.visibility = 'visible'; })() : logoAlTexto());
   else if(logoEnTexto) logoArriba(desdeHueco);
-  R._ultimo = i; if(i > (R._lejos ?? -1)) R._lejos = i; guardar();   // _lejos: lo más lejos que llegaste
+  if(s.ap === undefined){ R._ultimo = i; if(i > (R._lejos ?? -1)) R._lejos = i; }   // _lejos: lo más lejos que llegaste en el relato
+  if(s.t === 'espacio'){ apAbierto = -1; actAbierta = null; }
+  guardar();
   document.querySelectorAll('.menu [data-ap]').forEach(b => b.classList.toggle('on', (b.dataset.ap === 'espacio') === (s.t === 'espacio' || !!s.saludo)));
   // índice de capítulos a la izquierda: solo mientras respondes el relato
   navCaps.classList.toggle('visible', !movil && ((s.cap >= 1 && s.cap <= 5) || (s.cap === 0 && !s.intro)));
@@ -636,18 +825,49 @@ function ir(i, dir){
   objetivoAvatar(s);
   const f = nuevo.querySelector('input,textarea');
   if(f && !movil) setTimeout(() => f.focus({preventScroll:true}), 500);
-  planetaSel = -1;
+  planetaSel = -1; apagado = 0; esperando = false;
+  marcarCamino(s);
   if(s.t === 'espacio') armarOrbita();
   // el logo grande solo aparece cuando aporta: al llegar, en Tu espacio y al volver
   document.body.classList.toggle('en-encuesta', !s.intro && !s.saludo && s.t !== 'espacio');
-  if(s.t==='respirar' && !reduce) setTimeout(() => { if(actual===i && !respirando) respirar(); }, 1200);
+  if(s.t==='respirar' && !s.mins && !reduce) setTimeout(() => { if(actual===i && !respirando) respirar(); }, 1200);
 }
 function siguienteIndice(dir){
   let j = actual + dir;
   while(j>=0 && j<S.length && !visible(S[j])) j += dir;
   return (j>=0 && j<S.length) ? j : -1;
 }
+// En el retrato, bajar muestra la siguiente parte de la lectura (y recién al final se sigue a tu espacio)
+function siguienteParte(){
+  const sc = escena.querySelector('.scr:not(.sale)'); if(!sc) return false;
+  if(sc.dataset.cambiando) return true;   // mientras se van los párrafos anteriores, no hace nada más
+  const visibles = [...sc.querySelectorAll('.lectura .retrato:not(.oculta):not(.ida)')];
+  const oculta = sc.querySelector('.lectura .retrato.oculta');
+  const fin = sc.querySelector('.lectura-fin.oculta');
+  if(!oculta && !fin) return false;
+  const mostrar = () => {
+    if(oculta){ visibles.forEach(p => p.classList.add('leida')); oculta.classList.remove('oculta'); }
+    else { fin.classList.remove('oculta'); const sg = sc.querySelector('.sigue'); if(sg) sg.remove(); }
+    pulso = .5;
+    setTimeout(medirTexto, 60); setTimeout(medirTexto, 900);   // el texto cambió: MIA se reacomoda para no taparlo
+  };
+  if(oculta && visibles.length >= 3){
+    // ya hay tres: se desvanecen y dejan su lugar a los siguientes
+    sc.dataset.cambiando = '1';
+    visibles.forEach(p => p.classList.add('se-va'));
+    setTimeout(() => { visibles.forEach(p => { p.classList.remove('se-va'); p.classList.add('ida'); }); delete sc.dataset.cambiando; mostrar(); }, 650);
+  } else mostrar();
+  return true;
+}
 function mover(dir){
+  const sa = S[actual];
+  if(sa && sa.ap !== undefined){
+    if(respirando || esperando) return;                                   // durante la práctica, el scroll no la interrumpe
+    if(dir < 0 && sa.t === 'listo'){ listoAct(); return; }
+    if(dir < 0 && sa.primera){ volverHub(); return; }
+    if(dir > 0 && ['respirar','flotar','espera','listo'].includes(sa.t)) return;   // la práctica empieza con su botón; el final se cierra con Listo
+  }
+  if(dir>0 && S[actual] && S[actual].t==='retrato' && siguienteParte()){ bloquear(500); return; }
   if(respirando){ if(pausaLibre) return; terminarRespiro(true); }
   if(dir>0) pendiente();
   const s = S[actual];
@@ -666,7 +886,7 @@ function avisar(){
 function actualizarEstado(){
   const s = S[actual]; if(!s) return;
   const ok = completo(s);
-  flecha.hidden = siguienteIndice(1) < 0;
+  flecha.hidden = siguienteIndice(1) < 0 || (s.ap !== undefined && ['respirar','flotar','espera','listo'].includes(s.t));
   const volver = hastaDondeIba() >= 0;
   flecha.classList.toggle('listo', (ok || volver) && !(respirando && pausaLibre));
   flecha.setAttribute('aria-label', volver ? 'Volver a donde ibas' : ok ? 'Seguir' : 'Responde o salta para seguir');
@@ -706,7 +926,8 @@ addEventListener('touchend', e => {
 // Teclado
 addEventListener('keydown', e => {
   const campo = !!(e.target.matches && e.target.matches('input,textarea'));
-  if(e.key==='Escape' && respirando){ terminarRespiro(); return; }
+  if(e.key==='Escape' && respirando){ if(S[actual].ap !== undefined) cortarPractica(); else terminarRespiro(); return; }
+  if(campo && e.target.dataset.flota !== undefined){ if(e.key==='Enter'){ e.preventDefault(); soltarPensamiento(e.target); } return; }
   if(campo && e.target.dataset.lista !== undefined){ if(e.key==='Enter'){ e.preventDefault(); agregarItem(e.target); } return; }
   if(campo && e.target.dataset.nueva !== undefined){ if(e.key==='Enter'){ e.preventDefault(); agregarPropia(e.target); } return; }
   if(campo && e.target.dataset.son !== undefined){
@@ -754,7 +975,15 @@ document.addEventListener('click', e => {
     const a = acc.dataset.acc;
     if(a==='seguir'){ if(s.t==='nombre') guardarNombre(); mover(1); }
     if(a==='saltar'){ R[s.id+'_saltada'] = true; guardar(); mover(1); }
-    if(a==='respirar') respirar();
+    if(a==='respirar'){ if(s.ap !== undefined) practicaRespirar(+acc.dataset.min || 1); else respirar(); }
+    if(a==='entrarAp') entrarAp(+acc.dataset.k);
+    if(a==='entrarAct') entrarAct(acc.dataset.act);
+    if(a==='salirAp'){ const j = S.findIndex(x => x.t==='espacio'); ir(j, -1); bloquear(600); }
+    if(a==='flotar') flotar(+acc.dataset.min || 3);
+    if(a==='meVoy') meVoy();
+    if(a==='yaVolvi') yaVolvi();
+    if(a==='listo') listoAct();
+    if(a==='repetir') entrarAct(s.act);
     if(a==='masSonido'){
       const lista = escena.querySelector('.scr:not(.sale) .sonidos'); if(!lista) return;
       const k = lista.querySelectorAll('.son-fila').length;
@@ -771,10 +1000,11 @@ document.addEventListener('click', e => {
   const pb = e.target.closest('[data-planeta]');
   if(pb){
     planetaSel = +pb.dataset.planeta;
-    const [n, desc] = APARTADOS[planetaSel], tx = escena.querySelector('.scr:not(.sale) .orb-txt');
-    if(tx) tx.innerHTML = `<p class="q">${palabras(n)}</p><p class="sub">${palabras(desc)}</p>`
-      + `<p class="sub aparece" style="color:var(--gris)">Lo vamos a construir en las próximas etapas.</p>`
-      + `<div class="acciones aparece"><button type="button" class="link" data-acc="volverEspacio">Volver a tu espacio</button></div>`;
+    const [n, cuando, hace] = APARTADOS[planetaSel], tx = escena.querySelector('.scr:not(.sale) .orb-txt');
+    if(tx) tx.innerHTML = `<p class="q">${palabras(n)}</p><p class="sub">${palabras(cuando)}</p><p class="sub hace aparece">${esc(hace)}</p>`
+      + (AP_LISTOS.has(planetaSel)
+        ? `<div class="acciones aparece"><button type="button" class="link" data-acc="entrarAp" data-k="${planetaSel}">Entrar a ${esc(n)}</button><button type="button" class="link" data-acc="volverEspacio" style="color:var(--gris)">Volver a tu espacio</button></div>`
+        : `<p class="sub aparece" style="color:var(--gris)">Lo vamos a construir en las próximas etapas.</p><div class="acciones aparece"><button type="button" class="link" data-acc="volverEspacio">Volver a tu espacio</button></div>`);
     requestAnimationFrame(() => { const sc = escena.querySelector('.scr:not(.sale)'); if(sc){ sc.classList.remove('in'); requestAnimationFrame(() => sc.classList.add('in')); } });
     return;
   }
@@ -846,6 +1076,12 @@ function ubicarAnillo(cx, cy, R0){
 
 /* Respiración guiada: suspiro cíclico */
 let turnoResp = 0;
+// los patrones: [lo que dice MIA, tamaño de MIA al final de la fase, segundos]
+const PATRONES = {
+  cuadrada: [['Toma aire por la nariz',1.34,4],['Sostén el aire',1.34,4],['Suelta el aire por la boca',.74,4],['Quédate así, sin aire',.74,4]],   // MIA crece, se queda, se achica, se queda
+  ciclico:  [['Toma aire por la nariz',1.2,2],['Un poco más de aire',1.36,1],['Suéltalo todo, lento, por la boca',.74,6]],                     // suspiro cíclico: dos inhalaciones y una exhalación larga
+};
+// La respiración del relato: empieza sola, 4 vueltas de respiración cuadrada (≈ 1 minuto)
 async function respirar(){
   const mio = ++turnoResp; respirando = true; actualizarEstado();
   const scr = escena.querySelector('.scr:not(.sale)');
@@ -853,15 +1089,14 @@ async function respirar(){
   const fin = document.createElement('button'); fin.className = 'link'; fin.type='button'; fin.textContent = 'Terminar la pausa'; fin.style.color='var(--gris)';
   fin.onclick = terminarRespiro;
   scr.querySelector('.acciones').replaceWith(guia); scr.appendChild(fin);
-  // Respiración cuadrada (box breathing): 4 tiempos de 4 segundos, 4 vueltas ≈ 1 minuto
-  const fases = [['Inhala por la nariz',1.18],['Sostén el aire',1.18],['Exhala por la boca',.86],['Sostén, sin aire',.86]];
+  const fases = PATRONES.cuadrada;
   caja.activa = true;
   for(let c=0;c<4;c++) for(let k=0;k<4;k++){
     if(mio!==turnoResp) return;
-    const [t, esc2] = fases[k];
+    const [t, esc2, seg0] = fases[k];
     caja.lado = k; caja.inicio = performance.now();
-    respiro.desde = respiro.valor; respiro.hasta = esc2; respiro.inicio = performance.now(); respiro.dur = 4000; respiro.activa = true;
-    for(let seg=4; seg>=1; seg--){
+    respiro.desde = respiro.valor; respiro.hasta = esc2; respiro.inicio = performance.now(); respiro.dur = seg0*1000; respiro.activa = true; respiro.fase = k;
+    for(let seg=seg0; seg>=1; seg--){
       if(mio!==turnoResp) return;
       guia.innerHTML = `${t}<span class="cuenta">${seg}</span>`;
       await new Promise(r => setTimeout(r, 1000));
@@ -870,10 +1105,183 @@ async function respirar(){
   if(mio===turnoResp){ guia.textContent = 'Muy bien. Cuando quieras, seguimos.'; terminarRespiro(true); }
 }
 function terminarRespiro(silencio){
-  turnoResp++; respirando = false; respiro.activa = false; caja.activa = false; actualizarEstado();
+  turnoResp++; respirando = false; respiro.activa = false; respiro.pausa = false; practica.pausada = false; caja.activa = false; actualizarEstado();
   if(pausaLibre){ pausaLibre = false; setTimeout(() => ir(actual, -1), silencio === true ? 2200 : 300); }
   if(silencio !== true){ const g = escena.querySelector('.scr:not(.sale) .q:last-of-type'); if(g) g.textContent = 'Cuando quieras, seguimos.'; }
   const b = [...escena.querySelectorAll('.scr:not(.sale) button.link')].find(x => x.textContent==='Terminar la pausa'); if(b) b.remove();
+}
+
+/* =========================================================
+   LOS APARTADOS: entrar, cada actividad por separado, y volver
+   ========================================================= */
+const camino = document.querySelector('.camino');
+// a la izquierda, dentro de una actividad: el apartado, la actividad y sus pasos
+function marcarCamino(s){
+  const en = s.ap !== undefined && !!s.act && !movil;
+  camino.classList.toggle('visible', en);
+  if(!en) return;
+  const a = ACTS[s.ap].find(x => x.id === s.act), pasos = S.filter(x => x.ap === s.ap && x.act === s.act);
+  camino.innerHTML = `<button type="button" data-hub aria-label="Volver a ${esc(APARTADOS[s.ap][0])}">${esc(APARTADOS[s.ap][0])}</button><span class="camino-act">${esc(a.n)}</span>`
+    + pasos.map(x => `<span class="paso${x === s ? ' on' : ''}${pasos.indexOf(x) < pasos.indexOf(s) ? ' hecho' : ''}">${esc(x.paso)}</span>`).join('');
+}
+camino.addEventListener('click', e => { if(e.target.closest('[data-hub]')) volverHub(); });
+function entrarAp(k){
+  apAbierto = k; actAbierta = null; apHechas = new Set(); planetaSel = -1;
+  const j = S.findIndex(x => x.ap === k && x.t === 'apEntrada');
+  if(j >= 0){ ir(j, 1); bloquear(600); }
+}
+function entrarAct(id){
+  if(respirando) terminarRespiro(true);
+  actAbierta = id; resultado[id] = null;
+  const fin = S.find(x => x.ap === apAbierto && x.act === id && x.t === 'listo'); if(fin) delete R[svId(fin)];
+  const j = S.findIndex(x => x.ap === apAbierto && x.act === id && x.primera);
+  if(j >= 0){ ir(j, 1); bloquear(600); }
+}
+function volverHub(){
+  if(respirando) terminarRespiro(true);
+  esperando = false; apagado = 0; actAbierta = null;
+  const j = S.findIndex(x => x.ap === apAbierto && x.t === 'apEntrada');
+  if(j >= 0){ ir(j, -1); bloquear(600); }
+}
+// Listo: la actividad queda anotada para la Bitácora (y si te sirvió) y se vuelve a la entrada
+function listoAct(){
+  const s = S[actual];
+  if(s && s.t === 'listo'){
+    const r = resultado[s.act] || {};
+    R.registro = (Array.isArray(R.registro) ? R.registro : []).concat({f:new Date().toISOString(), ap:AP_ID[s.ap], act:s.act, sirvio:R[svId(s)] || '', cortada:!!r.cortado});
+    if(!r.cortado) apHechas.add(s.act);
+    guardar();
+  }
+  volverHub();
+}
+
+/* La práctica guiada: llegar (3, 2, 1) → las vueltas → volver a tu ritmo → Listo.
+   Se puede pausar y retomar; el scroll no la interrumpe. */
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+const practica = {pausada:false, desde:0};
+const mmss = n => `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+async function esperarP(ms, mio){   // espera, pero el tiempo no corre mientras está en pausa
+  let t = 0;
+  while(t < ms){ if(mio !== turnoResp) return false; await dormir(100); if(!practica.pausada) t += 100; }
+  return mio === turnoResp;
+}
+function cambiarGuia(el, txt){   // el texto cambia con un fundido suave
+  if(!el || el.dataset.t === txt) return;
+  el.dataset.t = txt;
+  if(reduce){ el.textContent = txt; return; }
+  el.classList.add('cambia');
+  setTimeout(() => { el.textContent = txt; el.classList.remove('cambia'); }, 280);
+}
+function respiroA(tam, ms){ respiro.desde = respiro.valor; respiro.hasta = tam; respiro.inicio = performance.now(); respiro.dur = ms; respiro.activa = true; }
+function zonaPractica(scr, extra){
+  const z = document.createElement('div'); z.className = 'practica';
+  z.innerHTML = `<p class="q guia-q"><span class="guia"></span><span class="cuenta"></span></p>${extra || ''}`
+    + `<div class="progreso" aria-hidden="true"><i></i></div><p class="restan"><span class="r-a"></span><span class="r-b"></span></p>`
+    + `<div class="acciones"><button type="button" class="link" data-p="pausa">Pausar</button><button type="button" class="link" data-p="fin" style="color:var(--gris)">Terminar</button></div>`;
+  scr.querySelector('.acciones').replaceWith(z);
+  scr.classList.add('practicando');
+  z.querySelector('[data-p=pausa]').onclick = e => pausarPractica(e.currentTarget);
+  z.querySelector('[data-p=fin]').onclick = () => cortarPractica();
+  setTimeout(medirTexto, 80);
+  return z;
+}
+function pausarPractica(b){
+  practica.pausada = !practica.pausada;
+  b.textContent = practica.pausada ? 'Seguir' : 'Pausar';
+  if(practica.pausada){ practica.desde = performance.now(); respiro.pausa = true; }
+  else { respiro.inicio += performance.now() - practica.desde; respiro.pausa = false; }
+  const z = b.closest('.practica'); if(z) z.classList.toggle('en-pausa', practica.pausada);
+}
+function cortarPractica(){ const s = S[actual]; resultado[s.act] = {cortado:true}; finPractica(); }
+function finPractica(){   // cierra la práctica y pasa a su "Listo"
+  turnoResp++; respirando = false; esperando = false; practica.pausada = false; respiro.pausa = false; respiro.activa = false; apagado = 0;
+  const j = siguienteIndice(1); if(j >= 0){ ir(j, 1); bloquear(700); }
+}
+function progreso(z, hecho, total, a, b){
+  const i = z.querySelector('.progreso i'); if(i) i.style.transform = `scaleX(${clamp(hecho/total, 0, 1)})`;
+  z.querySelector('.r-a').textContent = a || ''; z.querySelector('.r-b').textContent = b || '';
+}
+async function llegar(g, cu, mio, txt){   // antes de empezar: MIA se acomoda y cuenta 3, 2, 1
+  cambiarGuia(g, txt); respiroA(1, 2500);
+  for(const n of [3, 2, 1]){ cu.textContent = n; if(!await esperarP(1000, mio)) return false; }
+  cu.textContent = ''; return true;
+}
+async function cerrar(g, cu, mio, txt){   // al final: unos segundos a tu ritmo antes del Listo
+  cu.textContent = ''; cambiarGuia(g, txt); respiroA(1, 4000);
+  if(!await esperarP(5000, mio)) return false;
+  cambiarGuia(g, 'Listo.');
+  return await esperarP(1600, mio);
+}
+async function practicaRespirar(min){
+  const mio = ++turnoResp; respirando = true; practica.pausada = false; actualizarEstado();
+  const scr = escena.querySelector('.scr:not(.sale)'), s = S[actual];
+  const z = zonaPractica(scr), g = z.querySelector('.guia'), cu = z.querySelector('.cuenta');
+  const fases = PATRONES[s.patron], vuelta = fases.reduce((t, f) => t + f[2], 0);
+  const vueltas = Math.max(1, Math.round(min*60/vuelta)), total = vueltas*vuelta;
+  progreso(z, 0, total, `${vueltas} vueltas`, mmss(total));
+  if(!await llegar(g, cu, mio, 'Acomódate y suelta los hombros.')) return;
+  let hecho = 0;
+  for(let c = 0; c < vueltas; c++) for(const [t, tam, seg] of fases){
+    cambiarGuia(g, t); respiroA(tam, seg*1000);
+    for(let k = seg; k >= 1; k--){
+      cu.textContent = k; progreso(z, hecho, total, `Vuelta ${c+1} de ${vueltas}`, `quedan ${mmss(total - hecho)}`);
+      if(!await esperarP(1000, mio)) return;
+      hecho++;
+    }
+  }
+  progreso(z, total, total, '', '');
+  if(!await cerrar(g, cu, mio, 'Vuelve a respirar a tu ritmo.')) return;
+  resultado[s.act] = {txt:`Respiraste ${min} minuto${min > 1 ? 's' : ''}.`};
+  finPractica();
+}
+// Dejar flotar: una meditación con tiempo; lo que escribes se va flotando y no se guarda
+let flotadas = 0;
+const GUIAS_FLOTAR = ['Respira lento. Nota lo que aparece.', 'No tienes que resolverlo. Solo míralo pasar.', 'Si te distraes, vuelve a la respiración. Eso también es meditar.', 'Lo que escribes no se guarda. Se va.', 'Afloja los hombros y la mandíbula.', 'Cada pensamiento es como una nube: llega y se va.'];
+async function flotar(min){
+  const mio = ++turnoResp; respirando = true; practica.pausada = false; actualizarEstado();
+  const scr = escena.querySelector('.scr:not(.sale)'), s = S[actual];
+  const z = zonaPractica(scr, `<input class="campo" data-flota="1" maxlength="90" aria-label="Escribe lo que te da vueltas y presiona Enter" placeholder="escribe lo que da vueltas y presiona Enter">`);
+  const g = z.querySelector('.guia'), cu = z.querySelector('.cuenta'), inp = z.querySelector('input');
+  const total = min*60; flotadas = 0;
+  progreso(z, 0, total, '', mmss(total));
+  if(!await llegar(g, cu, mio, 'Acomódate. Si quieres, baja un poco la mirada.')) return;
+  if(!movil) inp.focus({preventScroll:true});
+  for(let hecho = 0; hecho < total; hecho++){
+    if(hecho % 5 === 0) respiroA((hecho/5) % 2 ? .86 : 1.22, 5000);   // 5 segundos adentro, 5 afuera
+    if(hecho % 30 === 0) cambiarGuia(g, GUIAS_FLOTAR[(hecho/30) % GUIAS_FLOTAR.length]);
+    progreso(z, hecho, total, flotadas ? `dejaste ir ${flotadas}` : '', `quedan ${mmss(total - hecho)}`);
+    if(!await esperarP(1000, mio)) return;
+  }
+  progreso(z, total, total, '', '');
+  if(!await cerrar(g, cu, mio, 'Vuelve despacio. Mueve un poco las manos.')) return;
+  resultado[s.act] = {txt: flotadas ? `Dejaste ir ${flotadas} ${flotadas === 1 ? 'cosa' : 'cosas'}.` : 'Te quedaste un rato con lo que había. Eso ya es soltar.'};
+  finPractica();
+}
+function soltarPensamiento(inp){
+  const txt = inp.value.trim(); if(!txt) return;
+  const r = inp.getBoundingClientRect(), p = document.createElement('span');
+  p.className = 'pensamiento'; p.textContent = txt; p.setAttribute('aria-hidden', 'true');
+  p.style.left = r.left + 'px'; p.style.top = (r.top - 6) + 'px'; p.style.setProperty('--dx', (200 + Math.random()*220) + 'px');
+  document.body.appendChild(p); setTimeout(() => p.remove(), 7300);
+  inp.value = ''; flotadas++; pulso = .6;
+}
+// Algo verde y Dejarlo reposar: MIA se aleja y se apaga un poco mientras no estás
+function meVoy(){
+  const s = S[actual], scr = escena.querySelector('.scr:not(.sale)'); if(!scr) return;
+  if(s.campo){ const f = scr.querySelector(`[data-id="${s.campo}"]`); if(f && !f.value.trim()){ f.focus(); f.placeholder = 'primero escribe la pregunta'; return; } }
+  esperando = true; actualizarEstado();
+  apagado = s.modo === 'verde' ? .55 : .45;
+  if(s.modo === 'verde') paletaObj = ['#EEF8E4','#D6EFC2','#B9E3A0','#97D486','#76C27A','#58AC70','#3F9163','#2E7356'].map(hex);
+  escenaAvatar = 'lejos'; clearTimeout(esperaEscena); obj = Object.assign({}, (movil ? ESC_CEL : ESC_PC).lejos);
+  scr.classList.remove('in');
+  setTimeout(() => {
+    scr.innerHTML = `<p class="meta">${esc(s.meta)}</p><p class="q">${palabras(s.esperaQ)}</p><p class="sub">${palabras(s.esperaSub)}</p><div class="acciones aparece"><button type="button" class="link" data-acc="yaVolvi">Ya volví</button></div>`;
+    requestAnimationFrame(() => scr.classList.add('in')); setTimeout(medirTexto, 60);
+  }, 320);
+}
+function yaVolvi(){
+  const s = S[actual]; resultado[s.act] = {}; pulso = .8;
+  finPractica();
 }
 
 /* Pausa desde el menú: respirar en cualquier momento y volver donde estabas */
@@ -897,8 +1305,9 @@ $('#flecha').addEventListener('click', () => {
 const cv = $('#c'), ctx = cv.getContext('2d');
 let W=0, H=0, N=0, P=null, POS=null, movil = innerWidth < 760, pulso = 0;
 let toque = 0, blurPuesto = 0;   // toque: 0 = cursor lejos, 1 = cursor encima del avatar
-const respiro = {activa:false, desde:1, hasta:1, inicio:0, dur:1, valor:1};
+const respiro = {activa:false, pausa:false, desde:1, hasta:1, inicio:0, dur:1, valor:1, fase:0, calma:0};
 const caja = {activa:false, alfa:0, lado:0, inicio:0};
+let apagado = 0, apagadoV = 0;   // MIA se apaga un poco cuando te vas a hacer una pausa afuera
 // El cuadrado de la respiración: cada lado es un tiempo de 4 segundos y un punto lo recorre
 function dibujarCaja(cx, cy, Rb){
   const L = Rb*3.7, h = L/2, gap = Math.max(10, L*.04), x0 = cx-h, y0 = cy-h, x1 = cx+h, y1 = cy+h;
@@ -1019,6 +1428,7 @@ const ESC_PC = {
   // MIA vive a la derecha: los textos quedan a la izquierda, bajo el logo
   // MIA siempre grande: ocupa buena parte de la mitad derecha (nunca chiquita en una esquina)
   inicio:     {x:.69, y:.5,  s:1.55,d:0},   // la bienvenida: grande y presente
+  respirar:   {x:.68, y:.5,  s:1.0, d:0},   // la pausa: centrada, con espacio para crecer al inhalar
   centro:     {x:.71, y:.52, s:1.15,d:0},
   centroAlto: {x:.71, y:.47, s:1.25,d:0},
   grande:     {x:.73, y:.52, s:1.5, d:0},
@@ -1039,6 +1449,7 @@ const ESC_PC = {
 const ESC_CEL = {
   centro:     {x:.5,  y:.31, s:.7,  d:0},
   inicio:     {x:.5,  y:.32, s:.95, d:0},
+  respirar:   {x:.5,  y:.3,  s:.72, d:0},
   centroAlto: {x:.5,  y:.29, s:.78, d:0},
   grande:     {x:.5,  y:.32, s:.95, d:0},
   zoomIzq:    {x:.06, y:.28, s:1.55,d:0},
@@ -1079,6 +1490,9 @@ function objetivoAvatar(s){
   let e;
   if(t==='capitulo') e = 'dentro';   // todos los capítulos: acercamiento dentro de la esfera
   else if(t==='emocion') e = 'anillo';
+  else if(t==='respirar') e = 'respirar';   // la pausa: MIA al centro, para respirar con ella
+  else if(t==='flotar') e = 'respirar';   // la meditación: MIA al centro
+  else if(s.ap !== undefined) e = s.esc || 'grande';
   else if(t==='retrato') e = 'grande';   // el retrato: MIA grande, acompañándote
   else if(t==='espacio') e = 'orbita';
   else if(s.saludo) e = 'centro';
@@ -1089,6 +1503,7 @@ function objetivoAvatar(s){
     e = RECORRIDO[tramoDe(pos, 0) % RECORRIDO.length];
   }
   if(t==='espacio') paletaObj = PAL[9];
+  else if(s.ap !== undefined) paletaObj = PAL[AP_PAL[s.ap]];
   else if(t!=='emocion') paletaObj = PAL[s.cap];
   if(e === escenaAvatar) return;                 // misma escena: la esfera se queda donde está
   escenaAvatar = e;
@@ -1271,8 +1686,11 @@ function cuadro(ms){
   for(let i=0;i<8;i++) for(let c=0;c<3;c++) paleta[i][c] = mix(paleta[i][c], paletaObj[i][c], .04);
   pulso *= .94;
   nace = reduce ? 0 : Math.max(0, nace - .0065);   // ~2,5 segundos en juntarse
-  if(respiro.activa){ const q = clamp((performance.now()-respiro.inicio)/respiro.dur, 0, 1); respiro.valor = mix(respiro.desde, respiro.hasta, ease(q)); }
+  if(respiro.activa){ if(!respiro.pausa){ const q = clamp((performance.now()-respiro.inicio)/respiro.dur, 0, 1); respiro.valor = mix(respiro.desde, respiro.hasta, q*q*(3 - 2*q)); } }   // en pausa, MIA se queda donde estaba
   else respiro.valor = mix(respiro.valor, 1, .05);
+  // mientras respiras, MIA se aquieta: casi no flota ni gira, para que el ritmo se vea claro
+  respiro.calma = mix(respiro.calma, respiro.activa ? 1 : 0, .03);
+  apagadoV = mix(apagadoV, apagado, .02);
 
   const enOrbita = !!(S[actual] && S[actual].t==='espacio');
   if(enOrbita && !OK) armarOrbita();
@@ -1281,7 +1699,7 @@ function cuadro(ms){
   const R0 = Math.min(W,H) * (movil ? .3 : .27) * Math.max(.05, est.s) * respiro.valor * (1 + pulso*.04);
   let cx = est.x*W, cy = est.y*H;
   if(!reduce){   // flota: nunca está del todo quieta
-    const amp = Math.min(W,H) * (movil ? .012 : .018);
+    const amp = Math.min(W,H) * (movil ? .012 : .018) * (1 - .85*respiro.calma);
     cx += Math.sin(t*.41) * amp + Math.sin(t*.13) * amp*.6;
     cy += Math.cos(t*.33) * amp*.8;
   }
@@ -1291,7 +1709,7 @@ function cuadro(ms){
     const minX = limiteTexto.right + 40 + borde;
     if(cy - borde < limiteTexto.bottom + 20 && cx < minX) cx = minX;
   }
-  giroVel *= .965; giroAc += giroVel;
+  giroVel *= .965; giroAc += giroVel - respiro.calma*.0011;   // al respirar, gira más lento
   const rapidez = Math.hypot(vel.x*W, vel.y*H) + Math.abs(vel.s)*R0;
   if(cursor.on && !reduce){ cx += (cursor.x-cx)*.03; cy += (cursor.y-cy)*.03; }
   miaPos.x = cx; miaPos.y = cy; miaPos.r = R0;
@@ -1381,7 +1799,7 @@ function cuadro(ms){
     const L = grupos[g]; if(!L.length) continue;
     // con el cursor encima, todos se aclaran; los más oscuros (casi negros) se vuelven bastante más transparentes
     const suaviza = g < 8 ? 1 - toque*.1 : 1 - toque*(.05 + .45*(g-8)/7);
-    ctx.globalAlpha = (g < 8 ? .24 + d*.4 : .92) * (1 - d*.12) * (1 - enZoom) * suaviza;
+    ctx.globalAlpha = (g < 8 ? .24 + d*.4 : .92) * (1 - d*.12) * (1 - enZoom) * suaviza * (1 - apagadoV);
     ctx.fillStyle = col[g%8];
     for(const i of L){ const s=POS[i*3+2]; ctx.fillRect(POS[i*3]-s/2, POS[i*3+1]-s/2, s, s); }
   }
